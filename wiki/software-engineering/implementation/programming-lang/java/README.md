@@ -2,33 +2,178 @@
 title: "Java Basic" # gen_index
 ---
 
-# Java Basic
+# Java
 
 ## Agenda
 
-1. hello world
+### 1. hello world
 
-   - [Hello World](src/HelloWorld.java)
+```java
+public class HelloWorld {
+    public static void main(String[] args) {
+        System.out.println("Hello, World!");
+    }
+}
+```
 
-2. 変数と型
+### 2. 変数と型
 
-   - [Int 型](src/IntTest.java)
-   - [String 型](src/StringTest.java)
-   - [数値の演算](src/CalcString.java)
-   - [文字列の演算](src/CalcString.java)
+#### int
 
-3. 条件分岐
+```java
+public class IntTest {
+    public static void main(String[] args) {
+        int num = 42;
+        System.out.println(num);
+    }
+}
+```
 
-   - [If 文](src/IfTest.java)
-   - [If Else 文](src/IfElseTest.java)
-   - [Else if 文](src/ElseIfTest.java)
+#### string
 
-4. 繰り返し処理
+```java
+public class StringTest {
+    public static void main(String[] args) {
+        String str = "Hello, World!";
+        System.out.println(str);
+    }
+}
+```
 
-   - [for 文](src/ForTest.java)
-   - [途中経過の表示](src/ForTest2.java)
-   - [If 文と For 文の組み合わせ](src/IfAndFor.java)
+#### intの計算
 
-5. 配列
+```java
+public class CalcInt {
+    public static void main(String[] args) {
+        int num1 = 42;
+        int num2 = 7;
+        int sum = num1 + num2;
+        System.out.println(sum);
+    }
+}
+```
 
-   - [配列](src/ArrayTest.java)
+#### String の計算
+
+```java
+public class CalcString {
+    public static void main(String[] args) {
+        String str1 = "Hello, ";
+        String str2 = "World!";
+        String str3 = str1 + str2;
+        System.out.println(str3);
+    }
+}
+```
+
+### 3. 条件分岐
+
+#### If
+
+```java
+public class IfTest {
+    public static void main(String[] args) {
+        int num = 42;
+        if (num > 0) {
+            System.out.println("The number is positive.");
+        }
+        if (num <= 0) {
+            System.out.println("The number is not positive.");
+        }
+    }
+}
+```
+
+#### If and Else
+
+```java
+public class IfElseTest {
+    public static void main(String[] args) {
+        int num = 42;
+        if (num > 0) {
+            System.out.println("The number is positive.");
+        } else {
+            System.out.println("The number is not positive.");
+        }
+    }
+}
+```
+
+#### Else If
+
+```java
+public class ElseIfTest {
+    public static void main(String[] args) {
+        int num = 42;
+        if (num > 0) {
+            System.out.println("The number is positive.");
+        } else if (num < 0) {
+            System.out.println("The number is negative.");
+        } else {
+            System.out.println("The number is zero.");
+        }
+    }
+}
+```
+
+### 4. 繰り返し処理
+
+#### For
+
+```java
+public class ForTest {
+    public static void main(String[] args) {
+        int sum = 0;
+        for (int i = 0; i < 5; i++) {
+            sum += i;
+        }
+        System.out.println(sum);
+    }
+}
+```
+
+```java
+public class ForTest2 {
+    public static void main(String[] args) {
+        for (int i = 0; i < 5; i++) {
+            System.out.println(i);
+        }
+    }
+}
+```
+
+### If と Forの併用
+
+```java
+public class IfAndFor {
+    public static void main(String[] args) {
+        int sum = 0;
+        for (int i = 0; i < 5; i++) {
+            if (i % 2 == 0) {
+                sum += i;
+            }
+        }
+        System.err.println("Sum of even numbers from 0 to 4:" + sum);
+    }
+}
+```
+
+### 5. 配列
+
+### Array
+
+```java
+public class ArrayTest {
+    public static void main(String[] args) {
+        int[] arr = new int[5];
+        for (int i = 0; i < 5; i++) {
+            arr[i] = i;
+        }
+        int sum = 0;
+        for (int i = 0; i < 5; i++) {
+            sum += arr[i];
+        }
+        System.err.println("Sum of numbers from 0 to 4:" + sum);
+    }
+}
+```
