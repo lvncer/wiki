@@ -1,5 +1,34 @@
 # 01 Valorant 射撃場
 
+## 実装方針
+
+### フローチャート
+
+```mermaid
+flowchart TD
+    A["StartPanelを撃つ"] --> B{"State が Playing?"}
+    B -- "はい" --> X["無視"]
+    B -- "いいえ" --> C["StartTest: Score=0, Remaining=30, State=Playing"]
+    C --> D["SpawnNextBot"]
+    D --> E["Bot出現 + タイマー開始"]
+    E --> F{"どうなった?"}
+    F -- "撃たれた" --> G["OnBotFinished: bKilled=true"]
+    F -- "時間切れ" --> H["OnBotFinished: bKilled=false"]
+    G --> I["Score+1, Remaining-1"]
+    H --> J["Remaining-1"]
+    I --> K{"Remaining が 0?"}
+    J --> K
+    K -- "いいえ" --> D
+    K -- "はい" --> L["EndTest: State=Finished, 最終スコア表示"]
+    L --> A
+```
+
+### ちょっと豆知識
+
+- **Hitscan**：DOOM（1993）の時代からある古典的な撃ち方。VALORANTの銃も基本はこれだよ。
+- **Event Dispatcher**：デザインパターンの Observer（GoF『Design Patterns』, 1994）そのもの。C++だと Delegate と呼ぶよ。
+- **Blueprint**：UE3 の Kismet（ビジュアルスクリプト）が進化して、UE4（2014）で生まれたよ。
+
 ## 0. 全体の地図
 
 | クラス                     | 持つ変数                                                                       | 関数・イベント                                                                      |
