@@ -38,7 +38,9 @@ Pickup BP をダブルクリックして、Event ActorBeginOverlap を探す。
 
 ### BP_ShooterPickupに触れたら銃を取り出す
 
-- **操作してるキャラがテンプレのシューター用じゃない** World Settings の **GameMode Override** を見る。キャラは `Content/Variant_Shooter/Blueprints/FirstPerson` のものになってるはず | `Lvl_Shooter` と同じ GameMode を指定
+| 見る所 | 正しい設定 |
+| --- | --- |
+| 操作してるキャラがテンプレのシューター用じゃない | World Settings の **GameMode Override** を見る。キャラは `Content/Variant_Shooter/Blueprints/FirstPerson` のものになってるはず。`Lvl_Shooter` と同じ GameMode を指定してね |
 
 GameMode は「このレベルのルール」と「誰を操作するか」を決める係だよ。
 ご先祖は Unreal Tournament（1999）の `GameInfo` で、Unreal の伝統的な考え方なの。
@@ -99,6 +101,8 @@ flowchart TD
 | BP_DisplayBoard            | `BoardText`(Text Render)                                                       | 関数 `UpdateDisplay(Score, Remaining)`、関数 `ShowFinalScore(Score)`                |
 | BP_StartPanel              | `Manager`(参照)                                                                | `Event AnyDamage`                                                                   |
 | BP_ShootingTestGameManager | `SpawnArea`、`DisplayBoard`、`Score`、`Remaining`、`TotalSpawns`、`bIsPlaying` | `StartTest`、`SpawnNextBot`、`OnBotFinishedHandler`、`EndTest`、関数 `RefreshBoard` |
+
+※ この表は基本実装（チャレンジ前）の構成だよ。後半の「チャレンジ実装」で `CurrentLifeTime`・`CurrentLabel` や `SetDifficulty`、`ShowReady` が増えるよ。
 
 作る順番はこうだよ。
 
@@ -314,7 +318,7 @@ Output Log や Message Log のエラーに、青いリンクが付いてるこ�
 
 | 名前      | 種類        | 設定                                                                         |
 | --------- | ----------- | ---------------------------------------------------------------------------- |
-| BoardMesh | Static Mesh | Mesh=`Cube`、Scale=(3, 0.1, 1.5)                                             |
+| BoardMesh | Static Mesh | Mesh=`Cube`、Scale=(0.1, 3, 1.5)                                             |
 | BoardText | Text Render | Location=(6, 0, 0)、Text=`READY`、World Size=40、Horizontal Alignment=Center |
 
 文字を X=6 にするのは、板の厚みの半分（0.1×100÷2=5）より少し手前に出すためだよ。文字は +X 側から見ると読めるの。裏返って見えたら、レベル上で板を Yaw 180 回転してね。
@@ -377,8 +381,6 @@ Components パネルで、`PanelText` が `PanelMesh` の**子（インデント
 
 - Text Render は**表側（+X）からしか見えない**の。レベル上で板を Yaw 180 回すと、裏表が入れ替わるよ。
 - 色が白くて見えにくいなら、`PanelText` の **Text Render Color** を変えてみてね。
-
-`BP_DisplayBoard` も同じ作りだから、**Mesh を Cube にして、Scale を (0.1, 3, 1.5)** にしてね。
 
 ---
 
