@@ -17,14 +17,19 @@ macOSのGatekeeper周りだと思うから、最新の対処法とPixeloramaの�
 1. **「アプリケーション」の Pixelorama をダブルクリック。** ブロックのダイアログが出るけど、「ゴミ箱に入れる」は押さずに「完了」で閉じてね。
 2. **システム設定 → プライバシーとセキュリティ → 一番下の「セキュリティ」** へ。「"○○" はブロックされました」と出てるから、「このまま開く（Open Anyway）」を押すよ。ボタンの日本語名は私の記憶ベースだよ。パスワードか Touch ID を求められるはず。
 3. **ボタンが出ない・それでも開かない場合は、ターミナルで隔離フラグを外す。**
+
    ```bash
    xattr -dr com.apple.quarantine /Applications/Pixelorama.app
    ```
+
    itch.io のコメントでも、`xattr -c /Applications/Pixelorama.app` で解決したという報告があるよ。
+
 4. **アイコンが跳ねるだけで何も起きないなら、実行権限が外れてるかも。**
+
    ```bash
    chmod +x /Applications/Pixelorama.app/Contents/MacOS/Pixelorama
    ```
+
    過去にも、Contents/MacOS フォルダで `chmod +x Pixelorama` を実行したら通常どおり開けたという回答があるよ。
 
 ## 注意
