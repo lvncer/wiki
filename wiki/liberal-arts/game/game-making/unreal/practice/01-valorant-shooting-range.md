@@ -1,5 +1,66 @@
 # 01 Valorant 射撃場
 
+## 前提条件
+
+テンプレート: 一人称 / Arena Shooter
+
+### テンプレに入ってるもの
+
+| 欲しいもの                       | ある？       | どこ・中身                                                                                                                                                                                              |
+| -------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 銃を拾う場所（スポナー的なもの） | **ある**     | プレイヤーが武器のピックアップ位置を歩いて通ると、グレネードランチャー、ピストル、ライフルを拾える。BPは `Content/Variant_Shooter/Blueprints/Pickups` にあるよ                                          |
+| 銃のアセット                     | ある         | `Content/Weapons` フォルダに銃の種類ごとのアセットがある                                                                                                                                                |
+| 銃を持って撃つ処理               | ある         | キャラ、プレイヤーコントローラー、ゲームモードは `Content/Variant_Shooter/Blueprints/FirstPerson`。撃つときは左クリックで発射体（Projectile）を生成して、当たった物理有効のアクターに衝撃を与える仕組み |
+| 武器の切り替え                   | 不明         | ドキュメントに切り替えロジックの記述はないから、中を見て確認してね                                                                                                                                      |
+| リスポーン付きのスポナー         | 不明         | ドキュメントに記述なし。Pickup BP の変数に「Respawn」系があるか見てね                                                                                                                                   |
+| 敵AI、キル/デスUI                | あるけど不要 | AI は `Blueprints/AI`、UI は `Variant_Shooter/UI`                                                                                                                                                       |
+
+銃の基底クラスの名前は、ドキュメントでは BPWeaponBase と書かれてるよ。
+ただ綴りが `BP_WeaponBase` かもしれないから、Content Browser で検索して確かめてね。
+
+### テンプレの中身の探し方
+
+Pickup BP をダブルクリックして、Event ActorBeginOverlap を探す。
+そこから先で呼んでるキャラ側の関数が「銃を持たせる処理」だよ。
+迷ったら Ctrl+Shift+F（Find in Blueprints）で "Weapon" を検索してね。
+
+### 射撃場に使うときの注意
+
+- `Lvl_Shooter` は敵がいて撃ってくるから、**新しい空のレベル**で作ってね。
+- 新しいレベルでキャラが出ない、または別のキャラになったら、World Settings の **GameMode Override** を確認してね。
+- `BP_Bot` は、テンプレの敵（State Tree で動くAI）を流用せず、**自作の単純な Actor** がいいよ。AI が絡むと初心者にはややこしいの。
+
+### アリーナシューター豆知識
+
+アリーナシューターは、Quake III Arena や Unreal Tournament（どちらも1999年）が代表格だよ。マップ上の決まった場所に武器を置いて拾わせるのが伝統のスタイルなの。このジャンルは、ロケットランチャーみたいな Projectile 系と、レールガンみたいな Hitscan 系が混ざってるのが定番。だから Arena Shooter テンプレが Projectile なのも自然だし、VALORANT寄りに Hitscan へ寄せていくのも、ジャンル的にはよくある発展の仕方だよ。
+
+まず新しいレベルに Pickup を置いて、拾って撃てるか試してみて！Pickup や弾 BP の中身で「これ何？」ってなったら、スクショ見せてね。いっしょに読むの、頼りにしてるよ！
+
+### BP_ShooterPickupに触れたら銃を取り出す
+
+- **操作してるキャラがテンプレのシューター用じゃない** World Settings の **GameMode Override** を見る。キャラは `Content/Variant_Shooter/Blueprints/FirstPerson` のものになってるはず | `Lvl_Shooter` と同じ GameMode を指定
+
+GameMode は「このレベルのルール」と「誰を操作するか」を決める係だよ。
+ご先祖は Unreal Tournament（1999）の `GameInfo` で、Unreal の伝統的な考え方なの。
+レベルごとの Override が、Project Settings のデフォルトより優先されるよ。
+
+毎回 Override するのが面倒なら、`Project Settings → Maps & Modes → Default GameModes` を `BP_ShooterGameMode` にしておくといいよ。
+新しいレベルでも最初から効くからね。
+
+#### 次の一歩：弾が Apply Damage するか確認
+
+| 順  | やること                                                                                                                        | 見ること                             |
+| --- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| 1   | 空の Actor BP（`BP_Bot`）を作る。Static Mesh を付けて、コリジョンは `BlockAllDynamic` にする                                    | 撃ったとき弾が止まるか               |
+| 2   | `BP_Bot` の Event Graph に `Event AnyDamage` → `Print String`（"HIT!"）を置く                                                   | レベルに置いて撃つと "HIT!" が出るか |
+| 3   | 出なければ、弾 BP（`BP_FirstPersonProjectile`）の Hit 側に `Apply Damage`（Damaged Actor=Other Actor、Base Damage=1以上）を足す | 3 で足した後に "HIT!" が出るか       |
+| 4   | 出たら `Print String` を `Destroy Actor` に替える                                                                               | 撃つと消えれば成功                   |
+
+これが通れば、設計の一番大事な土台ができたことになるよ。
+StartPanel も同じ `Event AnyDamage` で作れるし、あとの Manager 側は全部その上に乗せるだけ。
+
+"HIT!" が出たかどうか、教えてね！
+
 ## 実装方針
 
 ### フローチャート
