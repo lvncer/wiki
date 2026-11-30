@@ -172,7 +172,51 @@ Manager の Event Graph に、一時的にこれを足してね。
 Event BeginPlay -> StartTest
 ```
 
-Play すると、Bot が箱の中のランダムな場所に出るはずだよ。撃つと次の Bot が出て、3秒たっても次が出る。30体で止まれば成功！ 確認できたら、この BeginPlay は消してね。
+Play すると、Bot が箱の中のランダムな場所に出るはずだよ。
+撃つと次の Bot が出て、3秒たっても次が出る。
+30体で止まれば成功！
+確認できたら、この BeginPlay は消してね。
+
+#### `accessed none trying to` が出る問題
+
+たぶん、レベルに置いた Manager の **`SpawnArea` が空っぽ**だよ。
+ただエラー文が「trying to ...」で切れてるから、断定はできないの。
+**「read property」のあとに続く名前**が、原因を教えてくれるよ。
+
+##### 原因を絞る
+
+| 「read property」の後ろ                | 原因                                      | 直し方                                                                                                                                              |
+| -------------------------------------- | ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SpawnArea`                            | Manager の `SpawnArea` が未設定           | 下の手順1                                                                                                                                           |
+| `CallFunc_SpawnActor_ReturnValue` など | Bot の生成に失敗してる                    | `Spawn Actor from Class` の **Class** が `BP_Bot` になってるか確認する。`Collision Handling Override` が `Always Spawn, Ignore Collisions` かも確認 |
+| `DisplayBoard`                         | `RefreshBoard` に `Is Valid` が入ってない | 2-2 のとおり `Is Valid` を挟む                                                                                                                      |
+
+##### 手順1：SpawnArea を設定する
+
+よくある間違いが、**設定する場所を間違えてる**ことだよ。
+
+1. Blueprint の画面じゃなくて、**レベルの画面（Outliner）**で、置いた `BP_ShootingTestGameManager` をクリックする
+2. 右の **Details** にある `SpawnArea` のプルダウンを開く
+3. レベル上の `BP_BotSpawnArea` を選ぶ
+
+Blueprint のエディタ内（Class Defaults）では、レベル上のアクターを選べないの。だから、必ずレベル側から選んでね。
+
+`BP_BotSpawnArea` がプルダウンに出てこなかったら、レベルに置き忘れてるよ。
+
+##### エラーの場所を見つける
+
+Output Log や Message Log のエラーに、青いリンクが付いてることがあるの。
+クリックすると、問題のノードに飛べるよ。
+ここまで分かれば、あとは見るだけで原因が分かるはず。
+
+##### それでも直らなかったら
+
+次の2つを教えてね。
+
+1. エラー文の全文（特に `read property` の後ろ）
+2. Manager を選んだときの Details パネルのスクショ
+
+あとは、`SpawnNextBot` のグラフのスクショがあれば、すぐ見つけられるよ。
 
 ## 3. BP_DisplayBoard（#17、18）
 
@@ -185,7 +229,9 @@ Play すると、Bot が箱の中のランダムな場所に出るはずだよ�
 
 文字を X=6 にするのは、板の厚みの半分（0.1×100÷2=5）より少し手前に出すためだよ。文字は +X 側から見ると読めるの。裏返って見えたら、レベル上で板を Yaw 180 回転してね。
 
-**関数 UpdateDisplay**（入力：`Score` Integer、`Remaining` Integer）
+### 関数 UpdateDisplay
+
+（入力：`Score` Integer、`Remaining` Integer）
 
 ```txt
 Format Text ( Format = "Score: {S}   Remaining: {R}", S <- Score, R <- Remaining )
@@ -194,7 +240,17 @@ Format Text ( Format = "Score: {S}   Remaining: {R}", S <- Score, R <- Remaining
 
 `Format Text` は、`{S}` と `{R}` を書くと入力ピンが自動で出てくるよ。
 
-**関数 ShowFinalScore**（入力：`Score` Integer）
+#### `set text` が `rich text` になる問題
+
+1. Components パネルから BoardText をグラフにドラッグして、Get を選ぶ
+2. その BoardText のピンから線を引っ張って離す
+3. 検索欄に Set Text と入れる
+4. 候補のカテゴリが Rendering > Components > Text Render のものを選ぶ
+5. Format Text の Result を、Set Text の Value につなぐ
+
+### 関数 ShowFinalScore
+
+（入力：`Score` Integer）
 
 ```txt
 Format Text ( Format = "FINISH!  Score: {S}", S <- Score )
@@ -207,9 +263,38 @@ Format Text ( Format = "FINISH!  Score: {S}", S <- Score )
 
 **コンポーネント**：DisplayBoard と同じ作りだよ。名前だけ変えて `PanelMesh` と `PanelText`（Text=`START`）にしてね。
 
+| 見る所                     | 正しい設定                    |
+| -------------------------- | ----------------------------- |
+| `PanelMesh` の Static Mesh | `Cube`                        |
+| `PanelMesh` の Scale       | **(0.1, 3, 1.5)**（X が薄い） |
+| `PanelText` の親           | **DefaultSceneRoot の直下**   |
+| `PanelText` の Location    | (6, 0, 0)                     |
+| `PanelText` の Rotation    | (0, 0, 0)                     |
+
+Cube は 100 の大きさだから、X を 0.1 倍すると厚みが 10 になるの。
+半分の 5 より外側の 6 に文字を置くと、板の表面のすぐ手前に出るよ。
+
+---
+
+### 親の付け替え
+
+Components パネルで、`PanelText` が `PanelMesh` の**子（インデント）**になってないかな？
+
+子になってると、板の Scale を引き継いで、文字が潰れたり埋まったりするの。
+`PanelText` を `DefaultSceneRoot` にドラッグして、兄弟にしてね。
+
+### それでも見えないとき
+
+- Text Render は**表側（+X）からしか見えない**の。レベル上で板を Yaw 180 回すと、裏表が入れ替わるよ。
+- 色が白くて見えにくいなら、`PanelText` の **Text Render Color** を変えてみてね。
+
+`BP_DisplayBoard` も同じ作りだから、**Mesh を Cube にして、Scale を (0.1, 3, 1.5)** にしてね。
+
+---
+
 **変数**：`Manager`（`BP_ShootingTestGameManager` の Object Reference、**Instance Editable**）
 
-**Event Graph**
+Event Graph
 
 ```txt
 Event AnyDamage
@@ -219,18 +304,8 @@ Event AnyDamage
 
 レベルに置いたら、Details の `Manager` で、レベル上の Manager を選んでね。
 
-これで、パネルを撃つ → `StartTest` → Bot が出る、という流れになるよ。終了後にもう一度撃てば、`StartTest` の先頭で `bIsPlaying` が false だから、新しいテストが始まる（#19）よ。
-
-## 5. 通しのテストとハマりポイント
-
-| 症状                   | 原因                                                              |
-| ---------------------- | ----------------------------------------------------------------- |
-| Bot が出ない           | Manager の `SpawnArea` を Details で選び忘れてる                  |
-| `Accessed None` が出る | `SpawnArea`、`DisplayBoard`、`Manager` のどれかを選び忘れてる     |
-| 1体出て止まる          | `Assign` をつなぎ忘れ、またはハンドラの `SpawnNextBot` を呼び忘れ |
-| スコアが2点ずつ入る    | BP_Bot の `FinishBot` の `bFinished` ガードがない                 |
-| 30体より早く終わる     | `Remaining` を、出した数で減らしてる                              |
-| 文字が見えない・裏返る | 板を Yaw 180 で回す                                               |
+これで、パネルを撃つ → `StartTest` → Bot が出る、という流れになるよ。
+終了後にもう一度撃てば、`StartTest` の先頭で `bIsPlaying` が false だから、新しいテストが始まる（#19）よ。
 
 ## 豆知識
 
@@ -238,3 +313,253 @@ Event AnyDamage
 「柵杭問題」とも言って、30本の杭を立てると隙間は29個しかないでしょ？
 数える対象が杭か隙間かで、1ズレるの。
 今回は「終わった数」で数えるって決めたから大丈夫だよ。
+
+## チャレンジ
+
+制作した射撃テストでも、3段階を切り替えられるようにしてください。
+選んだスピードでボットの表示時間が変わり、30回のテストが最後まで実行できれば完成です。
+設定を切り替える画面や操作方法は自由です。
+
+| スピード | 違い                                 |
+| -------- | ------------------------------------ |
+| イージー | ボットが長く表示され、狙う時間がある |
+| ノーマル | イージーより短い時間で消える         |
+| ハード   | 最も短い時間で消える                 |
+
+## 実装方針
+
+| 方式                                | 手間 | 理由                                                                             |
+| ----------------------------------- | ---- | -------------------------------------------------------------------------------- |
+| **撃って選ぶパネル3枚（おすすめ）** | 小   | StartPanel を複製するだけ。マウス操作もいらない                                  |
+| HUD（UMG のボタン）                 | 大   | マウスカーソルの表示と、入力モードの切り替えが必要。FPS だと切り替えがややこしい |
+| キーボード（1/2/3）                 | 小   | UI なしで済むけど、いま何の難易度か分かりにくい                                  |
+
+HUD は、あとで「ゲーム開始前のメニュー画面」として足せるよ。まずはパネルで作るのがいいと思う。
+
+### 設計：難易度は「パネルが持つデータ」にする
+
+流れはこうだよ。
+
+```txt
+Shoot EASY panel   -> Manager.SetDifficulty( 4.0, "EASY" )
+                        -> (not playing) store CurrentLifeTime / CurrentLabel
+                        -> Board shows "READY [EASY]"
+
+Shoot START panel  -> Manager.StartTest
+                        -> SpawnNextBot passes CurrentLifeTime to the new Bot
+```
+
+| クラス                     | 変更                                                                                                                            |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| BP_Bot                     | `LifeTime` を **Expose on Spawn** にする                                                                                        |
+| BP_DifficultyPanel（新規） | `BP_StartPanel` を複製。変数 `Manager`、`LifeTime`(float)、`Label`(Text) を Instance Editable にする                            |
+| Manager                    | 変数 `CurrentLifeTime`(float, 2.5)、`CurrentLabel`(Text, "NORMAL")、イベント `SetDifficulty`、`SpawnNextBot` で LifeTime を渡す |
+| BP_DisplayBoard            | 関数 `ShowReady(Label)` を追加。`UpdateDisplay` と `ShowFinalScore` に `Label` を足す                                           |
+
+### 肝：Bot に難易度を渡す方法
+
+1. `BP_Bot` を開いて、My Blueprint の `LifeTime` を選ぶ
+2. Details で **Instance Editable** と **Expose on Spawn** の両方にチェックを入れる
+3. Compile する
+4. Manager の `Spawn Actor from Class`（Class=`BP_Bot`）に、**Life Time** という入力ピンが増える
+5. そこに `CurrentLifeTime` をつなぐ
+
+ピンが出ないときは、Class を一度 `BP_Bot` に選び直すと出るよ。Bot 側のタイマー処理は、何も変えなくていいの。
+
+### 肝：Manager の SetDifficulty
+
+```txt
+Custom Event SetDifficulty ( InLifeTime, InLabel )
+  -> Branch( bIsPlaying )
+       True  : (nothing)                   <- play中は変更不可
+       False : Set CurrentLifeTime = InLifeTime
+               Set CurrentLabel = InLabel
+               DisplayBoard.ShowReady( CurrentLabel )
+```
+
+DifficultyPanel は、`Event AnyDamage` で `Manager.SetDifficulty( LifeTime, Label )` を呼ぶだけだよ。
+
+### 配置と数値の目安
+
+レベルに3枚置いて、Details で値を変えるの。
+
+| パネル | LifeTime | Label  |
+| ------ | -------- | ------ |
+| EASY   | 4.0      | EASY   |
+| NORMAL | 2.5      | NORMAL |
+| HARD   | 1.5      | HARD   |
+
+数値は遊んで調整してね。
+変数が Instance Editable だから、コンパイルし直さなくても変えられるよ。
+
+### 実装方針豆知識
+
+- 難易度選択の古典は DOOM（1993）だよ。"I'm too young to die" から始まる難易度名で、難易度によって敵の数が変わったの。ゲームの難易度はずっと「パラメータの切り替え」なんだよね。
+- ちょうどいい難しさは、**フロー理論**（チクセントミハイ, 1990）で説明されるよ。難しすぎると不安、簡単すぎると退屈になって、技術に合った所が一番のめり込めるの。
+- 射撃場なら **Fitts の法則**（Paul Fitts, 1954）も使えるよ。的に当てる難しさは、的までの距離と的の大きさで決まるの。だから次の拡張で、時間だけじゃなく**ボットの大きさ**も難易度に混ぜられるよ。
+
+## チャレンジ実装
+
+進め方はこうだよ。
+上から順に作ってね。
+
+| 順  | 作るもの           | 目的                                     |
+| --- | ------------------ | ---------------------------------------- |
+| 1   | BP_Bot             | 生成時に消える時間を受け取れるようにする |
+| 2   | BP_DisplayBoard    | 難易度名を表示できるようにする           |
+| 3   | Manager            | 難易度を覚えて、Bot に渡す               |
+| 4   | BP_DifficultyPanel | 撃つと難易度が変わるパネル               |
+| 5   | レベルに配置       | 3枚置いて、値を設定する                  |
+
+### 手順1：BP_Bot の LifeTime を渡せるようにする
+
+1. `BP_Bot` を開く
+2. My Blueprint の変数 `LifeTime` を選ぶ
+3. Details で **Instance Editable** と **Expose on Spawn** にチェックを入れる
+4. Compile する
+
+Expose on Spawn の値は、BeginPlay より前に入るの。
+だから、いまのタイマー処理は何も変えなくて大丈夫だよ。
+
+### 手順2：BP_DisplayBoard を難易度対応にする
+
+### 2-1. 関数 ShowReady を新規作成
+
+入力：`Label` Text
+
+```txt
+Format Text ( Format = "READY  [{L}]", L <- Label )
+  -> Set Text ( Target = BoardText, Value = Format Text result )
+```
+
+### 2-2. 関数 UpdateDisplay に入力を足す
+
+関数を選んで、Details の Inputs で **+ New**。`Label`（Text）を追加するよ。
+
+```txt
+Format Text ( Format = "{L}  Score: {S}  Remaining: {R}", L <- Label, S <- Score, R <- Remaining )
+  -> Set Text ( Target = BoardText, Value = Format Text result )
+```
+
+### 2-3. 関数 ShowFinalScore に入力を足す
+
+同じように `Label`（Text）を追加してね。
+
+```txt
+Format Text ( Format = "FINISH!  {L}  Score: {S}", L <- Label, S <- Score )
+  -> Set Text ( Target = BoardText, Value = Format Text result )
+```
+
+文字が長くなるから、`BoardText` の World Size を少し小さく（30前後）してね。
+
+Board の BeginPlay で `Set Text` をしてたら、消してね。
+Manager の最初の表示と競合しちゃうの。
+
+### 手順3：Manager を難易度対応にする
+
+#### 3-1. 変数を追加
+
+| 名前            | 型    | 初期値 |
+| --------------- | ----- | ------ |
+| CurrentLifeTime | Float | 2.5    |
+| CurrentLabel    | Text  | NORMAL |
+
+初期値は、Compile してから Details の Default Value に入れてね。
+
+#### 3-2. Custom Event SetDifficulty を作る
+
+Inputs に `InLifeTime`（Float）と `InLabel`（Text）を足してね。
+
+```txt
+Custom Event SetDifficulty ( InLifeTime, InLabel )
+  -> Branch( bIsPlaying )
+       True  : (nothing)
+       False : Set CurrentLifeTime = InLifeTime
+               Set CurrentLabel = InLabel
+               Is Valid ( DisplayBoard )
+                 Valid -> DisplayBoard.ShowReady( CurrentLabel )
+```
+
+プレイ中は `True` で何もしないから、テスト中に難易度は変わらないよ。
+
+#### 3-3. SpawnNextBot の Spawn Actor に Life Time をつなぐ
+
+手順1のあと、`Spawn Actor from Class` に **Life Time** のピンが増えてるはずだよ。
+そこに `CurrentLifeTime` をつないでね。
+ピンが出ないときは、Class を選び直すか、ノードを右クリックして **Refresh Nodes** してね。
+
+#### 3-4. 既存の呼び出しに Label をつなぐ
+
+関数の入力を増やしたから、呼び出し側に新しいピンが出てるよ。
+
+| 場所                              | つなぐもの               |
+| --------------------------------- | ------------------------ |
+| `RefreshBoard` の `UpdateDisplay` | `Label` ← `CurrentLabel` |
+| `EndTest` の `ShowFinalScore`     | `Label` ← `CurrentLabel` |
+
+#### 3-5. 最初の表示
+
+```txt
+Event BeginPlay
+  -> Is Valid ( DisplayBoard )
+       Valid -> DisplayBoard.ShowReady( CurrentLabel )
+```
+
+### 手順4：BP_DifficultyPanel を作る
+
+1. Content Browser で `BP_StartPanel` を右クリック → **Duplicate** で、名前を `BP_DifficultyPanel` にする
+2. 開いて、変数を追加する
+
+   | 名前     | 型                                | 初期値 | Instance Editable          |
+   | -------- | --------------------------------- | ------ | -------------------------- |
+   | Manager  | BP_ShootingTestGameManager の参照 | なし   | する（複製元から引き継ぎ） |
+   | LifeTime | Float                             | 2.5    | する                       |
+   | Label    | Text                              | NORMAL | する                       |
+
+3. Event Graph を直す
+
+   ```txt
+   Event AnyDamage
+     -> Is Valid ( Manager )
+         Valid   -> Manager.SetDifficulty( LifeTime, Label )     <- StartTest から差し替え
+         Invalid -> Print String ( "Manager is None" )
+   ```
+
+4. パネルの文字を自動で変える。My Blueprint の **Construction Script** を開いて、こうつなぐよ。
+
+   ```txt
+   Construction Script
+     -> Set Text ( Target = PanelText, Value = Label )
+   ```
+
+こうすると、レベル上で `Label` を変えるだけで、パネルの文字も変わるの。
+
+### 手順5：レベルに置く
+
+`BP_DifficultyPanel` を3枚置いて、Details で設定してね。
+
+| パネル | Manager        | LifeTime | Label  |
+| ------ | -------------- | -------- | ------ |
+| 1枚目  | Manager を選ぶ | 4.0      | EASY   |
+| 2枚目  | Manager を選ぶ | 2.5      | NORMAL |
+| 3枚目  | Manager を選ぶ | 1.5      | HARD   |
+
+並べ方の目安だよ。パネルの幅が 300 だから、350 以上あけてね。
+
+```txt
+   [EASY]     [NORMAL]     [HARD]
+              [START]
+```
+
+### テスト手順
+
+1. Play → ボードに `READY  [NORMAL]` と出る
+2. HARD を撃つ → `READY  [HARD]` に変わる
+3. START を撃つ → Bot がすぐ消える（1.5秒）
+4. プレイ中に EASY を撃つ → **何も変わらない**
+5. 終了後に EASY を撃つ → `READY  [EASY]`。START を撃つと 4 秒になる
+
+### チャレンジ問題豆知識
+
+作るときに値を渡すのは、プログラミングでいう**コンストラクタ引数**（依存性注入）と同じ考え方だよ。
+「あとから Bot に書き換えに行く」より、「出すときに渡す」ほうが、タイミングのバグが起きにくいの。
