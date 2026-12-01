@@ -30,6 +30,23 @@ In The Lab I found a note instructing someone to send the Item 1156 blueprint by
 There was definitely a Rus Post office in the city.
 Maybe I can trace the package from there?
 
+At the Rus Post office, I found an audio tape with a recorded call from a courier.
+Looks like he never managed to leave the city due to traffic jams at the checkpoints.
+
+He said he'd leave the car right on the road and hide the key under the wheel.
+That means I still have a chance to find the blueprints.
+
+I found the courier's vehicle that might hold the package I need.
+Now I just have to open it - the driver hid the key under the wheel.
+
+I decided to investigate the reasons behind the massive power outage after the blue explosion over Tarkov.
+It turns out an experimental EMP weapon developed by TerraGroup was activated over the city.
+
+But why would they need to shut down the entire city's power?
+
+Perhaps that blue fire was intended to fry all of TerraGroup's electronics with data.
+Or maybe testing the experimental weapon was the real goal behind the whole conflict in Tarkov?
+
 ## Main objectives
 
 - [xx] Obtain the blueprint for Item 1156 (The courier left the trunk key under the wheel)
