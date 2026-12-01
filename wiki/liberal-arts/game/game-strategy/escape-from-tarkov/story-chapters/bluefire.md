@@ -8,6 +8,28 @@ But he confirmed that the epicenter of the blast was the Tarkov city center.
 We agreed that I'll look for a fragment of the device, and Mechanic will study it and share the findings.
 There's hardly any place it could've ended up besides the city streets and the ground zero.
 
+Mechanic examined the fragment I found in the city center.
+Looks like it's one of TerraGroup's technologies.
+
+To learn more, I need to hook a LAN hacking device up in the server room of the underground lab.
+Then Mechanic will try to pull more data from any surviving storage.
+
+Mechanic offered to buy the fragment I found.
+On one hand, I could make a decent payday.
+But I have no idea what Mechanic plans to do with the fragment or where his "research" will lead.
+
+I decided not to sell the fragment to Mechanic.
+A "toy" like that in his hands could turn dangerous again.
+
+Mechanic doesn't believe it's possible to get any more information on Item 1156 after all this time.
+
+Looks like I'll have to figure it out on my own.
+The work on Project 1156 might have been carried out at the local TerraGroup facilities.
+
+In The Lab I found a note instructing someone to send the Item 1156 blueprint by mail.
+There was definitely a Rus Post office in the city.
+Maybe I can trace the package from there?
+
 ## Main objectives
 
 - [xx] Obtain the blueprint for Item 1156 (The courier left the trunk key under the wheel)
