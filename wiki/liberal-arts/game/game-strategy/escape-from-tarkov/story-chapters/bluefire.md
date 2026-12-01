@@ -11,8 +11,12 @@ There's hardly any place it could've ended up besides the city streets and the g
 Mechanic examined the fragment I found in the city center.
 Looks like it's one of TerraGroup's technologies.
 
+[![unknown-device-fragment](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/6/67/Unknown_device_fragment_icon.png/revision/latest?cb=20260211221107)](https://escapefromtarkov.fandom.com/wiki/Unknown_device_fragment)
+
 To learn more, I need to hook a LAN hacking device up in the server room of the underground lab.
 Then Mechanic will try to pull more data from any surviving storage.
+
+[![local-network-hacking-device](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/b/b7/Local_network_hacking_device_icon.png/revision/latest?cb=20260211222604)](https://escapefromtarkov.fandom.com/wiki/Local_network_hacking_device)
 
 Mechanic offered to buy the fragment I found.
 On one hand, I could make a decent payday.
@@ -30,8 +34,14 @@ In The Lab I found a note instructing someone to send the Item 1156 blueprint by
 There was definitely a Rus Post office in the city.
 Maybe I can trace the package from there?
 
+[![note-mentioning-item-#1156](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/e/e2/Note_mentioning_Item_1156_icon.png/revision/latest?cb=20260212014418)](https://escapefromtarkov.fandom.com/wiki/Note_mentioning_Item_1156)
+
 At the Rus Post office, I found an audio tape with a recorded call from a courier.
 Looks like he never managed to leave the city due to traffic jams at the checkpoints.
+
+[![Rus Post audio tape 11.05 / 001](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/e/ec/Rus_Post_audio_tape_11.05_-_001_icon.png/revision/latest?cb=20260212150445)](https://escapefromtarkov.fandom.com/wiki/Rus_Post_audio_tape_11.05_/_001)
+[![Rus Post audio tape 11.05 / 002](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/5/59/Rus_Post_audio_tape_11.05_-_002_icon.png/revision/latest?cb=20260212151318)](https://escapefromtarkov.fandom.com/wiki/Rus_Post_audio_tape_11.05_/_002)
+[![Rus Post audio tape 11.05 / 003](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/5/5f/Rus_Post_audio_tape_11.05_-_003_icon.png/revision/latest?cb=20260212151331)](https://escapefromtarkov.fandom.com/wiki/Rus_Post_audio_tape_11.05_/_003)
 
 He said he'd leave the car right on the road and hide the key under the wheel.
 That means I still have a chance to find the blueprints.
