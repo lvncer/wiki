@@ -49,6 +49,9 @@ That means I still have a chance to find the blueprints.
 I found the courier's vehicle that might hold the package I need.
 Now I just have to open it - the driver hid the key under the wheel.
 
+[![rus-post-car-key](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/9/95/Rus_Post_car_key_icon.png/revision/latest?cb=20251128002832)](https://escapefromtarkov.fandom.com/wiki/Rus_Post_car_key)
+[![item-#1156-specification](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/a/a0/Item_1156_specification_icon.png/revision/latest?cb=20260212145020)](https://escapefromtarkov.fandom.com/wiki/Item_1156_specification)
+
 I decided to investigate the reasons behind the massive power outage after the blue explosion over Tarkov.
 It turns out an experimental EMP weapon developed by TerraGroup was activated over the city.
 
