@@ -7,16 +7,16 @@
 | 伏魔響命 | x | ガランゴルム防具 |
 | 血氣 | | |
 | 狂化 | x | |
-| 奮闘 | | |
-| 業鎧【修羅】 | | |
+| [奮闘](https://gamewith.jp/mhrize/article/show/376787) | | 混沌に呻くゴアマガラ / 傀異克服シャガルマガラ |
+| [業鎧【修羅】](https://gamewith.jp/mhrize/article/show/350349) | | 怨嗟響めくマガイマガド |
 | 龍気変換 | | |
 | 激昂 | | |
 | 血氣覚醒 | x | |
-| 粉塵纏 | | |
+| [粉塵纏](https://gamewith.jp/mhrize/article/show/376785) | | 怪異克服テオテスカトル |
 | 風纏 | | |
 | 蓄積時攻撃強化 | | |
 | 冰気錬成 | | |
-| 天衣無崩 | x | |
+| [天衣無崩](https://gamewith.jp/mhrize/article/show/395777) | x | アマツマガツチ |
 | 狂竜症【蝕】 | | |
 | [狂竜症【翔】](https://gamewith.jp/mhrize/article/show/395772) | | 傀異克服シャガルマガラ |
 | 剛心 | | 剛心珠 |
