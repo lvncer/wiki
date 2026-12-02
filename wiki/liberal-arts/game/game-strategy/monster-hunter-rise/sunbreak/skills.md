@@ -22,6 +22,6 @@
 | [天衣無崩](https://gamewith.jp/mhrize/article/show/395777) | x | アマツマガツチ |
 | [狂竜症【蝕】](https://gamewith.jp/mhrize/article/show/349064) | | シャガルマガラ / 混沌に呻くゴアマガラ / 傀異克服シャガルマガラ / 狂蝕珠【4】 |
 | [狂竜症【翔】](https://gamewith.jp/mhrize/article/show/395772) | | 傀異克服シャガルマガラ |
-| 剛心 | | 剛心珠 |
-| 風紋の一致 | | |
-| 風雷合一 | | |
+| [剛心](https://gamewith.jp/mhrize/article/show/365868) | | エスピナス亜種 / 剛心珠 |
+| [風紋の一致](https://gamewith.jp/mhrize/article/show/265179) | | イブシマキヒコ |
+| [風雷合一](https://gamewith.jp/mhrize/article/show/279647) | | イブシマキヒコ / 百竜ノ淵源ナルハタタヒメ |
