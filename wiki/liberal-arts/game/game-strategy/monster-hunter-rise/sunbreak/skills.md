@@ -4,9 +4,9 @@
 
 | スキル | 錬成落ち | 入手方法 |
 | - | - | - |
-| 伏魔響命 | x | ガランゴルム防具 |
-| 血氣 | | |
-| 狂化 | x | |
+| [伏魔響命](https://gamewith.jp/mhrize/article/show/349065) | x | ガランゴルム |
+| [血氣](https://gamewith.jp/mhrize/article/show/348897) | | メルゼナ / 原初を刻むメルゼナ |
+| [狂化](https://gamewith.jp/mhrize/article/show/376786) | x | 混沌に呻くゴアマガラ |
 | [奮闘](https://gamewith.jp/mhrize/article/show/376787) | | 混沌に呻くゴアマガラ / 傀異克服シャガルマガラ |
 | [業鎧【修羅】](https://gamewith.jp/mhrize/article/show/350349) | | 怨嗟響めくマガイマガド |
 | 龍気変換 | | |
