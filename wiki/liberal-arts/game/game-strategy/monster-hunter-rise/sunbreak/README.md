@@ -1,5 +1,6 @@
 # Monster Hunter Sunbreak
 
+- [【サンブレイク】オトモ偵察隊の場所とおすすめ【モンハンライズ】](https://gamewith.jp/mhrize/article/show/350095)
 - [モンハン史上最もヤバいサンブレイク環境をテンプレと共に振り返る](https://www.youtube.com/watch?v=fzwpxw6_UUY)
 
 ## クリア後の解放要素
