@@ -28,9 +28,20 @@
 
 ### Loyalty Level 3
 
-- [ ] Lost Contact
-- [ ] Charity
+- [x] Lost Contact
+- [ ] Tarkov-Style Diplomacy
+- [x] Charity
+- [x] Drug Trafficking
+- [ ] Invasive Therapy
+- [x] Disease History
+- [x] Seaside Vacation
+- [x] Car Repair
 - [ ] Colleagues
+
+### Loyalty Level 4
+
+- [ ] Beneath The Streets
+- [ ] Decontamination Service
 
 ### Essential Tasks
 
@@ -46,19 +57,11 @@
 
 ### ???
 
-- [ ] Car Repair
-- [ ] Disease History
-- [ ] Decontamination Service
-- [ ] Tarkov-Style Diplomacy
 - [ ] A Difficult Choice
 - [ ] Crisis
-- [ ] Invasive Therapy
-- [ ] Seaside Vacation
-- [ ] Drug Trafficking
 - [ ] Quality Standard
 - [ ] Thirsty - Echo
 - [ ] Thirsty - Secrets
-- [ ] Beneath The Streets
 - [ ] This Tape Sucks
 - [ ] War Never Changes
 - [ ] Biochemistry
