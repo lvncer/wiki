@@ -98,6 +98,44 @@ I need to find out who attacked him and where they took him.
 
 
 
+Skier says the current top dog among the customs bandits is Reshala.
+He's the one who knows what happened to Pasha.
+
+But he's unlikely to share it willingly.
+Looks like I'll have to dig it up myself.
+
+Reshala must have some stash or warehouse in the customs area.
+And of course, it'll be locked.
+
+I found a bunkhouse where Reshala keeps some of his stuff.
+Looks like some of the courier's seized belongings are here too.
+
+In Reshala's bunkhouse, I found a note with an address the bandits got from the courier.
+Looks like after attacking him, Reshala's people went there to grab Kozlov's evidence.
+
+
+
+While searching through Pasha's seized belongings, I found Kozlov's letter.
+It seems he managed to transfer all his evidence to an audio tape which he wanted to share with Anastasia.
+
+
+
+Reshala's notes are hard to follow, but he's definitely in contact with someone among the traders.
+Could it be that Skier is closer to Reshala than he's admitting?
+
+
+
+Kozlov put up a fight, even managed to take someone down.
+But he didn't stand a chance against the bandits. According to Reshala's note from the bunkhouse, they didn't find anything.
+Maybe the evidence is still hidden around here somewhere.
+
+I found the audio tape that Kozlov had hidden from the bandits in the flowerbed outside the building.
+
+It reveals that Shkurenko had been working with Chepyga even before the conflict in Tarkov, intending to funnel weapons and medicine so his gang could quickly take control of the city.
+
+It seems they knew all along that the conflict in Tarkov was coming.
+Everything since the blockade might have been orchestrated.
+But who was pulling the strings?
 
 ## Main objectives
 
