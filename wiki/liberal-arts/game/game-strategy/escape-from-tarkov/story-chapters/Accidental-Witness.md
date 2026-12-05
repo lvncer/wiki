@@ -75,7 +75,7 @@ That means I might find old mail or a delivery somewhere in the stairwell.
 I found a letter from Kozlov in Anastasia's mailbox.
 It looks like he had compromising material on Yaroslav Shkurenko, the regional deputy minister of economy.
 
-
+[![letter-from-the-mailbox](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/8/8f/Letter_from_the_mailbox_icon.png/revision/latest?cb=20260209175407)](https://escapefromtarkov.fandom.com/wiki/Letter_from_the_mailbox)
 
 I stumbled across a newspaper in Anastasia's stairwell.
 It reported Anastasia gearing up for a major investigation, one that targeted people in high positions across Tarkov and Norvinsk.
