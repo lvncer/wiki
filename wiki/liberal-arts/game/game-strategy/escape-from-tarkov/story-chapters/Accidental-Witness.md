@@ -140,6 +140,8 @@ It seems they knew all along that the conflict in Tarkov was coming.
 Everything since the blockade might have been orchestrated.
 But who was pulling the strings?
 
+[![Audio tape with incriminating evidence](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/a/ac/Audio_tape_with_incriminating_evidence_icon.png/revision/latest?cb=20260116034815)](https://escapefromtarkov.fandom.com/wiki/Audio_tape_with_incriminating_evidence)
+
 ## Main objectives
 
 - [x] Locate and obtain Kozlov's evidence
