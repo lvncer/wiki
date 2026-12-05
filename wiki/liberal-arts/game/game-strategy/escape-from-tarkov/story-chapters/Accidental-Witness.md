@@ -99,7 +99,7 @@ Next to the bike, I found a torn envelope, clearly from Kozlov.
 That means the victim was definitely the courier Pasha.
 I need to find out who attacked him and where they took him.
 
-
+[![unsealed-envelope](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/9/97/Unsealed_envelope_icon.png/revision/latest?cb=20260209184149)](https://escapefromtarkov.fandom.com/wiki/Unsealed_envelope)
 
 Skier says the current top dog among the customs bandits is Reshala.
 He's the one who knows what happened to Pasha.
