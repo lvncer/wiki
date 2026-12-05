@@ -29,8 +29,20 @@
 
 ### Loyalty Level 3
 
+- [ ] Safe Corridor
+- [ ] Pyramid Scheme
 - [ ] Missing Cargo
+- [ ] Rigged Game
+- [ ] Top Secret
 - [ ] Classified Technologies
+- [ ] From Hand to Hand
+- [ ] Long Road
+- [ ] Stimulating Demand
+
+### Loyalty Level 4
+
+- [ ] Silent Caliber
+- [ ] Bullshit
 
 ### Essential Tasks
 
@@ -45,18 +57,9 @@
 
 ### ???
 
-- [ ] From Hand to Hand
 - [ ] Vitamins
-- [ ] Silent Caliber
-- [ ] Bullshit
-- [ ] Rigged Game
-- [ ] Safe Corridor
 - [ ] Night Sweep
-- [ ] Long Road
-- [ ] Top Secret
 - [ ] Debtor
-- [ ] Stimulating Demand
-- [ ] Pyramid Scheme
 - [ ] Dangerous Props
 - [ ] Connections Up North
 - [ ] The Higher They Fly
