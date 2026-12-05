@@ -48,7 +48,7 @@ Seems like his gang caused enough trouble to really catch the authorities' atten
 In Chepyga's apartment, I found an issue of a one-page newspaper called The Ninth Circle.
 I wonder if the author is still alive.
 
-
+[![the-ninth-circle-issue-#19](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/a/aa/The_Ninth_Circle_Issue_19_icon.png/revision/latest?cb=20260207012215)](https://escapefromtarkov.fandom.com/wiki/The_Ninth_Circle_Issue_19)
 
 I managed to get into Skier's accomplice's apartment.
 Feels like Chepyga used to hide out here — one of the major crime figures around.
