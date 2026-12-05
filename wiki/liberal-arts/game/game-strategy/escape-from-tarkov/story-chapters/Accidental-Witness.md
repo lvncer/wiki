@@ -32,6 +32,43 @@ I managed to get into Skier's acquaintance's apartment.
 It'd be useful to look around.
 There's got to be a reason Skier wanted this place opened so badly.
 
+I came across a newspaper clipping with an incident report about someone named Chepyga.
+The article says he's one of the most powerful criminals in Norvinsk now.
+
+
+
+I found an FSB report in one of the government folders — surveillance records on Arseny Chepygin.
+Seems like his gang caused enough trouble to really catch the authorities' attention.
+
+
+
+In Chepyga's apartment, I found an issue of a one-page newspaper called The Ninth Circle.
+I wonder if the author is still alive.
+
+
+
+I managed to get into Skier's accomplice's apartment.
+Feels like Chepyga used to hide out here — one of the major crime figures around.
+
+The place has been abandoned for a long time.
+Looks like Chepyga either left the city or is holed up somewhere else.
+
+I need to squeeze that info about Anastasia out of Skier — he said he'd share it.
+Skier screwed me over and didn't give me anything useful.
+But at least he dropped a name. Ragman had some kind of connection with that journalist.
+If anyone knows more about her, it's him.
+
+Ragman handed me the journalist's address: Chekannaya Street, building 13.
+The apartment is supposed to be on the second floor.
+Maybe I'll find a lead on Kozlov and his evidence there.
+
+The journalist clearly set up good security for herself.
+I've got no clue how to get this door open.
+Maybe there's something useful in the entryway.
+
+It doesn't look like anyone's been in the apartment often.
+That means I might find old mail or a delivery somewhere in the stairwell.
+
 ## Main objectives
 
 - [x] Locate and obtain Kozlov's evidence
