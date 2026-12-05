@@ -29,10 +29,19 @@
 
 ### Loyalty Level 3
 
-- [ ] Demonstration Model
-- [ ] Revision - Lighthouse
+- [x] Cargo X
+- [x] Demonstration Model
+- [ ] The Cleaner
+- [x] Revision - Lighthouse
 - [x] Tracker
-- [ ] Revision - Reserve
+- [ ] Gifts from Tarkov
+- [x] Revision - Reserve
+- [ ] Overpopulation
+
+### Loyalty Level 4
+
+- [ ] Samples
+- [ ] Worst Job in the World
 
 ### Essential Tasks
 
@@ -40,25 +49,19 @@
 - [x] Wet Job - Part 2
 - [x] Wet Job - Part 3
 - [x] Wet Job - Part 4
-- [ ] Wet Job - Part 5
+- [x] Wet Job - Part 5
 - [ ] Wet Job - Part 6
 
 ### ???
 
 - [ ] Scrap Metal
-- [ ] Cargo X
 - [ ] The Guide
-- [ ] Samples
 - [ ] TerraGroup Employee
 - [ ] Peacekeeping Mission
-- [ ] The Cleaner
 - [ ] Special Equipment
-- [ ] Gifts from Tarkov
 - [ ] Insomnia
 - [ ] Counteraction
-- [ ] Overpopulation
 - [ ] Trophies
-- [ ] Worst Job in the World
 - [ ] New Paths
 - [ ] Confidential Info
 - [ ] Wiring the Vessel
