@@ -31,12 +31,12 @@
 
 - [ ] Safe Corridor
 - [ ] Pyramid Scheme
-- [ ] Missing Cargo
-- [ ] Rigged Game
+- [x] Missing Cargo
+- [x] Rigged Game
 - [ ] Top Secret
-- [ ] Classified Technologies
+- [x] Classified Technologies
 - [ ] From Hand to Hand
-- [ ] Long Road
+- [x] Long Road
 - [ ] Stimulating Demand
 
 ### Loyalty Level 4
