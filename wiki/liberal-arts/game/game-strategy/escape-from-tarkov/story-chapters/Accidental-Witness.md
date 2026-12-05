@@ -2,7 +2,35 @@
 
 ## Story Context
 
+Next to the dorms, there's a sedan with a threatening message left on it.
 
+It seems one of the residents had a serious debt.
+But this Kozlov was probably not the only debtor in the industrial zone.
+Perhaps he was being hunted for a reason?
+
+It looks like I've found Kozlov's room. Someone left a note on the door.
+
+Judging by the note, Kozlov worked in the repair shop at the customs area.
+His personal belongings might still be there.
+
+
+
+I made it into Kozlov's room. Time to take a good look around and see what's here.
+
+Kozlov clearly had some important information, maybe even dirt on someone.
+According to the letter, he tried to contact a journalist or investigator. Anastasia Mikhailova...
+I need to find out more about her. Maybe one of the traders can help.
+
+Skier says he'll trade the info for a job.
+I need to get into an apartment on Streets of Tarkov.
+I can't just kick the door in, so I'll have to find the key.
+
+He left me a lead: Zmeisky Alley, building 3.
+The apartment is supposed to be on the first floor.
+
+I managed to get into Skier's acquaintance's apartment.
+It'd be useful to look around.
+There's got to be a reason Skier wanted this place opened so badly.
 
 ## Main objectives
 
