@@ -13,7 +13,7 @@ It looks like I've found Kozlov's room. Someone left a note on the door.
 Judging by the note, Kozlov worked in the repair shop at the customs area.
 His personal belongings might still be there.
 
-
+[![note-from-the-repair-shop](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/6/64/Note_from_the_repair_shop_icon.png/revision/latest?cb=20260209212727)](https://escapefromtarkov.fandom.com/wiki/Note_from_the_repair_shop)
 
 I made it into Kozlov's room. Time to take a good look around and see what's here.
 
