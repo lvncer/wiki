@@ -38,7 +38,7 @@ There's got to be a reason Skier wanted this place opened so badly.
 I came across a newspaper clipping with an incident report about someone named Chepyga.
 The article says he's one of the most powerful criminals in Norvinsk now.
 
-
+[![tarkov-herald-summary](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/2/2b/Tarkov_Herald_summary_icon.png/revision/latest?cb=20260207012219)](https://escapefromtarkov.fandom.com/wiki/Tarkov_Herald_summary)
 
 I found an FSB report in one of the government folders — surveillance records on Arseny Chepygin.
 Seems like his gang caused enough trouble to really catch the authorities' attention.
