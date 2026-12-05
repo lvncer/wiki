@@ -16,24 +16,37 @@
 
 ### Loyalty Level 2
 
-- [ ] Dragnet
+- [x] Dragnet
 - [ ] The Huntsman Path - Crooked Cop
 - [x] Cease Fire!
 - [ ] The Huntsman Path - Sellout
 - [x] The Huntsman Path - Big Game
 - [x] Courtesy Visit
 - [x] Every Hunter Knows This
-- [ ] Claustrophobia
+- [x] Claustrophobia
 - [x] The Delicious Sausage
 - [x] Nostalgia
 - [x] The Huntsman Path - Factory Chief
 
 ### Loyalty Level 3
 
-- [ ] Reserve
-- [ ] Fishing Place
-- [ ] The Hermit
+- [x] Reserve
+- [x] The Hermit
+- [x] Forester's Duty
+- [x] Fishing Place
+- [x] The Huntsman Path - Secured Perimeter
+- [x] The Huntsman Path - Liberation
+- [x] The Huntsman Path - Forest Cleaning
+- [ ] The Huntsman Path - Outcasts
+- [ ] Pest Control
 - [ ] The Huntsman Path - Administrator
+- [x] The Huntsman Path - Eraser
+
+### Loyalty Level 4
+
+- [ ] Stray Dogs
+- [ ] Slaughterhouse
+- [ ] The Huntsman Path - Control
 
 ### Essential Tasks
 
@@ -56,22 +69,12 @@
 - [ ] The Survivalist Path - Cold Blooded
 - [ ] The Survivalist Path - Junkie
 - [ ] The Survivalist Path - Eagle-Owl
-- [ ] The Huntsman Path - Secured Perimeter
-- [ ] The Huntsman Path - Forest Cleaning
 - [ ] The Huntsman Path - Controller
-- [ ] The Huntsman Path - Control
 - [ ] The Huntsman Path - Justice
 - [ ] Hunting Trip
-- [ ] The Huntsman Path - Eraser
-- [ ] The Huntsman Path - Liberation
 - [ ] The Huntsman Path - Sadist
-- [ ] Pest Control
 - [ ] The Huntsman Path - Relentless
-- [ ] The Huntsman Path - Outcasts
-- [ ] Stray Dogs
-- [ ] Slaughterhouse
 - [ ] Broadcast - Part 3
 - [ ] Broadcast - Part 4
 - [ ] Broadcast - Part 5
-- [ ] Forester's Duty
 - [ ] A Wedge Between Us
