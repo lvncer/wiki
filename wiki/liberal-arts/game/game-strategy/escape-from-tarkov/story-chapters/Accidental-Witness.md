@@ -82,7 +82,7 @@ It reported Anastasia gearing up for a major investigation, one that targeted pe
 
 So Kozlov and his compromising material were clearly part of that investigation.
 
-
+[![Tarkov Herald newspaper with article by A. Mikhailova](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/e/ec/Tarkov_Herald_newspaper_with_article_by_A._Mikhailova_icon.png/revision/latest?cb=20260209175424)](https://escapefromtarkov.fandom.com/wiki/Tarkov_Herald_newspaper_with_article_by_A._Mikhailova)
 
 According to Anastasia's letter, Kozlov claims that the courier Pasha knows where to find him along with the compromising material.
 That's the only lead I've got.
