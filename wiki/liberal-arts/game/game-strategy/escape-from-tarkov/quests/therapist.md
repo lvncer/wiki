@@ -46,8 +46,10 @@
 ### Essential Tasks
 
 - [x] Out of Curiosity
+- [ ] Thirsty - Secrets
+- [x] Thirsty - Echo
 - [x] Health Care Privacy - Part 1
-- [ ] Health Care Privacy - Part 2
+- [x] Health Care Privacy - Part 2
 - [ ] Health Care Privacy - Part 3
 - [ ] Health Care Privacy - Part 4
 - [ ] Health Care Privacy - Part 5
@@ -60,8 +62,6 @@
 - [ ] A Difficult Choice
 - [ ] Crisis
 - [ ] Quality Standard
-- [ ] Thirsty - Echo
-- [ ] Thirsty - Secrets
 - [ ] This Tape Sucks
 - [ ] War Never Changes
 - [ ] Biochemistry
