@@ -116,17 +116,17 @@ Looks like some of the courier's seized belongings are here too.
 In Reshala's bunkhouse, I found a note with an address the bandits got from the courier.
 Looks like after attacking him, Reshala's people went there to grab Kozlov's evidence.
 
-
+[![note-with-an-address](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/2/26/Note_with_an_address_icon.png/revision/latest?cb=20260209191231)](https://escapefromtarkov.fandom.com/wiki/Note_with_an_address)
 
 While searching through Pasha's seized belongings, I found Kozlov's letter.
 It seems he managed to transfer all his evidence to an audio tape which he wanted to share with Anastasia.
 
-
+[![letter-from-reshalas-bunkhouse](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/0/0c/Letter_from_Reshala%27s_bunkhouse_icon.png/revision/latest?cb=20260209190221)](https://escapefromtarkov.fandom.com/wiki/Letter_from_Reshala%27s_bunkhouse)
 
 Reshala's notes are hard to follow, but he's definitely in contact with someone among the traders.
 Could it be that Skier is closer to Reshala than he's admitting?
 
-
+[![note-with-a-warning](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/6/61/Note_with_a_warning_icon.png/revision/latest?cb=20260209191211)](https://escapefromtarkov.fandom.com/wiki/Note_with_a_warning)
 
 Kozlov put up a fight, even managed to take someone down.
 But he didn't stand a chance against the bandits. According to Reshala's note from the bunkhouse, they didn't find anything.
