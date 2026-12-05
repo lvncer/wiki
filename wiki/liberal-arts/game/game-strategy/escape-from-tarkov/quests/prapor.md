@@ -33,9 +33,15 @@
 
 ### Loyalty Level 3
 
-- [ ] No Place for Renegades
+- [ ] Easy-Breezy
+- [x] No Place for Renegades
+- [x] Documents
+- [x] The Tarkov Import
+- [x] Special Comms
+- [x] Reconnaissance
 - [ ] Easy Job
-- [ ] The Bunker
+- [x] The Bunker
+- [ ] Ironclad Proof
 
 ### Essential Tasks
 
@@ -55,23 +61,17 @@
 ### ???
 
 - [ ] Oil Run
-- [ ] Documents
 - [ ] The Art of Explosion
-- [ ] The Tarkov Import
 - [ ] Getting Some Air
-- [ ] Easy-Breezy
 - [ ] Unique Experience
 - [ ] Special Order
 - [ ] Regulated Materials
-- [ ] Ironclad Proof
 - [ ] Intimidator
 - [ ] Escort
 - [ ] Our Own Land
-- [ ] Reconnaissance
 - [ ] Best Job in the World
 - [ ] Green Corridor
 - [ ] Viewer
-- [ ] Special Comms
 - [ ] Forge a Friendship
 - [ ] Half-Empty
 - [ ] Stick in the Wheel
