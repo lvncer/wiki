@@ -1,3 +1,43 @@
 # CHAPTER: Accidental Witness
 
 ## Story Context
+
+
+
+## Main objectives
+
+- [x] Locate and obtain Kozlov's evidence
+- [x] Locate Kozlov's hideout
+  - I need to check the third house on Tsvetochnaya Street in the village near the Health Resort
+- [x] Investigate Reshala's bunkhouse
+- [x] Locate Reshala's stash
+- [x] Talk to Skier
+- [x] Search the ambush spot
+- [x] Locate courier Pasha
+  - It's best I look around the dorms on Customs
+- [xx] Learn more about Anastasia
+- [xx] Investigate the entrance to Anastasia's building
+- [x] Locate Anastasia's apartment
+- [x] Talk to Ragman
+- [x] Report to Skier
+- [xx] Read the documents in Skier's accomplice's apartment
+- [xx] Learn more about Skier's accomplice
+- [x] Access Skier's accomplice's apartment
+- [x] Ask the traders about Anastasia
+- [x] Find out what Kozlov was involved in
+- [x] Read the note on Kozlov's door
+- [x] Figure out where Kozlov lived
+
+## Optional objectives
+
+- [xx] Locate and neutralize Reshala
+- [x] Obtain Reshala's work notes
+- [x] Obtain courier Pasha's belongings
+- [xx] Obtain the key to Reshala's stash
+  - He must be holding this key on him
+- [xx] Investigate the apartment
+- [xx] Find the key to the apartment
+- [xx] Investigate Kozlov's room
+- [x] Figure out where to get Kozlov's key
+  - I should look around the floor, perhaps Kozlov spoke with some of the neighbors
+- [x] Access Kozlov's room
