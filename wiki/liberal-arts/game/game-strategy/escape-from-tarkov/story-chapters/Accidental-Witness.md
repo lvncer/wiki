@@ -18,7 +18,8 @@ His personal belongings might still be there.
 I made it into Kozlov's room. Time to take a good look around and see what's here.
 
 Kozlov clearly had some important information, maybe even dirt on someone.
-According to the letter, he tried to contact a journalist or investigator. Anastasia Mikhailova...
+According to the letter, he tried to contact a journalist or investigator.
+Anastasia Mikhailova...
 I need to find out more about her. Maybe one of the traders can help.
 
 [![letter-from-Kozlovs-room](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/c/c3/Letter_from_Kozlov%27s_room_icon.png/revision/latest?cb=20260116031440)](https://escapefromtarkov.fandom.com/wiki/Letter_from_Kozlov%27s_room)
