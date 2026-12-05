@@ -43,7 +43,7 @@ The article says he's one of the most powerful criminals in Norvinsk now.
 I found an FSB report in one of the government folders — surveillance records on Arseny Chepygin.
 Seems like his gang caused enough trouble to really catch the authorities' attention.
 
-
+[![FSB-report](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/d/d0/FSB_report_icon.png/revision/latest?cb=20260105193325)](https://escapefromtarkov.fandom.com/wiki/FSB_report)
 
 In Chepyga's apartment, I found an issue of a one-page newspaper called The Ninth Circle.
 I wonder if the author is still alive.
