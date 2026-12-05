@@ -69,6 +69,36 @@ Maybe there's something useful in the entryway.
 It doesn't look like anyone's been in the apartment often.
 That means I might find old mail or a delivery somewhere in the stairwell.
 
+I found a letter from Kozlov in Anastasia's mailbox.
+It looks like he had compromising material on Yaroslav Shkurenko, the regional deputy minister of economy.
+
+
+
+I stumbled across a newspaper in Anastasia's stairwell.
+It reported Anastasia gearing up for a major investigation, one that targeted people in high positions across Tarkov and Norvinsk.
+
+So Kozlov and his compromising material were clearly part of that investigation.
+
+
+
+According to Anastasia's letter, Kozlov claims that the courier Pasha knows where to find him along with the compromising material.
+That's the only lead I've got.
+
+Kozlov mentioned that Pasha started riding a bike because he was being pressured.
+My first step is to examine the area around the customs dorms where Kozlov lived.
+
+I couldn't track down the courier, but it looks like I came across the spot where local thugs had cornered him.
+
+They wrecked his bike and beat him up.
+Maybe there are other clues nearby?
+
+Next to the bike, I found a torn envelope, clearly from Kozlov.
+That means the victim was definitely the courier Pasha.
+I need to find out who attacked him and where they took him.
+
+
+
+
 ## Main objectives
 
 - [x] Locate and obtain Kozlov's evidence
