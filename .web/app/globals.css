@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* コードブロックの配色テーマ。ここを差し替えると色分けの色が変わる */
+@import "highlight.js/styles/github-dark.css";
 
 @config "../tailwind.config.ts";
 
@@ -99,6 +101,15 @@ marker {
 :root.dark .prose :where(code):not(:where(pre code)) {
   color: #ff7b72;
   background-color: rgba(110, 118, 129, 0.4);
+}
+
+/* 背景と余白は prose の pre に任せ、配色テーマ側の指定は打ち消す(文字色の種類だけ使う) */
+.prose pre code.hljs {
+  display: inline;
+  overflow: visible;
+  padding: 0;
+  color: inherit;
+  background: transparent;
 }
 
 .prose li.task-list-item {
