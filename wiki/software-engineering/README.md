@@ -14,9 +14,12 @@ title: "software-engineering" # gen_index
 
 ### サブトピック
 
-- [software-engineering/design](./design/README.md)
-- [implementation](./implementation/README.md)
-- [software-engineering/operation](./operation/README.md)
+- [software-engineering/architecture](./architecture/README.md)
+- [foundations](./foundations/README.md)
+- [frameworks](./frameworks/README.md)
+- [infra](./infra/README.md)
+- [Programming Langueges](./programming-lang/README.md)
 - [quality](./quality/README.md)
+- [workflow](./workflow/README.md)
 
 <!-- index:end -->
