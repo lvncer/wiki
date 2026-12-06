@@ -2,15 +2,15 @@
 
 Wiki本文の Markdown 内で使える、独自の装飾用インラインタグの対応表。
 `lib/content/markdown.ts` の変換パイプラインは `rehype-raw` + `remark-rehype({ allowDangerousHtml: true })` により
-生 HTML タグをそのまま通すため、下記タグは **CSS を追加するだけ** で有効化できる(パイプライン改造は不要)。
+生 HTML タグをそのまま通すため、下記タグは **スタイルを追加するだけ** で有効化できる(パイプライン改造は不要)。
 
 ## 対応表
 
-| タグ | 効果 | CSS 実装 |
+| タグ | 効果 | Tailwind 実装 |
 |---|---|---|
-| `<underline>テキスト</underline>` | 下線を引く | `text-decoration: underline;` |
-| `<red>テキスト</red>` | 文字色を赤にする | `color: #dc2626;` |
-| `<marker>テキスト</marker>` | 背景にマーカー(ハイライト)を引く | `background: #fef08a;` |
+| `<underline>テキスト</underline>` | 下線を引く | `underline` |
+| `<red>テキスト</red>` | 文字色を赤にする | `text-[#dc2626]` |
+| `<marker>テキスト</marker>` | 背景にマーカー(ハイライト)を引く | `bg-[#fef08a]` |
 
 ## 組み合わせ(入れ子)
 
@@ -23,4 +23,4 @@ Wiki本文の Markdown 内で使える、独自の装飾用インラインタグ
 
 ## 実装ステータス
 
-実装済み。CSS は `app/globals.css` に定義。
+実装済み。スタイルは `.web/components/articleStyles.ts` に定義。
