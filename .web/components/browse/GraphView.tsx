@@ -115,7 +115,8 @@ export default function GraphView() {
 
   const isDimmed = useCallback(
     (id: string) => {
-      if (!hoverId) return false;
+      // ルートの id は空文字("")なので、falsy 判定ではなく null かどうかで「ホバーなし」を見分ける。
+      if (hoverId === null) return false;
       if (id === hoverId) return false;
       return !neighborsRef.current.get(hoverId)?.has(id);
     },
