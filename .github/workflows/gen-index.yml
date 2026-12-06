@@ -1,0 +1,44 @@
+name: Generate wiki index
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "wiki/**"
+      - ".scripts/gen_index.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gen-index-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  gen-index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          # 実行待ちの間にブランチが進んでも、常に最新の状態から生成する
+          ref: ${{ github.ref_name }}
+
+      # 標準ライブラリだけで動くので依存インストールは不要。
+      # オプションは毎回同じ指定にすること(gen_index.py の冒頭コメント参照)
+      - name: Generate index
+        run: python3 .scripts/gen_index.py --titles --containers --write
+
+      # [auto-index] は .web/lib/content/git.ts が変更履歴から除外するための目印
+      - name: Commit and push if changed
+        run: |
+          git add wiki
+          if git diff --cached --quiet; then
+            echo "No index changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update wiki index [auto-index]"
+          git pull --rebase
+          git push

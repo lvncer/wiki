@@ -23,7 +23,7 @@ export default function SortableTables() {
       let dir: "asc" | "desc" = "asc";
 
       const toolbar = document.createElement("div");
-      toolbar.className = "mb-1 flex justify-end";
+      toolbar.className = "table-toolbar flex justify-end";
       const resetBtn = document.createElement("button");
       resetBtn.type = "button";
       resetBtn.textContent = "デフォルトの並びに戻す";

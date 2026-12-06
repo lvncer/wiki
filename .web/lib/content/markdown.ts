@@ -1,5 +1,14 @@
 import path from "node:path";
+import dockerfile from "highlight.js/lib/languages/dockerfile";
+import dos from "highlight.js/lib/languages/dos";
+import glsl from "highlight.js/lib/languages/glsl";
+import powershell from "highlight.js/lib/languages/powershell";
+import vim from "highlight.js/lib/languages/vim";
+import { common } from "lowlight";
 import { toString as mdastToString } from "mdast-util-to-string";
+import rehypeHighlight, {
+  type Options as HighlightOptions,
+} from "rehype-highlight";
 import rehypeRaw from "rehype-raw";
 import rehypeSlug from "rehype-slug";
 import rehypeStringify from "rehype-stringify";
@@ -11,6 +20,16 @@ import { visit } from "unist-util-visit";
 import { copyAssetToPublic } from "./assets";
 import { resolveLink } from "./links";
 import { fileToSlug } from "./slug";
+
+/** コードブロックの色分け設定。言語指定が無いブロックは色分けしない。 */
+const HIGHLIGHT_OPTIONS: HighlightOptions = {
+  // common に無い言語のうち、wiki 内で使われているものを足している
+  languages: { ...common, dockerfile, dos, glsl, powershell, vim },
+  // highlight.js に GDScript が無いので、構文が近い Python で代用する
+  aliases: { python: ["gdscript"] },
+  // mermaid は MermaidDiagrams が図に変換するので触らない
+  plainText: ["mermaid"],
+};
 
 type MdastLike = Parameters<typeof visit>[0];
 type LinkNode = {
@@ -233,6 +252,7 @@ export function processMarkdown(
     .use(rehypeSlug)
     .use(() => rehypeCollectHeadings(headings))
     .use(() => rehypeRewriteRawHtml(absFile, linkedNotes))
+    .use(rehypeHighlight, HIGHLIGHT_OPTIONS)
     .use(rehypeStringify);
 
   const mdastTree = processor.parse(content);

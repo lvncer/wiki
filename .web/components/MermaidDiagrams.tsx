@@ -17,8 +17,7 @@ function convertCodeBlocks() {
     const pre = code.closest("pre");
     if (!pre) continue;
     const container = document.createElement("div");
-    container.className =
-      "mermaid-diagram my-4 flex justify-center overflow-x-auto";
+    container.className = "mermaid-diagram flex justify-center overflow-x-auto";
     container.dataset.mermaidSource = code.textContent ?? "";
     pre.replaceWith(container);
   }

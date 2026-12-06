@@ -1,3 +1,4 @@
+import { ARTICLE_CLASS } from "./articleStyles";
 import CodeBlockEnhancer from "./CodeBlockEnhancer";
 import MermaidDiagrams from "./MermaidDiagrams";
 import SortableTables from "./SortableTables";
@@ -7,7 +8,7 @@ export default function MarkdownArticle({ html }: { html: string }) {
   return (
     <>
       <article
-        className="prose dark:prose-invert max-w-none"
+        className={ARTICLE_CLASS}
         dangerouslySetInnerHTML={{ __html: html }}
       />
       <SortableTables />

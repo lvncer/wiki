@@ -28,6 +28,11 @@ function loadGitHistory(): Map<string, GitFileInfo> {
         "-c",
         "core.quotepath=false", // 日本語ファイル名が8進数エスケープされるのを防ぐ
         "log",
+        // 索引の自動更新コミット(.github/workflows/gen-index.yml)は、
+        // 作成者・最終更新日・直近の変更履歴の対象にしない。
+        "--fixed-strings",
+        "--invert-grep",
+        "--grep=[auto-index]",
         `--format=${COMMIT_PREFIX}%H${FIELD_SEP}%an${FIELD_SEP}%aI`,
         "--name-only",
         "--",

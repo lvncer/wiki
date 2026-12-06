@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* コードブロックの配色テーマ。ここを差し替えると色分けの色が変わる */
+@import "highlight.js/styles/github-dark.css";
 
 @config "../tailwind.config.ts";
 
@@ -28,136 +30,28 @@
   color-scheme: dark;
 }
 
-/* sticky header(高さ約59px)の下に見出しが隠れないよう、目次クリック時のスクロール位置を
-   見出し側にオフセットする(scrollIntoView / URL の #id ジャンプ双方に効く)。 */
-.prose :where(h2, h3, h4, h5, h6) {
-  scroll-margin-top: 76px;
-}
+/*
+  記事本文の見た目は components/articleStyles.ts に Tailwind で書く。
+  ここは、そこで使う別名(長いセレクタに名前を付けたもの)の定義だけ。
+*/
+@custom-variant body-p (& :where(p:not(li p)));
+@custom-variant nested-list (& :is(ul, ol) :is(ul, ol));
+@custom-variant after-heading (& :is(h2, h3, h4, hr) + *);
+@custom-variant inline-code (& :where(code):not(:where(pre code)));
+@custom-variant task-item (& li.task-list-item);
+@custom-variant task-box (& li.task-list-item input[type="checkbox"]);
+@custom-variant task-failed (& li.task-failed);
+@custom-variant summary-line (& details > summary);
+/* JS が後付けする要素。:where で強さを抑え、見出し直後の「余白 0」に負けるようにしている */
+@custom-variant code-block (& :where(.code-block));
+@custom-variant diagram (& :where(.mermaid-diagram));
+@custom-variant table-toolbar (& :where(.table-toolbar));
 
-.broken-link {
-  color: #989898;
-  text-decoration: line-through;
-  cursor: default;
-}
-
-details > summary {
-  cursor: pointer;
-  list-style: none;
-}
-
-details > summary::-webkit-details-marker {
-  display: none;
-}
-
-details > summary::before {
-  content: "▸";
-  display: inline-block;
-  width: 1em;
-  color: #767676;
-}
-
-details[open] > summary::before {
-  content: "▾";
-}
-
-underline {
-  text-decoration: underline;
-}
-
-red {
-  color: #dc2626;
-}
-
-:root.dark red {
-  color: #f87171;
-}
-
-marker {
-  background: #fef08a;
-  padding: 0 0.15em;
-  border-radius: 0.15em;
-}
-
-:root.dark marker {
-  background: #854d0e;
-  color: #fef9c3;
-}
-
-.prose :where(code):not(:where(pre code))::before,
-.prose :where(code):not(:where(pre code))::after {
-  content: none;
-}
-
-.prose :where(code):not(:where(pre code)) {
-  color: #cf222e;
-  background-color: rgba(175, 184, 193, 0.2);
-  border-radius: 0.3em;
-  padding: 0.15em 0.4em;
-  font-weight: 500;
-}
-
-:root.dark .prose :where(code):not(:where(pre code)) {
-  color: #ff7b72;
-  background-color: rgba(110, 118, 129, 0.4);
-}
-
-.prose li.task-list-item {
-  list-style: none;
-  display: flex;
-  align-items: center;
-}
-
-.prose li.task-list-item input[type="checkbox"] {
-  appearance: none;
-  -webkit-appearance: none;
-  flex-shrink: 0;
-  width: 1.15rem;
-  height: 1.15rem;
-  margin-right: 0.5em;
-  border: 2px solid #9ca3af;
-  border-radius: 0.25rem;
-  display: inline-grid;
-  place-content: center;
-}
-
-:root.dark .prose li.task-list-item input[type="checkbox"] {
-  border-color: #6b7280;
-}
-
-.prose li.task-list-item input[type="checkbox"]:checked {
-  border-color: #16a34a;
-  background-color: #16a34a;
-}
-
-:root.dark .prose li.task-list-item input[type="checkbox"]:checked {
-  border-color: #4ade80;
-  background-color: #4ade80;
-}
-
-.prose li.task-list-item input[type="checkbox"]:checked::before {
-  content: "\2713";
-  color: #fff;
-  font-size: 0.75rem;
-  line-height: 1;
-}
-
-.prose li.task-failed::before {
-  content: "\2715";
-  flex-shrink: 0;
-  display: inline-grid;
-  place-content: center;
-  width: 1.15rem;
-  height: 1.15rem;
-  margin-right: 0.5em;
-  border: 2px solid #dc2626;
-  border-radius: 0.25rem;
-  background-color: #dc2626;
-  color: #fff;
-  font-size: 0.75rem;
-  line-height: 1;
-}
-
-:root.dark .prose li.task-failed::before {
-  border-color: #f87171;
-  background-color: #f87171;
+/* 背景と余白は prose の pre に任せ、配色テーマ側の指定は打ち消す(文字色の種類だけ使う) */
+.prose pre code.hljs {
+  display: inline;
+  overflow: visible;
+  padding: 0;
+  color: inherit;
+  background: transparent;
 }

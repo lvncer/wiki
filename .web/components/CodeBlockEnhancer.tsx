@@ -33,7 +33,7 @@ function enhanceCodeBlocks() {
     const lang = langClass ? langClass.slice("language-".length) : null;
 
     const wrapper = document.createElement("div");
-    wrapper.className = "code-block my-4 overflow-hidden rounded-md";
+    wrapper.className = "code-block overflow-hidden rounded-md";
 
     const toolbar = document.createElement("div");
     toolbar.className =
