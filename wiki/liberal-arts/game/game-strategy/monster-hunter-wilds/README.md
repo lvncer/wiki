@@ -1,5 +1,5 @@
 ---
-title: "monster-hunter-wilds" # gen_index
+title: "Monster Hunter Wilds" # gen_index
 ---
 
 # Monster Hunter Wilds
@@ -12,6 +12,7 @@ title: "monster-hunter-wilds" # gen_index
 
 ### ノート
 
-- [モンハンワイルズ](./monster-hunter-wilds.md)
+- [巨戟アーティア理論値](./attire.md)
+- [スキル](./skills.md)
 
 <!-- index:end -->

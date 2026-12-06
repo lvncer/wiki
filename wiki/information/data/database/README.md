@@ -25,6 +25,7 @@ title: "database" # gen_index
 - [B-tree Index 再構成](./btree-reconst.md)
 - [index](./index.md)
 - [データベースにおけるロック入門](./lock.md)
+- [既存サービスの逆算設計](./reverse-engineered-design-of-existing-services.md)
 - [セットアップ](./setup-mysql-windows.md)
 - [Setup Mysql](./SETUP_mysql.md)
 - [現在のトランザクション](./transaction-now.md)

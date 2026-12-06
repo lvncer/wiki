@@ -25,6 +25,19 @@ title: "Story Chapters" # gen_index
 
 ### サブトピック
 
-- [chapter](./chapter/README.md)
+- [references](./references/README.md)
+
+### ノート
+
+- [CHAPTER: Accidental Witness](./Accidental-Witness.md)
+- [CHAPTER: Batya](./Batya.md)
+- [Chapter: Blue Fire](./bluefire.md)
+- [CHAPTER: Boreas](./Boreas.md)
+- [Chapter: Falling Skies](./falling-skies.md)
+- [CHAPTER: The Labyrihth](./The-Labyrinth.md)
+- [CHAPTER: The Ticket](./the-ticket.md)
+- [CHAPTER: The Unheard](./The-Unheard.md)
+- [CHAPTER: They Are Already Here](./They-Are-Already-Here.md)
+- [CHAPTER Tour](./tour.md)
 
 <!-- index:end -->

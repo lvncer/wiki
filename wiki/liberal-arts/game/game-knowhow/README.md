@@ -27,7 +27,6 @@ title: "ゲームノウハウ" # gen_index
 - [まず大前提](./promote-on-tgs.md)
 - [PROMOTE](./PROMOTE.md)
 - [ローグライク vs ローグライト](./roguelike-vs-roguelite.md)
-- [まず最優先で見てほしいやつ](./should-watch-contents-create-indie.md)
 - [UIの参考資料](./ui.md)
 
 <!-- index:end -->

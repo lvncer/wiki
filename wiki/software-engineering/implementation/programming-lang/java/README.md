@@ -1,5 +1,5 @@
 ---
-title: "Java Basic" # gen_index
+title: "Java" # gen_index
 ---
 
 # Java

@@ -12,6 +12,7 @@ title: "local-llm" # gen_index
 
 ### ノート
 
+- [ローカル画像生成の環境構築](./image-gen.md)
 - [lm-studio](./lm-studio.md)
 - [Local LLM種類](./local-llms.md)
 - [why-useup-memory](./why-useup-memory.md)

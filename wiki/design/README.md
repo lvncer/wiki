@@ -18,7 +18,7 @@ title: "design" # gen_index
 - [Design](./design/README.md)
 - [Figma](./figma/README.md)
 - [fonts](./fonts/README.md)
+- [Pixel Art](./pixel-art/README.md)
 - [Presentation](./presentation/README.md)
-- [sound](./sound/README.md)
 
 <!-- index:end -->

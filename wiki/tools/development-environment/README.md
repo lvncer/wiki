@@ -16,6 +16,5 @@ title: "development-environment" # gen_index
 
 - [NeoVim](./nvim/README.md)
 - [obsidian](./obsidian/README.md)
-- [Toolchain](./toolchain/README.md)
 
 <!-- index:end -->

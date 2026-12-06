@@ -8,22 +8,14 @@ title: "lvncerpedia" # gen_index
 
 ## 全体マップ
 
-### [business-administration](./business-administration/README.md)
-
-### [computer-science](./computer-science/README.md)
-
-### [design](./design/README.md)
-
-### [humanities](./humanities/README.md)
-
-### [information](./information/README.md)
-
-### [liberal-arts](./liberal-arts/README.md)
-
-### [science](./science/README.md)
-
-### [software-engineering](./software-engineering/README.md)
-
-### [tools](./tools/README.md)
+- [business-administration](./business-administration/README.md)
+- [computer-science](./computer-science/README.md)
+- [design](./design/README.md)
+- [humanities](./humanities/README.md)
+- [information](./information/README.md)
+- [liberal-arts](./liberal-arts/README.md)
+- [science](./science/README.md)
+- [software-engineering](./software-engineering/README.md)
+- [tools](./tools/README.md)
 
 <!-- index:end -->

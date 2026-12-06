@@ -20,8 +20,9 @@ title: "Setup" # gen_index
 - [Python 環境変数変更](./edit_python_env.md)
 - [シェルエイリアスの設定方法](./how-to-shell-commands.md)
 - [Start the services](./install-yabai-skhd.md)
-- [PHP環境構築](./php-setup-onwindows.md)
+- [好きなキーに「Chromeの音だけミュート」を割り当てる](./mute-app-on-customkey.md)
 - [Tmux](./terminal_tmux.md)
+- [OneDrive アンインストール方法](./uninstall-onedrive.md)
 - [work-start](./work-start.md)
 
 <!-- index:end -->

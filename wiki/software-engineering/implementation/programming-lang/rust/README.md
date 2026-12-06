@@ -16,8 +16,9 @@ title: "Rust" # gen_index
 
 ## このフォルダの中身
 
-### サブトピック
+### ノート
 
-- [Hello, Cargo](./hello_cargo/README.md)
+- [Hello, Cargo](./hello-cargo.md)
+- [Hello World in Rust](./hello-world.md)
 
 <!-- index:end -->

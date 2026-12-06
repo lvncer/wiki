@@ -94,8 +94,9 @@ title: "Programming Langueges" # gen_index
 ### サブトピック
 
 - [Go Lang](./go/README.md)
-- [Java Basic](./java/README.md)
+- [Java](./java/README.md)
 - [js-and-ts](./js-and-ts/README.md)
+- [PHP](./php/README.md)
 - [python](./python/README.md)
 - [ruby](./ruby/README.md)
 - [Rust](./rust/README.md)

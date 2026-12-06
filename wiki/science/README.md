@@ -15,5 +15,6 @@ title: "science" # gen_index
 ### サブトピック
 
 - [Math](./math/README.md)
+- [Universe](./universe/README.md)
 
 <!-- index:end -->

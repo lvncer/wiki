@@ -10,10 +10,6 @@ title: "ai-positions" # gen_index
 
 ## このフォルダの中身
 
-### サブトピック
-
-- [moozaru](./moozaru/README.md)
-
 ### ノート
 
 - [karpathy](./karpathy.md)

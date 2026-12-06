@@ -14,11 +14,14 @@ title: "liberal-arts" # gen_index
 
 ### サブトピック
 
-- [affairs](./affairs/README.md)
 - [栄養管理](./dietary-manage/README.md)
+- [Events](./events/README.md)
+- [exams](./exams/README.md)
+- [finance](./finance/README.md)
 - [game](./game/README.md)
 - [Hobbies](./hobby/README.md)
-- [knowledges](./knowledges/README.md)
+- [Military](./military/README.md)
+- [News](./news/README.md)
 - [Sports](./sports/README.md)
 - [Workout](./workout/README.md)
 

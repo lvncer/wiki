@@ -89,6 +89,7 @@ title: "Game List" # gen_index
 
 ### ノート
 
+- [終末世界モノ](./apocalypse.md)
 - [ゲームジャンル全体図](./genre.md)
 
 <!-- index:end -->

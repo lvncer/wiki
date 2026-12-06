@@ -1,3 +1,7 @@
+---
+title: "Monster Hunter Rise" # gen_index
+---
+
 # Monster Hunter Rise
 
 ## 進め方

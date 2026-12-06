@@ -20,10 +20,11 @@ title: "Game Making" # gen_index
 
 ### ノート
 
-- [assets](./assets.md)
+- [Assets](./assets.md)
 - [ゲームエンジンの種類](./engines.md)
 - [how-game-studio-black](./how-game-studio-black.md)
 - [ゲーム制作で必要なこと](./NEEDS.md)
+- [Shader](./shaders.md)
 - [game-making first steps ver20260515](./steps-20260515.md)
 
 <!-- index:end -->
