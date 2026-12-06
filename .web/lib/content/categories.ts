@@ -2,7 +2,7 @@
 // 対象はグラフページのみで使用し、サイト全体のモノクロ方針には混ぜない。
 
 function rgbIntToHex(n: number): string {
-  return "#" + (n & 0xffffff).toString(16).padStart(6, "0");
+  return `#${(n & 0xffffff).toString(16).padStart(6, "0")}`;
 }
 
 const RAW_COLOR_GROUPS: Record<string, number> = {

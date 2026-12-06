@@ -25,7 +25,5 @@ export function copyAssetToPublic(absPath: string): string {
     fs.copyFileSync(absPath, dest);
   }
 
-  return (
-    "/" + [ASSET_SUBDIR, ...rel.split("/")].map(encodeURIComponent).join("/")
-  );
+  return `/${[ASSET_SUBDIR, ...rel.split("/")].map(encodeURIComponent).join("/")}`;
 }

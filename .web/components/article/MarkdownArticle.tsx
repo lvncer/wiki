@@ -10,6 +10,7 @@ export default function MarkdownArticle({ html }: { html: string }) {
     <>
       <article
         className={ARTICLE_CLASS}
+        // biome-ignore lint/security/noDangerouslySetInnerHtml: ビルド時にリポジトリ内の Markdown から生成した信頼済み HTML のみ(外部入力なし)
         dangerouslySetInnerHTML={{ __html: html }}
       />
       <SortableTables />

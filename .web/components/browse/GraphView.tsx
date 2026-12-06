@@ -3,15 +3,51 @@
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
-import { useCallback, useEffect, useRef, useState } from "react";
-import type { GraphData } from "@/lib/content/graph";
+import {
+  type ComponentType,
+  type RefObject,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import type {
+  ForceGraphMethods,
+  ForceGraphProps,
+  NodeObject,
+} from "react-force-graph-2d";
+import type { GraphData, GraphLink, GraphNode } from "@/lib/content/graph";
 
-// Canvas / window に依存するため SSR 禁止。型は react-force-graph-2d のジェネリクスが
-// 動的 import + ref forwarding と噛み合いにくいので、このコンポーネント内だけ any を許容する。
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type GraphMethods = ForceGraphMethods<GraphNode, GraphLink>;
+type GraphProps = ForceGraphProps<GraphNode, GraphLink> & {
+  ref?: RefObject<GraphMethods | undefined>;
+};
+
+// Canvas / window に依存するため SSR 禁止。react-force-graph-2d のデフォルトエクスポートは
+// ジェネリック関数で、動的 import(next/dynamic)だと型引数を推論できないため、
+// このグラフ用の props 型(GraphProps)を明示して付け直す。
 const ForceGraph2D = dynamic(() => import("react-force-graph-2d"), {
   ssr: false,
-}) as any;
+}) as unknown as ComponentType<GraphProps>;
+
+// force-graph は初期化後に link.source / link.target を id 文字列からノードオブジェクトへ
+// 置き換えるため、どちらの形でも id を取り出せるようにする。
+function endpointId(end: string | { id?: string | number }): string {
+  return typeof end === "string" ? end : String(end.id);
+}
+
+function addNeighbor(
+  map: Map<string, Set<string>>,
+  from: string,
+  to: string,
+): void {
+  let neighbors = map.get(from);
+  if (!neighbors) {
+    neighbors = new Set();
+    map.set(from, neighbors);
+  }
+  neighbors.add(to);
+}
 
 function hrefFor(slug: string): string {
   return slug === ""
@@ -25,8 +61,7 @@ export default function GraphView() {
   const { resolvedTheme } = useTheme();
   const dark = resolvedTheme === "dark";
   const router = useRouter();
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const fgRef = useRef<any>(null);
+  const fgRef = useRef<GraphMethods | undefined>(undefined);
   const neighborsRef = useRef<Map<string, Set<string>>>(new Map());
   const containerRef = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
@@ -37,10 +72,8 @@ export default function GraphView() {
       .then((d: GraphData) => {
         const map = new Map<string, Set<string>>();
         for (const l of d.links) {
-          if (!map.has(l.source)) map.set(l.source, new Set());
-          if (!map.has(l.target)) map.set(l.target, new Set());
-          map.get(l.source)!.add(l.target);
-          map.get(l.target)!.add(l.source);
+          addNeighbor(map, l.source, l.target);
+          addNeighbor(map, l.target, l.source);
         }
         neighborsRef.current = map;
         setData(d);
@@ -71,12 +104,8 @@ export default function GraphView() {
     fgRef.current.d3Force("charge")?.strength(-50);
     // ルート(トップページ, id === "")をグラフの中心に固定する。
     const root = data.nodes.find((n) => n.id === "");
-    if (root) {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const r = root as any;
-      r.fx = 0;
-      r.fy = 0;
-    }
+    // force-graph はノードオブジェクトをそのまま書き換えるので、fx/fy を直接足して固定する。
+    if (root) Object.assign(root, { fx: 0, fy: 0 });
   }, [data]);
 
   const isDimmed = useCallback(
@@ -111,20 +140,19 @@ export default function GraphView() {
         graphData={data}
         backgroundColor={dark ? "#161616" : "#ffffff"}
         nodeId="id"
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        nodeLabel={(n: any) =>
+        nodeLabel={(n: NodeObject<GraphNode>) =>
           `${n.title}${n.category ? ` (${n.category})` : ""}`
         }
         nodeRelSize={4}
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        nodeColor={(n: any) => (isDimmed(n.id) ? dimmedNodeColor : n.color)}
+        nodeColor={(n: NodeObject<GraphNode>) =>
+          isDimmed(n.id) ? dimmedNodeColor : n.color
+        }
         linkColor={() => linkColor}
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        linkWidth={(l: any) => {
-          const s = typeof l.source === "string" ? l.source : l.source.id;
-          const t = typeof l.target === "string" ? l.target : l.target.id;
-          return isDimmed(s) || isDimmed(t) ? 0.3 : 1;
-        }}
+        linkWidth={(l) =>
+          isDimmed(endpointId(l.source)) || isDimmed(endpointId(l.target))
+            ? 0.3
+            : 1
+        }
         linkDirectionalArrowLength={0}
         d3VelocityDecay={0.35}
         cooldownTime={6000}
@@ -136,10 +164,8 @@ export default function GraphView() {
           // ズーム倍率はそのままに、ルート (0, 0) へ中心を合わせ直す。
           setTimeout(() => fg.centerAt(0, 0, 200), 420);
         }}
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        onNodeHover={(n: any) => setHoverId(n ? n.id : null)}
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        onNodeClick={(n: any) => router.push(hrefFor(n.id))}
+        onNodeHover={(n) => setHoverId(n ? n.id : null)}
+        onNodeClick={(n) => router.push(hrefFor(n.id))}
       />
     </div>
   );

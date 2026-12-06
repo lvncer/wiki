@@ -29,7 +29,7 @@ export function slugToFile(slug: string): string | undefined {
     const root = path.join(CONTENT_ROOT, "README.md");
     return fileExists(root) ? root : undefined;
   }
-  const asNote = path.join(CONTENT_ROOT, ...slug.split("/")) + ".md";
+  const asNote = `${path.join(CONTENT_ROOT, ...slug.split("/"))}.md`;
   if (fileExists(asNote)) return asNote;
   const asDir = path.join(CONTENT_ROOT, ...slug.split("/"), "README.md");
   if (fileExists(asDir)) return asDir;

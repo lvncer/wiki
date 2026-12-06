@@ -41,8 +41,8 @@ export default function SortableTables() {
 
       const reset = () => {
         sortedCol = -1;
-        indicators.forEach((ind) => (ind.textContent = ""));
-        originalOrder.forEach((r) => tbody.appendChild(r));
+        for (const ind of indicators) ind.textContent = "";
+        for (const r of originalOrder) tbody.appendChild(r);
         showToolbar(false);
       };
       resetBtn.addEventListener("click", reset);
@@ -67,11 +67,10 @@ export default function SortableTables() {
           dir = sortedCol === colIndex && dir === "asc" ? "desc" : "asc";
           sortedCol = colIndex;
           showToolbar(true);
-          indicators.forEach(
-            (ind, i) =>
-              (ind.textContent =
-                i === colIndex ? (dir === "asc" ? " ▲" : " ▼") : ""),
-          );
+          indicators.forEach((ind, i) => {
+            ind.textContent =
+              i === colIndex ? (dir === "asc" ? " ▲" : " ▼") : "";
+          });
 
           const rows = Array.from(tbody.rows);
           const getValue = (row: HTMLTableRowElement) =>
@@ -90,7 +89,7 @@ export default function SortableTables() {
               : va.localeCompare(vb, "ja");
             return dir === "asc" ? cmp : -cmp;
           });
-          rows.forEach((r) => tbody.appendChild(r));
+          for (const r of rows) tbody.appendChild(r);
         };
 
         const onKey = (e: KeyboardEvent) => {
@@ -109,7 +108,9 @@ export default function SortableTables() {
       });
     }
 
-    return () => cleanups.forEach((fn) => fn());
+    return () => {
+      for (const fn of cleanups) fn();
+    };
   }, []);
 
   return null;

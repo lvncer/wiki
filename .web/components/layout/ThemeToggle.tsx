@@ -109,13 +109,13 @@ export default function ThemeToggle() {
         {mounted ? iconFor(pref) : <span className="block h-[18px] w-[18px]" />}
       </button>
       {open && (
-        <ul
+        <div
           role="menu"
           aria-label="テーマ設定"
           className="absolute right-0 top-full z-10 mt-2 w-32 rounded-sm border border-ink-300 bg-white py-1 shadow-lg dark:border-ink-700 dark:bg-ink-900"
         >
           {OPTIONS.map((opt) => (
-            <li key={opt.value} role="none">
+            <div key={opt.value} role="none">
               <button
                 type="button"
                 role="menuitemradio"
@@ -131,9 +131,9 @@ export default function ThemeToggle() {
                 {opt.label}
                 {pref === opt.value && <span aria-hidden="true">✓</span>}
               </button>
-            </li>
+            </div>
           ))}
-        </ul>
+        </div>
       )}
     </div>
   );

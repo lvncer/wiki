@@ -109,8 +109,7 @@ function rewriteUrl(
     case "external":
     case "anchor":
       return rawUrl;
-    case "broken":
-    default:
+    default: // "broken"(リンク先が見つからない)もここ
       return "#";
   }
 }
@@ -151,9 +150,9 @@ function remarkFailedTaskList() {
       const item = node as unknown as ListItemNode;
       if (typeof item.checked === "boolean") return;
       const paragraph = item.children?.[0];
-      if (!paragraph || paragraph.type !== "paragraph") return;
+      if (paragraph?.type !== "paragraph") return;
       const textNode = paragraph.children?.[0] as TextNode | undefined;
-      if (!textNode || textNode.type !== "text") return;
+      if (textNode?.type !== "text") return;
       const match = FAILED_TASK_PREFIX.exec(textNode.value);
       if (!match) return;
       textNode.value = textNode.value.slice(match[0].length);

@@ -213,8 +213,12 @@ export function buildContentData(): { notes: NoteRecord[]; tree: TreeNode[] } {
       if (!allSlugs.has(targetSlug)) continue;
       if (!link.isDirectoryLink)
         graphLinks.push({ source: slug, target: targetSlug });
-      if (!backlinkMap.has(targetSlug)) backlinkMap.set(targetSlug, new Set());
-      backlinkMap.get(targetSlug)!.add(slug);
+      let backlinks = backlinkMap.get(targetSlug);
+      if (!backlinks) {
+        backlinks = new Set();
+        backlinkMap.set(targetSlug, backlinks);
+      }
+      backlinks.add(slug);
     }
   }
 

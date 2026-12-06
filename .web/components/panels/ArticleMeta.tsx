@@ -222,6 +222,7 @@ export default function ArticleMeta({
         style={{ width }}
         className="hidden flex-col rounded-md border border-ink-200 bg-white shadow-sm lg:fixed lg:top-[75px] lg:right-4 lg:z-20 lg:flex lg:max-h-[calc(100vh-91px)] dark:border-ink-700 dark:bg-ink-900"
       >
+        {/* biome-ignore lint/a11y/useSemanticElements: ドラッグで幅を変えるリサイズハンドル(window splitter)。<hr> は操作対象の要素として使えない */}
         <div
           role="separator"
           aria-orientation="vertical"
