@@ -29,7 +29,7 @@ export default function RecentChanges({
         {changes.map((c) => (
           <li
             key={c.slug}
-            className="flex items-center justify-between gap-4 py-2 text-sm"
+            className="flex items-center justify-between gap-4 py-2 text-xs"
           >
             <Link
               href={`/wiki/${c.slug.split("/").map(encodeURIComponent).join("/")}`}

@@ -26,7 +26,7 @@ export default function ViewHistory() {
       </h2>
       <ul className="divide-y divide-ink-100 dark:divide-ink-800">
         {entries.slice(0, 10).map((e) => (
-          <li key={e.slug} className="py-2 text-sm">
+          <li key={e.slug} className="py-2 text-xs">
             <Link
               href={
                 e.slug === ""
