@@ -73,12 +73,13 @@ const inlineCode = [
   "dark:inline-code:text-[#ff7b72] dark:inline-code:bg-[rgba(110,118,129,0.4)]",
 ];
 
-/** チェックリスト: `- [ ]` `- [x]` と、失敗扱いの `- [xx]` */
+/** チェックリスト: `- [ ]` `- [x]` と、失敗扱いの `- [xx]`(`[xx]` は操作不可の固定表示) */
 const taskList = [
   "task-item:list-none task-item:flex task-item:items-center",
   // 未チェックの箱
   "task-box:appearance-none task-box:inline-grid task-box:place-content-center",
   "task-box:shrink-0 task-box:size-[1.15rem] task-box:mr-[0.5em]",
+  "task-box:cursor-pointer", // TaskCheckboxes が disabled を外して手動で切り替えられる
   "task-box:border-2 task-box:rounded-[0.25rem]",
   "task-box:border-[#9ca3af] dark:task-box:border-[#6b7280]",
   // チェック済み

@@ -1,6 +1,7 @@
 const SIDEBAR_STORAGE_KEY = "sidebar-open";
 const SIDEBAR_WIDTH_STORAGE_KEY = "sidebar-width";
 const ARTICLE_META_STORAGE_KEY = "article-meta-open";
+const ARTICLE_META_WIDTH_STORAGE_KEY = "article-meta-width";
 
 function getBooleanPreference(key: string, defaultValue: boolean): boolean {
   try {
@@ -64,4 +65,12 @@ export function getSidebarWidthPreference(defaultWidth: number): number {
 
 export function setSidebarWidthPreference(width: number): void {
   setNumberPreference(SIDEBAR_WIDTH_STORAGE_KEY, width);
+}
+
+export function getArticleMetaWidthPreference(defaultWidth: number): number {
+  return getNumberPreference(ARTICLE_META_WIDTH_STORAGE_KEY, defaultWidth);
+}
+
+export function setArticleMetaWidthPreference(width: number): void {
+  setNumberPreference(ARTICLE_META_WIDTH_STORAGE_KEY, width);
 }

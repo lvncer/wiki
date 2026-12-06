@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 
 /** 記事内の GFM テーブルを、見出しクリックで並び替えできるようにする(クリックごとに昇順/降順トグル)。
- *  ソート済みの時だけ「デフォルトの並びに戻す」ボタンを出す。
+ *  ソート済みの時だけ「デフォルトの並びに戻す」ボタン行を表に差し込む(未ソート時は行ごと非表示で、表の上に余白を作らない)。
  *  Markdown の生成ロジックには触れず、レンダリング後の DOM を後付けで強化するだけ。 */
 export default function SortableTables() {
   useEffect(() => {
@@ -23,22 +23,27 @@ export default function SortableTables() {
       let dir: "asc" | "desc" = "asc";
 
       const toolbar = document.createElement("div");
-      toolbar.className = "table-toolbar flex justify-end";
+      // hidden と flex は同じ display を取り合うので、showToolbar で classList ごと切り替える。
+      toolbar.className = "table-toolbar hidden justify-end";
       const resetBtn = document.createElement("button");
       resetBtn.type = "button";
       resetBtn.textContent = "デフォルトの並びに戻す";
-      resetBtn.disabled = true;
       resetBtn.className =
-        "text-xs text-ink-500 underline decoration-dotted hover:text-ink-800 disabled:invisible dark:text-ink-400 dark:hover:text-ink-100";
+        "text-xs text-ink-500 underline decoration-dotted hover:text-ink-800 dark:text-ink-400 dark:hover:text-ink-100";
       toolbar.appendChild(resetBtn);
       table.parentElement?.insertBefore(toolbar, table);
       cleanups.push(() => toolbar.remove());
+
+      const showToolbar = (visible: boolean) => {
+        toolbar.classList.toggle("hidden", !visible);
+        toolbar.classList.toggle("flex", visible);
+      };
 
       const reset = () => {
         sortedCol = -1;
         indicators.forEach((ind) => (ind.textContent = ""));
         originalOrder.forEach((r) => tbody.appendChild(r));
-        resetBtn.disabled = true;
+        showToolbar(false);
       };
       resetBtn.addEventListener("click", reset);
       cleanups.push(() => resetBtn.removeEventListener("click", reset));
@@ -61,7 +66,7 @@ export default function SortableTables() {
         const sort = () => {
           dir = sortedCol === colIndex && dir === "asc" ? "desc" : "asc";
           sortedCol = colIndex;
-          resetBtn.disabled = false;
+          showToolbar(true);
           indicators.forEach(
             (ind, i) =>
               (ind.textContent =

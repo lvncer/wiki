@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import type { TreeNode } from "@/lib/content/build";
 import {
   getSidebarOpenPreference,
@@ -9,12 +9,9 @@ import {
   setSidebarOpenPreference,
   setSidebarWidthPreference,
 } from "@/lib/sidebar";
+import { useResizableWidth } from "@/lib/useResizableWidth";
+import { ChevronRightIcon, CloseIcon } from "../icons";
 import FileTreeNode from "./FileTreeNode";
-import { ChevronRightIcon, CloseIcon } from "./icons";
-
-// 現行の固定幅(w-56 = 224px)を最小値とし、その2倍を最大値にする。
-const SIDEBAR_MIN_WIDTH = 224;
-const SIDEBAR_MAX_WIDTH = SIDEBAR_MIN_WIDTH * 2;
 
 function slugFromPathname(pathname: string): string | null {
   if (pathname === "/") return "";
@@ -40,53 +37,16 @@ export default function FileTreeSidebar({ tree }: { tree: TreeNode[] }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(true);
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
-  const [width, setWidth] = useState(SIDEBAR_MIN_WIDTH);
-  const [isResizing, setIsResizing] = useState(false);
-  const resizeStartRef = useRef<{ startX: number; startWidth: number } | null>(
-    null,
-  );
+  const { width, isResizing, handlePointerDown } = useResizableWidth({
+    handleSide: "right",
+    load: getSidebarWidthPreference,
+    save: setSidebarWidthPreference,
+  });
 
   // 初回マウント後にだけ localStorage の実際の設定へ切り替える(ThemeToggle の mounted ガードと同じ発想)。
   useEffect(() => {
     setOpen(getSidebarOpenPreference(true));
-    setWidth(getSidebarWidthPreference(SIDEBAR_MIN_WIDTH));
   }, []);
-
-  const handleResizePointerDown = useCallback(
-    (e: React.PointerEvent<HTMLDivElement>) => {
-      e.preventDefault();
-      resizeStartRef.current = { startX: e.clientX, startWidth: width };
-      setIsResizing(true);
-    },
-    [width],
-  );
-
-  useEffect(() => {
-    if (!isResizing) return;
-
-    const handlePointerMove = (e: PointerEvent) => {
-      const start = resizeStartRef.current;
-      if (!start) return;
-      const next = start.startWidth + (e.clientX - start.startX);
-      setWidth(Math.min(SIDEBAR_MAX_WIDTH, Math.max(SIDEBAR_MIN_WIDTH, next)));
-    };
-
-    const handlePointerUp = () => {
-      resizeStartRef.current = null;
-      setIsResizing(false);
-      setWidth((current) => {
-        setSidebarWidthPreference(current);
-        return current;
-      });
-    };
-
-    document.addEventListener("pointermove", handlePointerMove);
-    document.addEventListener("pointerup", handlePointerUp);
-    return () => {
-      document.removeEventListener("pointermove", handlePointerMove);
-      document.removeEventListener("pointerup", handlePointerUp);
-    };
-  }, [isResizing]);
 
   // tree はビルド時に確定した静的データ(props)なので、slug → ノードの索引も一度だけ作れば十分。
   const nodeBySlug = useMemo(() => {
@@ -159,7 +119,7 @@ export default function FileTreeSidebar({ tree }: { tree: TreeNode[] }) {
         role="separator"
         aria-orientation="vertical"
         aria-label="ファイルツリーの幅を変更"
-        onPointerDown={handleResizePointerDown}
+        onPointerDown={handlePointerDown}
         className={`absolute top-0 right-0 z-10 hidden h-full w-1.5 -translate-x-1/2 cursor-col-resize touch-none lg:block ${
           isResizing ? "bg-sky-400/60" : "hover:bg-sky-400/40"
         }`}

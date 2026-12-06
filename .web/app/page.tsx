@@ -1,8 +1,8 @@
-import ArticleLayout from "@/components/ArticleLayout";
-import DirectoryListing from "@/components/DirectoryListing";
-import MarkdownArticle from "@/components/MarkdownArticle";
-import RecentChanges from "@/components/RecentChanges";
-import ViewHistory from "@/components/ViewHistory";
+import ArticleLayout from "@/components/article/ArticleLayout";
+import MarkdownArticle from "@/components/article/MarkdownArticle";
+import DirectoryListing from "@/components/browse/DirectoryListing";
+import RecentChanges from "@/components/browse/RecentChanges";
+import ViewHistory from "@/components/browse/ViewHistory";
 import { getHomeContent } from "@/lib/content/home";
 import { getRecentChanges, getTopCategories } from "@/lib/content/note";
 

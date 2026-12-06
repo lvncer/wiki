@@ -31,7 +31,7 @@
 }
 
 /*
-  記事本文の見た目は components/articleStyles.ts に Tailwind で書く。
+  記事本文の見た目は components/article/articleStyles.ts に Tailwind で書く。
   ここは、そこで使う別名(長いセレクタに名前を付けたもの)の定義だけ。
 */
 @custom-variant body-p (& :where(p:not(li p)));

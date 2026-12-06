@@ -5,9 +5,12 @@ import { createPortal } from "react-dom";
 import type { Heading } from "@/lib/content/markdown";
 import {
   getArticleMetaOpenPreference,
+  getArticleMetaWidthPreference,
   setArticleMetaOpenPreference,
+  setArticleMetaWidthPreference,
 } from "@/lib/sidebar";
-import { ChevronLeftIcon, CloseIcon, InfoIcon } from "./icons";
+import { useResizableWidth } from "@/lib/useResizableWidth";
+import { ChevronLeftIcon, CloseIcon, InfoIcon } from "../icons";
 
 function scrollToHeading(id: string) {
   document
@@ -104,6 +107,12 @@ export default function ArticleMeta({
 }) {
   const [open, setOpen] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
+  // 左のファイルツリーと同じ幅の仕様(最小/最大/ドラッグ変更)。保存先だけ別。
+  const { width, isResizing, handlePointerDown } = useResizableWidth({
+    handleSide: "left",
+    load: getArticleMetaWidthPreference,
+    save: setArticleMetaWidthPreference,
+  });
   // Header 側の #article-meta-mobile-slot は記事ページでしか意味を持たないため、
   // 自分(ArticleMeta)が存在するページでだけ Portal でボタンを差し込む。
   const [mobileSlot, setMobileSlot] = useState<HTMLElement | null>(null);
@@ -210,8 +219,18 @@ export default function ArticleMeta({
       {mobileButton}
       <aside
         aria-label="記事情報"
-        className="hidden w-80 flex-col rounded-md border border-ink-200 bg-white shadow-sm lg:fixed lg:top-[75px] lg:right-4 lg:z-20 lg:flex lg:max-h-[calc(100vh-91px)] dark:border-ink-700 dark:bg-ink-900"
+        style={{ width }}
+        className="hidden flex-col rounded-md border border-ink-200 bg-white shadow-sm lg:fixed lg:top-[75px] lg:right-4 lg:z-20 lg:flex lg:max-h-[calc(100vh-91px)] dark:border-ink-700 dark:bg-ink-900"
       >
+        <div
+          role="separator"
+          aria-orientation="vertical"
+          aria-label="記事情報の幅を変更"
+          onPointerDown={handlePointerDown}
+          className={`absolute top-0 left-0 z-10 hidden h-full w-1.5 translate-x-1/2 cursor-col-resize touch-none lg:block ${
+            isResizing ? "bg-sky-400/60" : "hover:bg-sky-400/40"
+          }`}
+        />
         <div className="flex shrink-0 items-center justify-between border-b border-ink-200 px-3 py-2 dark:border-ink-800">
           <span className="text-xs font-semibold tracking-wide text-ink-500 uppercase dark:text-ink-400">
             記事情報
