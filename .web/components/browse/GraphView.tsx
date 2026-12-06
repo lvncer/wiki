@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import {
   type ComponentType,
-  type RefObject,
+  type Ref,
   useCallback,
   useEffect,
   useRef,
@@ -20,7 +20,7 @@ import type { GraphData, GraphLink, GraphNode } from "@/lib/content/graph";
 
 type GraphMethods = ForceGraphMethods<GraphNode, GraphLink>;
 type GraphProps = ForceGraphProps<GraphNode, GraphLink> & {
-  ref?: RefObject<GraphMethods | undefined>;
+  ref?: Ref<GraphMethods>;
 };
 
 // Canvas / window に依存するため SSR 禁止。react-force-graph-2d のデフォルトエクスポートは
@@ -61,7 +61,9 @@ export default function GraphView() {
   const { resolvedTheme } = useTheme();
   const dark = resolvedTheme === "dark";
   const router = useRouter();
-  const fgRef = useRef<GraphMethods | undefined>(undefined);
+  // ForceGraph2D は動的 import なので、data が届いた時点ではまだマウントされていない。
+  // useRef だと「ref が入った」ことを effect で検知できないため、コールバック ref で state に取り込む。
+  const [fg, setFg] = useState<GraphMethods | null>(null);
   const neighborsRef = useRef<Map<string, Set<string>>>(new Map());
   const containerRef = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
@@ -76,6 +78,11 @@ export default function GraphView() {
           addNeighbor(map, l.target, l.source);
         }
         neighborsRef.current = map;
+        // ルート(トップページ, id === "")をグラフの中心に固定する。
+        // force-graph はノードオブジェクトをそのまま書き換えるので、fx/fy を直接足して固定する。
+        // マウント待ちが要らないよう、グラフに渡す前のデータ側で設定する。
+        const root = d.nodes.find((n) => n.id === "");
+        if (root) Object.assign(root, { fx: 0, fy: 0 });
         setData(d);
       });
   }, []);
@@ -98,15 +105,13 @@ export default function GraphView() {
   }, [data]);
 
   useEffect(() => {
-    if (!data || !fgRef.current) return;
+    if (!fg) return;
     // .obsidian/graph.json の linkDistance:250 / repelStrength:10 に近づけた物理パラメータ
-    fgRef.current.d3Force("link")?.distance(90);
-    fgRef.current.d3Force("charge")?.strength(-50);
-    // ルート(トップページ, id === "")をグラフの中心に固定する。
-    const root = data.nodes.find((n) => n.id === "");
-    // force-graph はノードオブジェクトをそのまま書き換えるので、fx/fy を直接足して固定する。
-    if (root) Object.assign(root, { fx: 0, fy: 0 });
-  }, [data]);
+    fg.d3Force("link")?.distance(90);
+    fg.d3Force("charge")?.strength(-50);
+    // すでにシミュレーションが動き出していても、新しいパラメータで再計算させる。
+    fg.d3ReheatSimulation();
+  }, [fg]);
 
   const isDimmed = useCallback(
     (id: string) => {
@@ -134,7 +139,7 @@ export default function GraphView() {
       className="h-[calc(100vh-10rem)] w-full overflow-hidden border border-ink-200 dark:border-ink-700"
     >
       <ForceGraph2D
-        ref={fgRef}
+        ref={setFg}
         width={size.width || undefined}
         height={size.height || undefined}
         graphData={data}
@@ -157,7 +162,6 @@ export default function GraphView() {
         d3VelocityDecay={0.35}
         cooldownTime={6000}
         onEngineStop={() => {
-          const fg = fgRef.current;
           if (!fg) return;
           fg.zoomToFit(400, 40);
           // zoomToFit は全ノードの重心に合わせるため、ルートが中心からずれることがある。
