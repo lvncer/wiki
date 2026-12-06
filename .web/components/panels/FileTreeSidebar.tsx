@@ -10,8 +10,8 @@ import {
   setSidebarWidthPreference,
 } from "@/lib/sidebar";
 import { useResizableWidth } from "@/lib/useResizableWidth";
+import { ChevronRightIcon, CloseIcon } from "../icons";
 import FileTreeNode from "./FileTreeNode";
-import { ChevronRightIcon, CloseIcon } from "./icons";
 
 function slugFromPathname(pathname: string): string | null {
   if (pathname === "/") return "";

@@ -1,4 +1,4 @@
-import GraphView from "@/components/GraphView";
+import GraphView from "@/components/browse/GraphView";
 
 export default function GraphPage() {
   return (

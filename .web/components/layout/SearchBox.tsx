@@ -2,7 +2,7 @@
 
 import type MiniSearch from "minisearch";
 import { useEffect, useRef, useState } from "react";
-import { SearchIcon } from "./icons";
+import { SearchIcon } from "../icons";
 
 interface SearchDoc {
   id: string;

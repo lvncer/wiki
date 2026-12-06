@@ -10,7 +10,7 @@ import {
   setArticleMetaWidthPreference,
 } from "@/lib/sidebar";
 import { useResizableWidth } from "@/lib/useResizableWidth";
-import { ChevronLeftIcon, CloseIcon, InfoIcon } from "./icons";
+import { ChevronLeftIcon, CloseIcon, InfoIcon } from "../icons";
 
 function scrollToHeading(id: string) {
   document

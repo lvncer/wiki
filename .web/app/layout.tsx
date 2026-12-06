@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { ThemeProvider } from "next-themes";
 import type { ReactNode } from "react";
-import BackToTop from "@/components/BackToTop";
-import FileTreeSidebar from "@/components/FileTreeSidebar";
-import Footer from "@/components/Footer";
-import Header from "@/components/Header";
+import BackToTop from "@/components/layout/BackToTop";
+import Footer from "@/components/layout/Footer";
+import Header from "@/components/layout/Header";
+import FileTreeSidebar from "@/components/panels/FileTreeSidebar";
 import { getTree } from "@/lib/content/note";
 import "./globals.css";
 

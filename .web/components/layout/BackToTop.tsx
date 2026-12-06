@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUpIcon } from "./icons";
+import { ArrowUpIcon } from "../icons";
 
 const SCROLL_THRESHOLD = 300;
 

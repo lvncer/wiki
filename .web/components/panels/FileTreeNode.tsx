@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { memo } from "react";
 import type { TreeNode } from "@/lib/content/build";
-import { ChevronRightIcon, FileIcon, FolderIcon } from "./icons";
+import { ChevronRightIcon, FileIcon, FolderIcon } from "../icons";
 
 function hrefFor(slug: string): string {
   return slug === ""

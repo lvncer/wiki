@@ -1,8 +1,8 @@
 import { ARTICLE_CLASS } from "./articleStyles";
-import CodeBlockEnhancer from "./CodeBlockEnhancer";
-import MermaidDiagrams from "./MermaidDiagrams";
-import SortableTables from "./SortableTables";
-import TaskCheckboxes from "./TaskCheckboxes";
+import CodeBlockEnhancer from "./enhancers/CodeBlockEnhancer";
+import MermaidDiagrams from "./enhancers/MermaidDiagrams";
+import SortableTables from "./enhancers/SortableTables";
+import TaskCheckboxes from "./enhancers/TaskCheckboxes";
 
 export default function MarkdownArticle({ html }: { html: string }) {
   // コンテンツはリポジトリ所有者自身が書いた信頼済みの Markdown のみ(外部入力なし)。

@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import ArticleLayout from "@/components/ArticleLayout";
-import ArticleMeta from "@/components/ArticleMeta";
-import Backlinks from "@/components/Backlinks";
-import Breadcrumbs from "@/components/Breadcrumbs";
-import DirectoryListing from "@/components/DirectoryListing";
-import MarkdownArticle from "@/components/MarkdownArticle";
-import ViewHistoryRecorder from "@/components/ViewHistoryRecorder";
+import ArticleLayout from "@/components/article/ArticleLayout";
+import Backlinks from "@/components/article/Backlinks";
+import Breadcrumbs from "@/components/article/Breadcrumbs";
+import MarkdownArticle from "@/components/article/MarkdownArticle";
+import DirectoryListing from "@/components/browse/DirectoryListing";
+import ViewHistoryRecorder from "@/components/browse/ViewHistoryRecorder";
+import ArticleMeta from "@/components/panels/ArticleMeta";
 import { getAllNotes, getNoteBySlug } from "@/lib/content/note";
 
 export function generateStaticParams() {
