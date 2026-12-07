@@ -12,6 +12,7 @@ title: "frameworks" # gen_index
 
 ### サブトピック
 
+- [best-tech-stacks](./best-tech-stacks/README.md)
 - [web-saas](./web-saas/README.md)
 
 <!-- index:end -->
