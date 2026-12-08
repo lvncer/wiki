@@ -1,4 +1,5 @@
-// .obsidian/graph.json の colorGroups をそのまま移植(整数 RGB → "#rrggbb")。
+// 旧 .obsidian/graph.json の colorGroups をそのまま移植(整数 RGB → "#rrggbb")。
+// 元ファイルは git tag obsidian-snapshot で参照できる。
 // 対象はグラフページのみで使用し、サイト全体のモノクロ方針には混ぜない。
 
 function rgbIntToHex(n: number): string {
@@ -21,7 +22,7 @@ export const CATEGORY_COLORS: Record<string, string> = Object.fromEntries(
   Object.entries(RAW_COLOR_GROUPS).map(([k, v]) => [k, rgbIntToHex(v)]),
 );
 
-// .obsidian/graph.json の colorGroups に定義が無いトップレベルフォルダ(development-principles 等)
+// 旧 .obsidian/graph.json の colorGroups に定義が無いトップレベルフォルダ(development-principles 等)
 // や、分類不能なノード向けの既定色(Obsidian の無配色ノードに近いニュートラルグレー)。
 export const DEFAULT_NODE_COLOR = "#8a8a8a";
 

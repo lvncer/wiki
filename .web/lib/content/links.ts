@@ -1,5 +1,12 @@
 import path from "node:path";
-import { fileExists, isDirectory, REPO_ROOT } from "./fs";
+import {
+  CONTENT_ROOT,
+  fileExists,
+  isDirectory,
+  isExcludedName,
+  listImmediateChildren,
+  REPO_ROOT,
+} from "./fs";
 
 const SCHEME_RE = /^[a-zA-Z][a-zA-Z0-9+.-]*:/;
 
@@ -7,9 +14,18 @@ export type LinkResolution =
   | { type: "external" }
   | { type: "anchor" }
   | { type: "note"; absPath: string; hash?: string }
-  | { type: "directory"; absPath: string } // README.md が暗黙補完される
+  | { type: "directory"; absPath: string } // README.md が暗黙補完される(無ければ合成ページ)
   | { type: "asset"; absPath: string }
   | { type: "broken"; raw: string };
+
+/** README.md が無くても build.ts が合成ページを用意するフォルダか(wiki/ 配下・除外名でない・中身あり)。 */
+function hasSyntheticPage(dirAbs: string): boolean {
+  const rel = path.relative(CONTENT_ROOT, dirAbs);
+  if (rel === "" || rel.startsWith("..") || path.isAbsolute(rel)) return false;
+  if (rel.split(path.sep).some(isExcludedName)) return false;
+  const { dirs, files } = listImmediateChildren(dirAbs);
+  return dirs.length > 0 || files.length > 0;
+}
 
 /** .scripts/gen_index.py の LINK_RE / SCHEME_RE 相当。コードフェンス・インラインコードは
  *  remark の AST 上では code / inlineCode ノードとして link ノードと分離されるため、
@@ -44,7 +60,7 @@ export function resolveLink(
 
   if (isDirectory(targetAbs)) {
     const readme = path.join(targetAbs, "README.md");
-    return fileExists(readme)
+    return fileExists(readme) || hasSyntheticPage(targetAbs)
       ? { type: "directory", absPath: targetAbs }
       : { type: "broken", raw: rawHref };
   }

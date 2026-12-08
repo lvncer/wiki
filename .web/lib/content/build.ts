@@ -16,7 +16,7 @@ import {
 } from "./fs";
 import { type GitFileInfo, gitInfoFor } from "./git";
 import { type Heading, type LinkedNote, processMarkdown } from "./markdown";
-import { fileToSlug } from "./slug";
+import { fileToSlug, parentSlugOf } from "./slug";
 
 const CACHE_DIR = path.resolve(process.cwd(), ".content-cache");
 const PUBLIC_GENERATED_DIR = path.resolve(process.cwd(), "public", "generated");
@@ -160,9 +160,9 @@ export function buildContentData(): { notes: NoteRecord[]; tree: TreeNode[] } {
     const { content } = splitFrontmatter(raw);
     const slug = fileToSlug(absPath);
     const title = titleOf(content, fallbackTitleFor(absPath, slug));
-    // linkedNotes(グラフ・バックリンク用)は元の本文(自動生成ブロック込み)から抽出する。
-    // .scripts/gen_index.py --stats のエッジ数(477)はこのブロック内のリンクが大半を占めるため、
-    // ここで取りこぼすとグラフがスカスカになる。
+    // linkedNotes(グラフ・バックリンク用)は元の本文から抽出する。
+    // 旧 .scripts/gen_index.py の索引ブロックが残っているファイルがあっても、
+    // 表示用 HTML だけブロックを除くので、リンク抽出には影響しない。
     const { html, linkedNotes, plainText, excerpt, headings } = processMarkdown(
       absPath,
       content,
@@ -203,7 +203,7 @@ export function buildContentData(): { notes: NoteRecord[]; tree: TreeNode[] } {
 
   // バックリンク(逆引き): UI 表示用なので同じ相手からの重複リンクは1件にまとめる(フォルダ宛リンクも含める)
   const backlinkMap = new Map<string, Set<string>>();
-  // グラフのエッジ: .scripts/gen_index.py --stats のエッジ数(=フォルダ宛リンクを除いた全出現回数)と一致させる
+  // グラフのエッジ: 本文中の(手書きの)リンク + 下で足すフォルダ構造のエッジ。フォルダ宛リンクは除く。
   const graphLinks: { source: string; target: string }[] = [];
 
   for (const [slug, rec] of bySlug) {
@@ -220,6 +220,20 @@ export function buildContentData(): { notes: NoteRecord[]; tree: TreeNode[] } {
       }
       backlinks.add(slug);
     }
+  }
+
+  // フォルダ構造のエッジ(親フォルダ → 直下のフォルダ/ノート)。グラフ専用で、被リンクには含めない。
+  // かつては .scripts/gen_index.py が各 README に埋め込む索引リンクがこの役を担っていた。
+  // 本文リンクと同じ組(向きは問わない)がすでにあれば足さない。
+  const pairKey = (a: string, b: string) => (a < b ? `${a}\t${b}` : `${b}\t${a}`);
+  const linkedPairs = new Set(graphLinks.map((l) => pairKey(l.source, l.target)));
+  for (const slug of [...allSlugs].sort()) {
+    const parent = parentSlugOf(slug);
+    if (parent === undefined || !allSlugs.has(parent)) continue;
+    const key = pairKey(parent, slug);
+    if (linkedPairs.has(key)) continue;
+    linkedPairs.add(key);
+    graphLinks.push({ source: parent, target: slug });
   }
 
   const realNotes: NoteRecord[] = [...bySlug.entries()].map(([slug, rec]) => ({

@@ -106,7 +106,7 @@ export default function GraphView() {
 
   useEffect(() => {
     if (!fg) return;
-    // .obsidian/graph.json の linkDistance:250 / repelStrength:10 に近づけた物理パラメータ
+    // 旧 .obsidian/graph.json(tag obsidian-snapshot)の linkDistance:250 / repelStrength:10 に近づけた物理パラメータ
     fg.d3Force("link")?.distance(90);
     fg.d3Force("charge")?.strength(-50);
     // すでにシミュレーションが動き出していても、新しいパラメータで再計算させる。
