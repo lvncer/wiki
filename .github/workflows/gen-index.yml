@@ -1,11 +1,13 @@
 name: Generate wiki index
 
+# Obsidian を使わなくなったため、push での自動実行は止めている(Issue #37)。
+# 復活させる時は、下の push: を有効にして .documents/obsidian-restore.md の手順を実行する。
 on:
-  push:
-    branches: [main]
-    paths:
-      - "wiki/**"
-      - ".scripts/gen_index.py"
+  # push:
+  #   branches: [main]
+  #   paths:
+  #     - "wiki/**"
+  #     - ".scripts/gen_index.py"
   workflow_dispatch:
 
 permissions:
