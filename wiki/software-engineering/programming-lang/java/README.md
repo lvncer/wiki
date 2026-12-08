@@ -1,7 +1,3 @@
----
-title: "Java" # gen_index
----
-
 # Java
 
 ## Agenda

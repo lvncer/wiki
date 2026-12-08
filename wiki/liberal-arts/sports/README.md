@@ -1,7 +1,3 @@
----
-title: "Sports" # gen_index
----
-
 # Sports
 
 | グループ           | 具体例                                                                                                                                             |

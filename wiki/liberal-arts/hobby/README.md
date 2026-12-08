@@ -1,7 +1,3 @@
----
-title: "Hobbies" # gen_index
----
-
 # Hobbies
 
 ## 10グループ一覧
