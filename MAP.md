@@ -6,12 +6,11 @@
 
 ## ルート
 
-- `wiki/` — 記事本体。9 カテゴリ・508 ファイル
+- `wiki/` — 記事本体。9 カテゴリ・426 ファイル
 - `.web/` — 公開サイト。Next.js 16 / bun / Tailwind / biome
 - `.scripts/` — Python 補助。索引生成とトピック同期
 - `.github/workflows/` — CI 2 本
 - `.documents/` — 運用メモ・手順書・カテゴリ定義
-- `.obsidian/` — Obsidian 設定。未使用で削除予定(#37)
 
 ## wiki/ カテゴリ
 
@@ -24,7 +23,7 @@
 - `science` — 理学: 数学・宇宙
 - `software-engineering` — 開発: 設計・言語・インフラ・品質など
 - `tools` — ツール: 開発環境・ハード・運用
-- 各フォルダの README.md が、そのフォルダ自身のページになる
+- フォルダのページは README.md。無ければ Web が自動で作る
 
 ## .web/ ページ
 
@@ -71,16 +70,16 @@
 
 - `gen_index.py` — フォルダ構造を相対リンクの索引にして README へ書く
 - `sync_wiki_topics.py` — 新トピックを repos.yaml の未分類へ追加
-- `gen-index.yml` — wiki/** の push で gen_index.py を実行し自動コミット
+- `gen-index.yml` — gen_index.py の手動実行用。push 実行は停止中
 - `sync-wiki-topics.yml` — トピック同期 PR を作る。GitHub UI で停止中
 
-## md に埋め込まれる自動生成物
+## Obsidian 対応(削除済み・Issue #37)
 
-- index ブロック — README の `index:start〜end`。160 ファイル
-- container README — 親フォルダ用の中身が索引だけの README。18 ファイル
-- `title: … # gen_index` — frontmatter の自動 title。188 ファイル
-- 上記が Web のグラフ線・被リンクの元(内部リンク 711 本中 671 本)
-- 削除と復元の方針は Issue #37
+- 削除: index ブロック・親フォルダ README・自動 title・`.obsidian/`
+- グラフの線は build.ts がフォルダ構造から作る
+- 被リンクは、本文に書かれたリンクだけから作る
+- 削除前の状態は git tag `obsidian-snapshot`
+- 戻す手順は `.documents/obsidian-restore.md`
 
 ## .documents/
 
@@ -91,6 +90,7 @@
 - `custom-markdown-tags.md` — 本文で使える独自の装飾タグ
 - `DEPLOYMENT.md` — Vercel 公開手順。Root Directory は `.web`
 - `memo.md` — 人間のメモと過去の会話履歴
+- `obsidian-restore.md` — Obsidian 対応を元に戻す手順
 
 ## 作業ルール(.claude/CLAUDE.md)
 
