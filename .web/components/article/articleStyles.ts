@@ -75,7 +75,9 @@ const inlineCode = [
 
 /** チェックリスト: `- [ ]` `- [x]` と、失敗扱いの `- [xx]`(`[xx]` は操作不可の固定表示) */
 const taskList = [
-  "task-item:list-none task-item:flex task-item:items-center",
+  "task-item:list-none task-item:flex task-item:flex-wrap task-item:items-center",
+  // 入れ子のリスト(子のチェックリストや補足の箇条書き)は、箱と文面の右隣ではなく下の行に出す
+  "task-children:basis-full",
   // 未チェックの箱
   "task-box:appearance-none task-box:inline-grid task-box:place-content-center",
   "task-box:shrink-0 task-box:size-[1.15rem] task-box:mr-[0.5em]",

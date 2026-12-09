@@ -41,6 +41,7 @@
 @custom-variant task-item (& li.task-list-item);
 @custom-variant task-box (& li.task-list-item input[type="checkbox"]);
 @custom-variant task-failed (& li.task-failed);
+@custom-variant task-children (& li.task-list-item > :is(ul, ol));
 @custom-variant summary-line (& details > summary);
 /* JS が後付けする要素。:where で強さを抑え、見出し直後の「余白 0」に負けるようにしている */
 @custom-variant code-block (& :where(.code-block));
