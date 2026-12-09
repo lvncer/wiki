@@ -148,19 +148,24 @@ I should keep building bridges and shoring up my position, because it's going to
 - [x] Survive and extract from Shoreline or visit Shoreline 3 times
 - [x] Hand over the item to Prapor: PMC dogtag 5/5
 - [x] Hand over the cash to Mechanic 8000/8000
-- [ ] (FAILED) Learn how to escape Tarkov (Some of the traders must at least know something)
+- [xx] Learn how to escape Tarkov
+  - Some of the traders must at least know something
 - [x] Use the intercom to contact the port garrison
-- [x] Find a way to contact the soldiers at the Terminal (There's bound to be a radio or some other comms device somewhere along that road to the Terminal)
-- [x] Locate the entrance to the port Terminal (The only way to access the port should be through Shoreline)
+- [x] Find a way to contact the soldiers at the Terminal
+  - There's bound to be a radio or some other comms device somewhere along that road to the Terminal
+- [x] Locate the entrance to the port Terminal
+  - The only way to access the port should be through Shoreline
 - [x] Talk to Skier
 - [x] Survive and extract from Woods or visit Woods 3 times
 - [x] Eliminate any target on Woods 3/3
 - [x] Survive and extract from Factory or visit Factory 3 times
 - [x] Talk to Mechanic
-- [x] Hand over any weapon to Mechanic (Items must have the Found in Raid mark)
+- [x] Hand over any weapon to Mechanic
+  - Items must have the Found in Raid mark
 - [x] Talk to Skier
 - [x] Survive and extract from Customs or visit Customs 3 times
-- [x] Hand over any Building materials items to Skier (Items must have the Found in Raid mark)
+- [x] Hand over any Building materials items to Skier
+  - Items must have the Found in Raid mark
 - [x] Tell Ragman what you found during the recon
 - [x] Survive and extract from Interchange or visit Interchange 3 times
 - [x] Talk to Ragman
@@ -170,14 +175,17 @@ I should keep building bridges and shoring up my position, because it's going to
 
 ## Optional objectives
 
-- [x] Locate the entrance to the facility on Factory (Polikhim #16 was bought out by TerraGroup, so it might be connected to their secret projects)
-- [x] Locate the entrance to the facility on Streets of Tarkov (If the facility is somewhere downtown, I can get inside through the emergency exits)
-- [ ] Obtain a keycard or access codes to enter the facility (Entrances to the facility may be secured with a keycard or some kind of access code)
+- [x] Locate the entrance to the facility on Factory
+  - Polikhim #16 was bought out by TerraGroup, so it might be connected to their secret projects
+- [x] Locate the entrance to the facility on Streets of Tarkov
+  - If the facility is somewhere downtown, I can get inside through the emergency exits
+- [x] Obtain a keycard or access codes to enter the facility
+  - Entrances to the facility may be secured with a keycard or some kind of access code
 - [x] Visit Shoreline 3/3
 - [x] Find the item in raid: PMC dogtag 5/5
 - [x] Collect the required amount in USD 8000/8000
-- [x] Visit Woods 0/3 
-- [x] Visit Factory 3/3 
+- [x] Visit Woods 3/3
+- [x] Visit Factory 3/3
 - [x] Find any weapon in raid 2/2
 - [x] Visit Customs 3/3
 - [x] Find any item in raid from the Building materials category 5/5

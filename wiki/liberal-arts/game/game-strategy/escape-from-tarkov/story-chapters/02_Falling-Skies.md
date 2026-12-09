@@ -2,7 +2,6 @@
 
 ## Story Context
 
-
 Mechanic and I got to talking about that plane that went down somewhere in the nature reserve. Nobody really knows what happened to it. I should track it down and take a look - maybe I'll find something interesting.
 
 In the nature reserve, I came across a downed plane - or rather, what's left of it. I couldn't tell why it went down after looking at the wreckage. I should ask around with the traders, maybe someone knows more. I've got a strong feeling this plane is important.
@@ -91,34 +90,46 @@ Also, I have a feeling Kerman is going to contact me soon. It's best I stay put.
 
 ## Main Objectives
 
-- [x] Keep the armored case for yourself (I could hand it to Prapor, or keep it and deal with the consequences)
-- [ ] (FAILED) Hand over the armored case to Prapor (I could hand it to Prapor, or keep it and deal with the consequences)
-- [ ] (FAILED) Retrieve the armored case (The case went down when the plane was coming apart, so it should be close to the crash site)
-- [x] Wait for the information from Prapor (All that's left is waiting - fingers crossed it won't take long.)
+- [x] Keep the armored case for yourself
+  - I could hand it to Prapor, or keep it and deal with the consequences
+- [xx] Hand over the armored case to Prapor
+  - I could hand it to Prapor, or keep it and deal with the consequences
+- [xx] Retrieve the armored case
+  - The case went down when the plane was coming apart, so it should be close to the crash site
+- [x] Wait for the information from Prapor
+  - All that's left is waiting - fingers crossed it won't take long.
 - [x] Hand over the flight crew's transcript to Prapor
 - [x] Hand over Elektronik's secure flash drive to Prapor
-- [x] Wait for the information from Prapor (Seems like I'm in for a longer wait this time)
+- [x] Wait for the information from Prapor
+  - Seems like I'm in for a longer wait this time
 - [x] Hand over the item to Prapor: Rechargeable battery 3/3
 - [x] Hand over the item to Prapor: Printed circuit board 5/5
 - [x] Hand over the item to Prapor: Toolset 2/2
 - [x] Visit Prapor
-- [ ] Leave the flight recorder in the specified spot (Prapor said to leave it on Shoreline, in the house corner room at the fisher's island)
+- [ ] Leave the flight recorder in the specified spot
+  - Prapor said to leave it on Shoreline, in the house corner room at the fisher's island
 - [ ] Retrieve the plane's flight recorder
-- [x] Wait for information from Prapor (This shouldn't take long)
+- [x] Wait for information from Prapor
+  - This shouldn't take long
 - [x] Gather information from Therapist
-- [x] Wait for information from Therapist (This shouldn't take long)
+- [x] Wait for information from Therapist
+  - This shouldn't take long
 - [x] Ask Prapor about the fallen plane
-- [x] Reach Loyalty Level 2 with Prapor (I'll need to prove myself by taking on Prapor's tasks)
+- [x] Reach Loyalty Level 2 with Prapor
+  - I'll need to prove myself by taking on Prapor's tasks
 - [x] Hand over the cash to Therapist 2000/2000
 - [x] Hand over the flash drive to Prapor
 - [x] Ask the traders about the fallen plane
-- [x] Locate the fallen plane (The plane has crash-landed somewhere on Woods)
+- [x] Locate the fallen plane
+  - The plane has crash-landed somewhere on Woods
 
 ## Optional objectives
 
 - [x] Find any additional clues
-- [x] Find Elektronik's secure flash drive (The flash drive should be with the transcript in the moldy house somewhere on Shoreline)
-- [x] Find the pilots' transcript (Prapor referred to some moldy house on Shoreline, but left the details unclear)
+- [x] Find Elektronik's secure flash drive
+  - The flash drive should be with the transcript in the moldy house somewhere on Shoreline
+- [x] Find the pilots' transcript
+  - Prapor referred to some moldy house on Shoreline, but left the details unclear
 - [x] Find the item in raid: Rechargeable battery 3/3
 - [x] Find the item in raid: Printed circuit board 5/5
 - [x] Find the item in raid: Toolset 2/2
