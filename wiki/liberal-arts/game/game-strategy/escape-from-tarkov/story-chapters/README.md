@@ -1,6 +1,8 @@
 # Story Chapters
 
-## [Tour](./tour.md)
+## Tour
+
+[![tour-banner](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/0/00/Tour_Banner.png/revision/latest/scale-to-width-down/450?cb=20251116133623)](./01_Tour.md)
 
 ### Required
 
@@ -19,7 +21,9 @@
 - [ ] Access to 9 locations (map)
 - [ ] Pathfinder (achievement)
 
-## [Falling Skies](./falling-skies.md)
+## Falling Skies
+
+[![falling-skies-banner](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/7/7b/Falling_Skies_Banner.png/revision/latest/scale-to-width-down/450?cb=20251116232006)](./02_Falling-Skies.md)
 
 ### Required
 
@@ -36,7 +40,9 @@
 - [ ] Man of His Word (if case handed over) (achievement)
 - [ ] Unlocks The Ticket chapter(story)
 
-## [The Ticket](./the-ticket.md)
+## The Ticket
+
+[![the-ticket-banner](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/1/19/The_Ticket_Banner.png/revision/latest/scale-to-width-down/450?cb=20251116232109)](./03_The-Ticket.md)
 
 ### Required
 
@@ -53,7 +59,9 @@
 - [ ] Debtor - abandon the evidence route for Lightkeeper (achievement)
 - [ ] Fallen - turn on Kerman and leave with Prapor (achievement)
 
-## [Batya](./Batya.md)
+## Batya
+
+[![batya-banner](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/9/97/Batya_Banner.png/revision/latest/scale-to-width-down/450?cb=20251116231842)](./04_Batya.md)
 
 ### Required
 
@@ -71,7 +79,9 @@
 - [ ] Learn the fate of the Bogatyr squad (story)
 - [ ] Voevoda's audio recorder (item)
 
-## [Accidental Witness](./Accidental-Witness.md)
+## Accidental Witness
+
+[![accidental-witness-banner](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/9/98/Accidental_Witness_Banner.png/revision/latest/scale-to-width-down/450?cb=20251116231814)](./05_Accidental-Witness.md)
 
 ### Required
 
@@ -85,7 +95,9 @@
 - [ ] Uncover the truth about Kozlov and Anastasia (story)
 - [ ] Quest rewards from Skier (item)
 
-## [Blue Fire](.//bluefire.md)
+## Blue Fire
+
+[![blue-fire](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/2/2c/Blue_Fire_Banner.png/revision/latest/scale-to-width-down/450?cb=20251116231927)](./06_Blue-Fire.md)
 
 ### Required
 
@@ -102,7 +114,9 @@
 - [ ] 1,500,000 Roubles (if fragment handed over) (item)
 - [ ] Learn the truth about Object 1156 (story)
 
-## [Boreas](./Boreas.md)
+## Boreas
+
+[![boreas-banner](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/8/8f/Boreas_Banner.png/revision/latest/scale-to-width-down/450?cb=20260525124230)](./07_Boreas.md)
 
 ### Required
 
@@ -122,7 +136,9 @@
 - [ ] Access to the Icebreaker and the Boreas evidence trail (story)
 - [ ] SZ-1 explosive charge purchase at Prapor LL1 (unlock)
 
-## [The Labyrinth](./The-Labyrinth.md)
+## The Labyrinth
+
+[![the-labyrinth](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/9/93/The_Labyrinth_Chapter_Banner.png/revision/latest/scale-to-width-down/450?cb=20251119000137)](./08_The-Labyrinth.md)
 
 ### Required
 
@@ -135,7 +151,9 @@
 - [ ] AXMC rifle (item)
 - [ ] Learn what happened in the underground facility (story)
 
-## [The Unheard](./The-Unheard.md)
+## The Unheard
+
+[![the-unheard-banner](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/8/87/The_Unheard_Banner.png/revision/latest/scale-to-width-down/450?cb=20251121001257)](./09_The-Unheard.md)
 
 ### Required
 
@@ -150,7 +168,9 @@
 - [ ] Trail of Breadcrumbs (achievement)
 - [ ] Uncover the truth about The Unheard (story)
 
-## [They Are Already Here](./They-Are-Already-Here.md)
+## They Are Already Here
+
+[![they-are-already-here-banner](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/0/04/They_Are_Already_Here_Banner.png/revision/latest/scale-to-width-down/450?cb=20251116232205)](./10_They-Are-Already-Here.md)
 
 ### Required
 
