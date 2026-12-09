@@ -14,12 +14,12 @@
 
 ### Rewards
 
-- [ ] Skier unlocked (trader)
-- [ ] Mechanic unlocked (trader)
-- [ ] Prapor unlocked (trader)
-- [ ] Peacekeeper unlocked (trader)
-- [ ] Access to 9 locations (map)
-- [ ] Pathfinder (achievement)
+- Skier unlocked (trader)
+- Mechanic unlocked (trader)
+- Prapor unlocked (trader)
+- Peacekeeper unlocked (trader)
+- Access to 9 locations (map)
+- Pathfinder (achievement)
 
 ## Falling Skies
 
@@ -34,11 +34,11 @@
 
 ### Rewards
 
-- [ ] 300,000-1,500,000 Roubles (depending on choices) (item)
-- [ ] Armored case (if kept)(item)
-- [ ] Just Business (if case kept) (achievement)
-- [ ] Man of His Word (if case handed over) (achievement)
-- [ ] Unlocks The Ticket chapter(story)
+- 300,000-1,500,000 Roubles (depending on choices) (item)
+- Armored case (if kept)(item)
+- Just Business (if case kept) (achievement)
+- Man of His Word (if case handed over) (achievement)
+- Unlocks The Ticket chapter(story)
 
 ## The Ticket
 
@@ -53,11 +53,11 @@
 
 ### Rewards
 
-- [ ] Access to one of four endings, all of which escape through the Terminal finale (story)
-- [ ] Savior - the full evidence route (achievement)
-- [ ] Survivor - refuse Kerman and pay Prapor (achievement)
-- [ ] Debtor - abandon the evidence route for Lightkeeper (achievement)
-- [ ] Fallen - turn on Kerman and leave with Prapor (achievement)
+- Access to one of four endings, all of which escape through the Terminal finale (story)
+- Savior - the full evidence route (achievement)
+- Survivor - refuse Kerman and pay Prapor (achievement)
+- Debtor - abandon the evidence route for Lightkeeper (achievement)
+- Fallen - turn on Kerman and leave with Prapor (achievement)
 
 ## Batya
 
@@ -75,9 +75,9 @@
 
 ### Rewards
 
-- [ ] This Is All (Not) Coincidence (achievement)
-- [ ] Learn the fate of the Bogatyr squad (story)
-- [ ] Voevoda's audio recorder (item)
+- This Is All (Not) Coincidence (achievement)
+- Learn the fate of the Bogatyr squad (story)
+- Voevoda's audio recorder (item)
 
 ## Accidental Witness
 
@@ -91,9 +91,9 @@
 
 ### Rewards
 
-- [ ] Pay Your Debt (achievement)
-- [ ] Uncover the truth about Kozlov and Anastasia (story)
-- [ ] Quest rewards from Skier (item)
+- Pay Your Debt (achievement)
+- Uncover the truth about Kozlov and Anastasia (story)
+- Quest rewards from Skier (item)
 
 ## Blue Fire
 
@@ -109,10 +109,10 @@
 
 ### Rewards
 
-- [ ] Inferno (achievement)
-- [ ] Better Served (if fragment kept) (achievement)
-- [ ] 1,500,000 Roubles (if fragment handed over) (item)
-- [ ] Learn the truth about Object 1156 (story)
+- Inferno (achievement)
+- Better Served (if fragment kept) (achievement)
+- 1,500,000 Roubles (if fragment handed over) (item)
+- Learn the truth about Object 1156 (story)
 
 ## Boreas
 
@@ -133,8 +133,8 @@
 
 ### Rewards
 
-- [ ] Access to the Icebreaker and the Boreas evidence trail (story)
-- [ ] SZ-1 explosive charge purchase at Prapor LL1 (unlock)
+- Access to the Icebreaker and the Boreas evidence trail (story)
+- SZ-1 explosive charge purchase at Prapor LL1 (unlock)
 
 ## The Labyrinth
 
@@ -147,9 +147,9 @@
 
 ### Rewards
 
-- [ ] Theseus (achievement)
-- [ ] AXMC rifle (item)
-- [ ] Learn what happened in the underground facility (story)
+- Theseus (achievement)
+- AXMC rifle (item)
+- Learn what happened in the underground facility (story)
 
 ## The Unheard
 
@@ -165,8 +165,8 @@
 
 ### Rewards
 
-- [ ] Trail of Breadcrumbs (achievement)
-- [ ] Uncover the truth about The Unheard (story)
+- Trail of Breadcrumbs (achievement)
+- Uncover the truth about The Unheard (story)
 
 ## They Are Already Here
 
@@ -184,6 +184,6 @@
 
 ### Rewards
 
-- [ ] When the Light Fades (achievement)
-- [ ] Through Another's Eyes (achievement)
-- [ ] Uncover the Cultists' true purpose (story)
+- When the Light Fades (achievement)
+- Through Another's Eyes (achievement)
+- Uncover the Cultists' true purpose (story)
