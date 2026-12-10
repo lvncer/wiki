@@ -38,11 +38,31 @@
 - [ ] Corporate Secrets
 - [ ] The Door
 
+### Loyalty Level 4
+
+- [ ] Psycho Sniper
+- [ ] Calibration
+
 ### Essential Tasks
 
+- [x] Gunsmith Master - Part 1
+- [x] Gunsmith Master - Part 2
+- [x] Gunsmith Master - Part 3
+- [x] Gunsmith Master - Part 4
+- [x] Gunsmith Master - Part 5
+- [x] Gunsmith Master - Part 6
+- [x] Gunsmith Master - Part 7
+- [x] Gunsmith Master - Part 8
+- [x] Gunsmith Master - Part 9
+- [x] Gunsmith Master - Part 10
+- [x] Gunsmith Master - Part 11
+- [x] Gunsmith Master - Part 13
+- [x] Gunsmith Master - Part 12
+- [ ] Gunsmith Master - Part 13
 - [ ] Needle in a Haystack
 - [ ] Shady Contractor
-- [ ] Broadcast - Part 1
+- [x] Broadcast - Part 1
+- [x] Broadcast - Part 2
 - [x] A Helping Hand
 - [ ] To the Light - Trust but Verify
 - [x] Introduction
@@ -54,29 +74,13 @@
 - [ ] Gunsmith - AK-105
 - [ ] Gunsmith - Vector 9x19
 - [ ] Gunsmith - MPX
-- [ ] Gunsmith Master - Part 2
-- [ ] Gunsmith Master - Part 1
 - [ ] Gunsmith - AS VAL
-- [ ] Gunsmith Master - Part 3
-- [ ] Gunsmith Master - Part 4
-- [ ] Gunsmith Master - Part 5
-- [ ] Gunsmith Master - Part 6
-- [ ] Gunsmith Master - Part 7
-- [ ] Gunsmith Master - Part 8
-- [ ] Gunsmith Master - Part 9
-- [ ] Gunsmith Master - Part 10
-- [ ] Gunsmith Master - Part 11
-- [ ] Gunsmith Master - Part 13
-- [ ] Gunsmith Master - Part 12
 - [ ] Semiconductor Crisis
-- [ ] Psycho Sniper
 - [ ] Shooter Born in Heaven
 - [ ] Fertilizers
 - [ ] Import
 - [ ] Goals and Means
-- [ ] Calibration
 - [ ] Energy Crisis
-- [ ] Broadcast - Part 2
 - [ ] To the Light - False Call
 - [ ] To the Light - Someone Called?
 - [ ] To the Light - Clip Their Wings
