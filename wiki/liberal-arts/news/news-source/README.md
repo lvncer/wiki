@@ -71,12 +71,12 @@
 - [4Gamer](https://www.4gamer.net/)
 - [Famitsu.com](https://www.famitsu.com/)
 
-### 政治
+## 政治
 
 - [NHK NEWS WEB](https://www3.nhk.or.jp/news/)
 - [首相官邸](https://www.kantei.go.jp/)
 
-### 経済
+## 経済
 
 - [日本経済新聞](https://www.nikkei.com/)
 - [Bloomberg](https://www.bloomberg.co.jp/)
