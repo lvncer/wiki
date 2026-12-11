@@ -1,8 +1,6 @@
-# Prapor Quests
+# Prapor Quests Checklist
 
-## Checklist
-
-### Loyalty Level 1
+## Loyalty Level 1
 
 - [x] Background Check
 - [x] Shootout Picnic
@@ -15,7 +13,7 @@
 - [x] Shaking Up the Teller
 - [x] Shooting Cans
 
-### Loyalty Level 2
+## Loyalty Level 2
 
 - [x] Properties All Around
 - [ ] Grenadier
@@ -31,7 +29,7 @@
 - [x] Possessor
 - [x] Job for a Patriot
 
-### Loyalty Level 3
+## Loyalty Level 3
 
 - [ ] Easy-Breezy
 - [x] No Place for Renegades
@@ -43,7 +41,9 @@
 - [x] The Bunker
 - [ ] Ironclad Proof
 
-### Essential Tasks
+## Loyalty Level 4
+
+## Essential Tasks
 
 - [x] The Punisher - Part 1
 - [x] The Punisher - Part 2
@@ -58,7 +58,7 @@
 - [xx] Big Customer
 - [ ] Shipping Delay - Part 1
 
-### ???
+## ???
 
 - [ ] Oil Run
 - [ ] The Art of Explosion

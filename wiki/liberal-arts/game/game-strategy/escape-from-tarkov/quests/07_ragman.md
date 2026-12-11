@@ -1,8 +1,6 @@
-# Ragman Quest
+# Ragman Quest Checklist
 
-## Checklist
-
-### Loyalty Level 1
+## Loyalty Level 1
 
 - [x] A Big Loss
 - [x] Dressed to Kill
@@ -13,7 +11,7 @@
 - [x] Small Things, Big Help
 - [x] Make ULTRA Great Again
 
-### Loyalty Level 2
+## Loyalty Level 2
 
 - [ ] Dandies
 - [ ] The Key to Success
@@ -26,7 +24,7 @@
 - [x] Audit
 - [ ] Supervisor
 
-### Loyalty Level 3
+## Loyalty Level 3
 
 - [x] Audiophile
 - [ ] Living High is Not a Crime
@@ -34,7 +32,7 @@
 - [ ] Booze
 - [ ] Know Your Place!
 
-### Essential Tasks
+## Essential Tasks
 
 - [ ] Sew it Good - Part 1
 - [ ] Sew it Good - Part 2
@@ -48,7 +46,7 @@
 - [ ] New Beginning (Prestige 5)
 - [ ] New Beginning (Prestige 6)
 
-### ???
+## ???
 
 - [ ] Reserve Expert
 - [ ] Scavenger

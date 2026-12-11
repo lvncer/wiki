@@ -1,8 +1,6 @@
-# Peacekeeper Quest
+# Peacekeeper Quest Checklist
 
-## Checklist
-
-### Loyalty Level 1
+## Loyalty Level 1
 
 - [x] Seizing the Initiative
 - [x] Tigr Safari
@@ -13,7 +11,7 @@
 - [x] Fuel Shortage
 - [x] Metal Birds
 
-### Loyalty Level 2
+## Loyalty Level 2
 
 - [x] Secret Message
 - [ ] I Need More Power
@@ -27,7 +25,7 @@
 - [ ] Weapons Circulation
 - [x] Eagle Eye
 
-### Loyalty Level 3
+## Loyalty Level 3
 
 - [x] Cargo X
 - [x] Demonstration Model
@@ -38,12 +36,12 @@
 - [x] Revision - Reserve
 - [ ] Overpopulation
 
-### Loyalty Level 4
+## Loyalty Level 4
 
 - [ ] Samples
 - [ ] Worst Job in the World
 
-### Essential Tasks
+## Essential Tasks
 
 - [x] Wet Job - Part 1
 - [x] Wet Job - Part 2
@@ -52,7 +50,7 @@
 - [x] Wet Job - Part 5
 - [ ] Wet Job - Part 6
 
-### ???
+## ???
 
 - [ ] Scrap Metal
 - [ ] The Guide

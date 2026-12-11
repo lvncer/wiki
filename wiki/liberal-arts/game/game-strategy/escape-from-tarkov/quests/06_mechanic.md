@@ -1,8 +1,6 @@
-# Mechanic Quest
+# Mechanic Quest Checklist
 
-## Checklist
-
-### Loyalty Level 1
+## Loyalty Level 1
 
 - [x] Steady Signal
 - [x] Passion for Ergonomics
@@ -14,7 +12,7 @@
 - [x] Gunsmith - MP-133
 - [x] Saving the Mole
 
-### Loyalty Level 2
+## Loyalty Level 2
 
 - [ ] Surveillance
 - [x] Gunsmith - Model 870
@@ -29,7 +27,7 @@
 - [x] Playing the Market
 - [ ] Chemistry Closet
 
-### Loyalty Level 3
+## Loyalty Level 3
 
 - [ ] Surplus Goods
 - [ ] Back Door
@@ -38,12 +36,12 @@
 - [ ] Corporate Secrets
 - [ ] The Door
 
-### Loyalty Level 4
+## Loyalty Level 4
 
 - [ ] Psycho Sniper
 - [ ] Calibration
 
-### Essential Tasks
+## Essential Tasks
 
 - [x] Gunsmith Master - Part 1
 - [x] Gunsmith Master - Part 2
@@ -67,7 +65,7 @@
 - [ ] To the Light - Trust but Verify
 - [x] Introduction
 
-### ???
+## ???
 
 - [ ] Gunsmith - AKM
 - [ ] Gunsmith - AKS-74N

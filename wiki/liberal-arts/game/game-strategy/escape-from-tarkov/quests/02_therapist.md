@@ -1,8 +1,6 @@
-# Therapist Quest
+# Therapist Quest Checklist
 
-## Checklist
-
-### Loyalty Level 1
+## Loyalty Level 1
 
 - [x] Supply Plans
 - [x] Abandoned Cargo
@@ -14,7 +12,7 @@
 - [x] Operation Aquarius
 - [x] First in Line
 
-### Loyalty Level 2
+## Loyalty Level 2
 
 - [x] Aid Stations
 - [x] Pets Won't Need It
@@ -26,7 +24,7 @@
 - [x] All Is Revealed
 - [ ] Paramedic
 
-### Loyalty Level 3
+## Loyalty Level 3
 
 - [x] Lost Contact
 - [ ] Tarkov-Style Diplomacy
@@ -38,12 +36,12 @@
 - [x] Car Repair
 - [ ] Colleagues
 
-### Loyalty Level 4
+## Loyalty Level 4
 
 - [ ] Beneath The Streets
 - [ ] Decontamination Service
 
-### Essential Tasks
+## Essential Tasks
 
 - [x] Out of Curiosity
 - [ ] Thirsty - Secrets
@@ -57,7 +55,7 @@
 - [x] Postman Pat - Part 2
 - [x] A Healthy Alternative
 
-### ???
+## ???
 
 - [ ] A Difficult Choice
 - [ ] Crisis

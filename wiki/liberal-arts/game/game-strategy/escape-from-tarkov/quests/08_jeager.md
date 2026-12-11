@@ -1,8 +1,6 @@
-# Jeager Quest
+# Jeager Quest Checklist
 
-## Checklist
-
-### Loyalty Level 1
+## Loyalty Level 1
 
 - [x] Work Smarter
 - [x] The Huntsman Path - Woods Keeper
@@ -14,7 +12,7 @@
 - [x] Swift
 - [x] Acquaintance
 
-### Loyalty Level 2
+## Loyalty Level 2
 
 - [x] Dragnet
 - [ ] The Huntsman Path - Crooked Cop
@@ -28,7 +26,7 @@
 - [x] Nostalgia
 - [x] The Huntsman Path - Factory Chief
 
-### Loyalty Level 3
+## Loyalty Level 3
 
 - [x] Reserve
 - [x] The Hermit
@@ -42,27 +40,27 @@
 - [ ] The Huntsman Path - Administrator
 - [x] The Huntsman Path - Eraser
 
-### Loyalty Level 4
+## Loyalty Level 4
 
 - [ ] Stray Dogs
 - [ ] Slaughterhouse
 - [ ] The Huntsman Path - Control
 
-### Essential Tasks
+## Essential Tasks
 
-- [ ] The Tarkov Shooter - Part 1
-- [ ] The Tarkov Shooter - Part 2
-- [ ] The Tarkov Shooter - Part 3
-- [ ] The Tarkov Shooter - Part 4
-- [ ] The Tarkov Shooter - Part 5
-- [ ] The Tarkov Shooter - Part 6
-- [ ] The Tarkov Shooter - Part 7
+- [x] The Tarkov Shooter - Part 1
+- [x] The Tarkov Shooter - Part 2
+- [x] The Tarkov Shooter - Part 3
+- [x] The Tarkov Shooter - Part 4
+- [x] The Tarkov Shooter - Part 5
+- [x] The Tarkov Shooter - Part 6
+- [x] The Tarkov Shooter - Part 7
 - [ ] The Survivalist Path - Unprotected but Dangerous
 - [x] The Survivalist Path - Thrifty
 - [x] The Survivalist Path - Zhivchik
 - [x] Thirsty - Hounds
 
-### ???
+## ???
 
 - [ ] The Survivalist Path - Wounded Beast
 - [ ] The Survivalist Path - Tough Guy

@@ -1,8 +1,6 @@
-# Skier Quest
+# Skier Quest Checklist
 
-## Checklist
-
-### Loyalty Level 1
+## Loyalty Level 1
 
 - [x] What's on the Flash Drive?
 - [x] Burning Rubber
@@ -14,7 +12,7 @@
 - [x] Private Club
 - [x] Polikhim Hobo
 
-### Loyalty Level 2
+## Loyalty Level 2
 
 - [ ] Setup
 - [x] Supplements
@@ -27,7 +25,7 @@
 - [x] House Arrest
 - [x] Stirrup
 
-### Loyalty Level 3
+## Loyalty Level 3
 
 - [ ] Safe Corridor
 - [ ] Pyramid Scheme
@@ -39,12 +37,12 @@
 - [x] Long Road
 - [ ] Stimulating Demand
 
-### Loyalty Level 4
+## Loyalty Level 4
 
 - [ ] Silent Caliber
 - [ ] Bullshit
 
-### Essential Tasks
+## Essential Tasks
 
 - [x] Chemical - Part 1
 - [x] Chemical - Part 2
@@ -55,7 +53,7 @@
 - [ ] Irresistible
 - [x] Easy Money - Part 1
 
-### ???
+## ???
 
 - [ ] Vitamins
 - [ ] Night Sweep
