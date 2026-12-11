@@ -40,8 +40,6 @@ Gotta take it back to my Intel Center, download the data, and see what's there.
 
 [![Hard-drive-from-Rzhevsky's-car](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/7/79/Hard_drive_from_Rzhevsky%27s_car_icon.png/revision/latest?cb=20260212211201)](https://escapefromtarkov.fandom.com/wiki/Hard_drive_from_Rzhevsky%27s_car)
 
-[![Hard drive printout](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/e/e7/Hard_drive_printout_icon.png/revision/latest?cb=20260212213027)](https://escapefromtarkov.fandom.com/wiki/Hard_drive_printout)
-
 I extracted a fragment of conversation of Rzhevsky and Polikhim director from the hard drive.
 Looks like The Unheard or TerraGroup were cooking up a dual-use catalyst, basically a fuel that can be turned into a weapon when needed... Very handy.
 
@@ -49,19 +47,19 @@ The test report documents for the catalyst are stored in a secured room at the p
 
 If The Unheard are behind this, I have to dig up everything I can on them and what they're planning.
 
-
+[![Hard drive printout](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/e/e7/Hard_drive_printout_icon.png/revision/latest?cb=20260212213027)](https://escapefromtarkov.fandom.com/wiki/Hard_drive_printout)
 
 I found the report referenced in the correspondence.
 The report indicates that the Blue Ice catalyst has a dual use and can be used in conjunction with weapons of mass destruction.
 Blue Ice is already distributed around the world, which makes this especially alarming...
 
-
+[![fuel-catalyst-test-report](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/a/a8/Fuel_catalyst_test_report_icon.png/revision/latest?cb=20260103042918)](https://escapefromtarkov.fandom.com/wiki/Fuel_catalyst_test_report)
 
 I found a half-destroyed document in the factory's locked room.
 It talks about some protocol and says TerraGroup sent a big shot from above to the local office to get it ready.
 All that's left of a name are the initials: A.P.
 
-
+[![burnt-document](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/0/03/Burnt_document_icon.png/revision/latest?cb=20260213140343)](https://escapefromtarkov.fandom.com/wiki/Burnt_document)
 
 Blue Ice wasn't just fuel.
 It was the weapon for some TerraGroup protocol.
@@ -74,12 +72,12 @@ I found an audio tape recording of a meeting in the TerraGroup lecture hall.
 But it's cut off halfway.
 Without the second part, it will be impossible to fully understand what's going on.
 
-
+[![A.P.-meeting-audio-tape-part-1](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/0/01/A.P._meeting_audio_tape_Part_1_icon.png/revision/latest?cb=20260430225316)](https://escapefromtarkov.fandom.com/wiki/A.P._meeting_audio_tape_Part_1)
 
 I found an audio tape recording of a meeting in the TerraGroup lecture hall.
 But it starts halfway through, and without the first part, it will be difficult to understand anything.
 
-
+[![A.P.-meeting-audio-tape-part-2](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/b/be/A.P._meeting_audio_tape_Part_2_icon.png/revision/latest?cb=20260430225314)](https://escapefromtarkov.fandom.com/wiki/A.P._meeting_audio_tape_Part_2)
 
 In the boards of the office section of the lab, I found an announcement about a very important meeting in the lecture hall, which A.P. will attend.
 Surely there'll be some clues left behind.
@@ -93,17 +91,17 @@ I just need to find out which room he was in.
 Found a note at the guard post, something about a big shot put in room 305.
 Could that be A.P.'s room?
 
-
+[![guard-post-note](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/0/0c/Guard_post_note_icon.png/revision/latest?cb=20260213162931)](https://escapefromtarkov.fandom.com/wiki/Guard_post_note)
 
 In A.P.'s room I found a key to an apartment.
 Someone that important would only live in some luxury complex somewhere downtown.
 
-
+[![terraGroup-corporate-apartment-key](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/4/4a/TerraGroup_corporate_apartment_key_icon.png/revision/latest?cb=20251123010522)](https://escapefromtarkov.fandom.com/wiki/TerraGroup_corporate_apartment_key)
 
 A.P. left the flash drive in his Health Resort room.
 I have to crack it and see what it reveals about him.
 
-
+[![sliderkey-flash-drive-marked-with-A.P.](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/7/70/Sliderkey_flash_drive_marked_with_A.P._icon.png/revision/latest?cb=20260103203317)](https://escapefromtarkov.fandom.com/wiki/Sliderkey_flash_drive_marked_with_A.P.)
 
 In A.P.'s room I found a key to an apartment.
 For specialists of that rank TerraGroup had a separate luxury residential complex built downtown.
@@ -115,7 +113,7 @@ The word "Unheard" appears in the code occasionally, but the code itself doesn't
 
 I won't be able to handle this without Mechanic.
 
-
+[![decrypted-sliderkey-flash-drive-marked-with-A.P.](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/1/18/Decrypted_Sliderkey_flash_drive_marked_with_A.P._icon.png/revision/latest?cb=20251130193523)](https://escapefromtarkov.fandom.com/wiki/Decrypted_Sliderkey_flash_drive_marked_with_A.P.)
 
 I've given the flash drive with the decrypted data to Mechanic.
 Now it's just a waiting game.
@@ -131,14 +129,12 @@ Maybe if I integrate A.P.'s files into a TerraGroup keycard it will do something
 
 I don't have any step by step guide, so I guess I'll just wing it.
 
-
-
 I managed to merge the files from A.P.'s flash drive with the data on the TerraGroup keycard.
 Now I need to figure out what it actually opens and make sure it works.
 
 If this keycard doesn't do it, I'll have to try other options.
 
-
+[![reprogrammed-keycard-for-A.P.s-apartment-lock-Green)](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/2/22/Reprogrammed_keycard_for_A.P.%27s_apartment_lock_%28Green%29_icon.png/revision/latest?cb=20251130192313)](https://escapefromtarkov.fandom.com/wiki/Reprogrammed_keycard_for_A.P.%27s_apartment_lock_(Green))
 
 In the corporate apartment I found a hidden room, and I assembled a unique keycard using the data from A.P.'s flash drive.
 Now to see if the card actually works.
@@ -156,7 +152,7 @@ I've got to grab whatever I can.
 I found a document, almost completely covered in ink.
 It mentions the Blue Fire, as well as a Warden, who is somehow connected to control from above.
 
-
+[![document-mentioning-the-warden](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/8/84/Document_mentioning_the_Warden_icon.png/revision/latest?cb=20260103020246)](https://escapefromtarkov.fandom.com/wiki/Document_mentioning_the_Warden)
 
 The information in the order confirms everything A.P. said at the TerraGroup Labs lecture hall meeting.
 It lays out TerraGroup's evacuation and cutting ties with USEC.
@@ -165,12 +161,12 @@ But then it straight up says the HQ "has no further instructions".
 It seems The Unheard did not carry out TerraGroup's tasks, but were the ones giving the orders!
 But if even TerraGroup takes orders from them, who else is under their thumb?
 
-
+![order-from-terraGroup-worldwide-headquarters](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/2/22/Order_from_TerraGroup_Worldwide_headquarters_icon.png/revision/latest?cb=20260118235217)
 
 From the scraps of text, it looks like The Unheard's protocol involves cities from all around the world.
 Does that mean Tarkov was only the beginning?
 
-
+[![document-mentioning-a-protocol](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/0/0b/Document_mentioning_a_protocol_icon.png/revision/latest?cb=20260118233718)](https://escapefromtarkov.fandom.com/wiki/Document_mentioning_a_protocol)
 
 I followed the trail of high-ranking TerraGroup people and discovered far more than I intended.
 The corporation turned out to be just one of the tools in the hands of The Unheard — a secret society or cult whose plans are far from benevolent, at least for ordinary people.
@@ -183,7 +179,7 @@ The copy of the report for TerraGroup headquarters mentions the successful distr
 This means that alongside the growing popularity of Blue Ice, The Unheard ensured free transport of the catalyst, which may be a component of weapons of mass destruction.
 Great... just great.
 
-
+[![copy-of-report-for-TG-worldwide](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/b/b9/Copy_of_report_for_TG_Worldwide_icon.png/revision/latest?cb=20260118234108)](https://escapefromtarkov.fandom.com/wiki/Copy_of_report_for_TG_Worldwide)
 
 ## Main Objectives
 
