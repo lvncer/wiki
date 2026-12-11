@@ -42,18 +42,191 @@ Gotta take it back to my Intel Center, download the data, and see what's there.
 
 [![Hard drive printout](https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/e/e7/Hard_drive_printout_icon.png/revision/latest?cb=20260212213027)](https://escapefromtarkov.fandom.com/wiki/Hard_drive_printout)
 
+I extracted a fragment of conversation of Rzhevsky and Polikhim director from the hard drive.
+Looks like The Unheard or TerraGroup were cooking up a dual-use catalyst, basically a fuel that can be turned into a weapon when needed... Very handy.
+
+The test report documents for the catalyst are stored in a secured room at the plant that cannot be accessed without a high access level.
+
+If The Unheard are behind this, I have to dig up everything I can on them and what they're planning.
+
+
+
+I found the report referenced in the correspondence.
+The report indicates that the Blue Ice catalyst has a dual use and can be used in conjunction with weapons of mass destruction.
+Blue Ice is already distributed around the world, which makes this especially alarming...
+
+
+
+I found a half-destroyed document in the factory's locked room.
+It talks about some protocol and says TerraGroup sent a big shot from above to the local office to get it ready.
+All that's left of a name are the initials: A.P.
+
+
+
+Blue Ice wasn't just fuel.
+It was the weapon for some TerraGroup protocol.
+To carry it out, TerraGroup added a specialist with the initials A.P.
+to their staff list and granted them the highest access level.
+From the wording, this person came from TerraGroup's headquarters or possibly even higher... 
+Could they be one of The Unheard?
+
+I found an audio tape recording of a meeting in the TerraGroup lecture hall.
+But it's cut off halfway.
+Without the second part, it will be impossible to fully understand what's going on.
+
+
+
+I found an audio tape recording of a meeting in the TerraGroup lecture hall.
+But it starts halfway through, and without the first part, it will be difficult to understand anything.
+
+
+
+In the boards of the office section of the lab, I found an announcement about a very important meeting in the lecture hall, which A.P. will attend.
+Surely there'll be some clues left behind.
+
+In the TerraGroup lecture hall, A.P. announced the start of the evacuation.
+TerraGroup, or A.P. himself, clearly knew what would happen next.
+The recording's packed with info, but the main takeaway is that the evacuation was conducted through the Azure Coast health resort.
+A.P. himself was also supposed to be there.
+I just need to find out which room he was in.
+
+Found a note at the guard post, something about a big shot put in room 305.
+Could that be A.P.'s room?
+
+
+
+In A.P.'s room I found a key to an apartment.
+Someone that important would only live in some luxury complex somewhere downtown.
+
+
+
+A.P. left the flash drive in his Health Resort room.
+I have to crack it and see what it reveals about him.
+
+
+
+In A.P.'s room I found a key to an apartment.
+For specialists of that rank TerraGroup had a separate luxury residential complex built downtown.
+"Premier" or "Cardinal"...
+something like that.
+
+I tried to decrypt the flash drive, but could only access some technical files.
+The word "Unheard" appears in the code occasionally, but the code itself doesn't run or execute anything.
+
+I won't be able to handle this without Mechanic.
+
+
+
+I've given the flash drive with the decrypted data to Mechanic.
+Now it's just a waiting game.
+Let's hope Elektronik has the answers.
+
+Mechanic says the technical files are Elektronik's territory, but he requires payment.
+Looks like I'll have to cough up some cash.
+
+I've been contacted by Mr. Kerman.
+He said I should not expect anything useful from Elektronik or Mechanic.
+He hinted the files might be pieces of some unique key.
+Maybe if I integrate A.P.'s files into a TerraGroup keycard it will do something.
+
+I don't have any step by step guide, so I guess I'll just wing it.
+
+
+
+I managed to merge the files from A.P.'s flash drive with the data on the TerraGroup keycard.
+Now I need to figure out what it actually opens and make sure it works.
+
+If this keycard doesn't do it, I'll have to try other options.
+
+
+
+In the corporate apartment I found a hidden room, and I assembled a unique keycard using the data from A.P.'s flash drive.
+Now to see if the card actually works.
+
+I inspected the apartment and found a door with an RFID reader. Whatever's behind that door is definitely important.
+It could be an archive or a working office, who knows.
+
+The hidden room turned out to be A.P.'s office.
+Doesn't look like he was handling normal admin stuff here.
+
+The office is equipped for remote communication and data work.
+And judging by that mountain of ink-smeared papers, A.P. tried to destroy every trace before leaving.
+I've got to grab whatever I can.
+
+I found a document, almost completely covered in ink.
+It mentions the Blue Fire, as well as a Warden, who is somehow connected to control from above.
+
+
+
+The information in the order confirms everything A.P. said at the TerraGroup Labs lecture hall meeting.
+It lays out TerraGroup's evacuation and cutting ties with USEC.
+But then it straight up says the HQ "has no further instructions".
+
+It seems The Unheard did not carry out TerraGroup's tasks, but were the ones giving the orders!
+But if even TerraGroup takes orders from them, who else is under their thumb?
+
+
+
+From the scraps of text, it looks like The Unheard's protocol involves cities from all around the world.
+Does that mean Tarkov was only the beginning?
+
+
+
+I followed the trail of high-ranking TerraGroup people and discovered far more than I intended.
+The corporation turned out to be just one of the tools in the hands of The Unheard — a secret society or cult whose plans are far from benevolent, at least for ordinary people.
+
+It seems the entire Tarkov conflict was planned and executed according to their design.
+The worst part is that Tarkov is barely even a piece of the bigger plan.
+
+The copy of the report for TerraGroup headquarters mentions the successful distribution of Blue Ice representatives worldwide.
+
+This means that alongside the growing popularity of Blue Ice, The Unheard ensured free transport of the catalyst, which may be a component of weapons of mass destruction.
+Great... just great.
+
+
+
 ## Main Objectives
 
-- [x] Retrieve the data from the hard drive in Rzhevsky's car
+- [ ] Figure out how The Unheard are connected to Tarkov
+- [ ] Learn more about The Unheard's protocol
+- [ ] Study the role of the Blue Ice catalyst in The Unheard's protocol
+- [ ] Study the TerraGroup documentation in A.P.'s office
+- [ ] Access the hidden room in A.P.'s apartment
+- [ ] Investigate A.P.'s apartment
+- [ ] Access A.P.'s corporate apartment
+  - Someone that important was likely housed in a luxury residential complex somewhere downtown
+- [ ] Integrate the tech files from A.P.'s flash drive into a TerraGroup keycard
   - I can do this at my Intelligence Center in the Hideout
-- [xx] Obtain Rzhevsky's personal belongings
-- [x] Locate Rzhevsky's service vehicle
+- [ ] Wait for the news from Elektronik
+  - All that's left is to wait — hopefully, not long
+- [ ] Hand over the A.P. flash drive to Mechanic
+- [ ] Hand over the cash to Mechanic (5 000 000/5 000 000)
+- [ ] Decrypt the flash drive from A.P.'s room
+  - I can do this at my Intelligence Center in the Hideout
+- [ ] Obtain A.P.'s data storage device
+- [ ] Obtain A.P.'s personal belongings
+- [ ] Locate A.P.'s room in the Health Resort
+- [ ] Search for any mention of A.P. in The Lab
+  - A.P. must have visited the laboratory — I should look for traces there.
+- [ ] Learn more about A.P.'s role
+- [ ] Learn more about A.P.'s activities
+- [ ] Find as much information as possible about the plans of The Unheard
+- [ ] Locate and obtain the documents on the Blue Ice fuel catalyst research
+  - The documents are hidden in a high-level access area on Factory
+- [ ] Retrieve the data from the hard drive in Rzhevsky's car
+  - I can do this at my Intelligence Center in the Hideout
+- [ ] Obtain Rzhevsky's personal belongings
+- [ ] Locate Rzhevsky's service vehicle
   - A manager like Rzhevsky surely spent a lot of time downtown
-- [x] Find more information about the special catalyst shipment
-- [x] Learn more about the "fuel" mentioned in the note
-- [x] Learn more about TerraGroup's activities
+- [ ] Find more information about the special catalyst shipment
+- [ ] Learn more about the "fuel" mentioned in the note
+- [ ] Learn more about TerraGroup's activities
   - Looks like I'll have to scout the underground laboratory
 
 ## Optional objectives
 
+- [ ] Collect the required amount in RUB (5 000 000/5 000 000)
+- [ ] Take the flash drive from A.P.'s room
+  - Without it, I can't progress further
+- [ ] Find out which room A.P. was assigned to
 - [ ] Take the hard drive from Rzhevsky's car
