@@ -1,25 +1,6 @@
 # News Source
 
-一次情報のニュースの入手源
-
-## カテゴリー
-
-- 全般
-- テクノロジー
-- エネルギー
-- 科学
-- インターネットセキュリティ
-- バーチャルリアリティ
-- ロボット工学
-- ガジェット
-- ファイナンス
-- ゲーム
-- 政治
-- 経済
-
-## ソース源
-
-### 全般(複数カテゴリーをまたぐ総合ニュース)
+## 全般
 
 - [Yahooニュース](https://news.yahoo.co.jp/)
 - [毎日新聞](https://mainichi.jp/)
@@ -31,60 +12,61 @@
 - [Reuters](https://jp.reuters.com/)
 - [AP News](https://apnews.com/)
 - [The New York Times](https://www.nytimes.com/)
-- [X](https://x.com/)
+- [x.com](https://x.com/)
 
-### テクノロジー
+## テクノロジー
 
 - [ITmedia](https://www.itmedia.co.jp/)
 - [GIGAZINE](https://gigazine.net/)
 - [窓の杜](https://forest.watch.impress.co.jp/)
 - [PC Watch](https://pc.watch.impress.co.jp/)
 - [zenn](https://zenn.dev/)
+- [Qiita](https://qiita.com/)
 - [Hacker News](https://news.ycombinator.com/)([hnrss](https://hnrss.org/))
 
-### エネルギー
+## エネルギー
 
 - [資源エネルギー庁](https://www.enecho.meti.go.jp/)
 - [スマートジャパン](https://www.itmedia.co.jp/smartjapan/)
 
-### 科学
+## 科学
 
 - [arXiv](https://arxiv.org/)
 - [Nature News](https://www.nature.com/news)
 - [Science](https://www.science.org/)
 - [Reddit (r/science)](https://www.reddit.com/r/science/)
 
-### インターネットセキュリティ
+## インターネットセキュリティ
 
 - [JPCERT/CC](https://www.jpcert.or.jp/)
 - [IPA 情報セキュリティ](https://www.ipa.go.jp/security/)
 - [Krebs on Security](https://krebsonsecurity.com/)
 - [Reddit (r/netsec)](https://www.reddit.com/r/netsec/)
 
-### バーチャルリアリティ
+## バーチャルリアリティ
 
 - [Mogura VR](https://www.moguravr.com/)
 - [UploadVR](https://www.uploadvr.com/)
 - [Road to VR](https://www.roadtovr.com/)
 
-### ロボット工学
+## ロボット工学
 
 - [ロボスタ](https://robotstart.info/)
 - [IEEE Spectrum: Robotics](https://spectrum.ieee.org/robotics)
 - [The Robot Report](https://www.therobotreport.com/)
 
-### ガジェット
+## ガジェット
 
 - [Engadget Japan](https://japanese.engadget.com/)
 - [GIZMODO Japan](https://www.gizmodo.jp/)
 
-### ファイナンス
+## ファイナンス
 
 - [かぶたん](https://kabutan.jp/)
 - [みんかぶ](https://minkabu.jp/)
 - [Bloomberg](https://www.bloomberg.co.jp/)
 
-### ゲーム
+## ゲーム
 
 - [4Gamer](https://www.4gamer.net/)
 - [Famitsu.com](https://www.famitsu.com/)
