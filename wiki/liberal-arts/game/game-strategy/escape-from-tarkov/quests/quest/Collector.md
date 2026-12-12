@@ -4,9 +4,16 @@
 
 ## Requirements
 
-- [ ] Reach Loyalty Level 4 with Prapor, Therapist, Skier, Peacekeeper, Mechanic, Ragman and Jaeger.
-- [ ] Scav karma of at least +3
+- [ ] Loyalty Level with Prapor: 4
+- [ ] Loyalty Level with Therapist: 4
+- [ ] Loyalty Level with Skier: 4
+- [ ] Loyalty Level with Peacekeeper: 4
+- [ ] Loyalty Level with Mechanic: 4
+- [ ] Loyalty Level with Ragman: 4
+- [ ] Loyalty Level with Jaeger: 4
+- [ ] Reputation with Fence: 3
+- [ ] Character level: 40
 - [ ] Chemical - Part 3
-- [ ] Sew it Good - Part 2
 - [ ] Shooter Born in Heaven
 - [ ] The Tarkov Shooter - Part 4
+- [ ] Sew it Good - Part 2
