@@ -5,7 +5,7 @@
 - Additional raid experience +15%
 - Group of skills leveling boost: Practical +30%
 
-### Level 1 Requirements
+##### Level 1 Requirements
 
 - [ ] 400,000 Roubles
 - [ ] 1 BakeEzy cook book found in raid
@@ -19,12 +19,12 @@
 
 ## Heating
 
-### Level 1 Requirements
+##### Level 1 Requirements
 
 - [ ] 25,000 Roubles
 - [ ] 2 Classic matches
 
-### Level 2 Requirements
+##### Level 2 Requirements
 
 - [ ] 50,000 Roubles
 - [ ] 5 Dry fuel
@@ -33,7 +33,7 @@
 - [ ] Endurance skill level 1
 - [ ] Level 1 Vents
 
-### Level 3 Requirements
+##### Level 3 Requirements
 
 - [ ] 2 Military corrugated tube found in raid
 - [ ] 10 Radiator helix
