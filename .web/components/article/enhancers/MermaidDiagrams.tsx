@@ -27,9 +27,7 @@ function convertCodeBlocks() {
 
 async function renderAll(dark: boolean) {
   const containers = Array.from(
-    document.querySelectorAll<HTMLElement>(
-      "article [data-mermaid-source]",
-    ),
+    document.querySelectorAll<HTMLElement>("article [data-mermaid-source]"),
   );
   if (containers.length === 0) return;
 
