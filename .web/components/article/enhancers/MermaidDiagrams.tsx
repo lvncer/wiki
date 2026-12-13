@@ -2,6 +2,7 @@
 
 import { useTheme } from "next-themes";
 import { useEffect } from "react";
+import { createZoomViewer } from "./zoomViewer";
 
 let idCounter = 0;
 
@@ -17,17 +18,16 @@ function convertCodeBlocks() {
     const pre = code.closest("pre");
     if (!pre) continue;
     const container = document.createElement("div");
-    container.className = "mermaid-diagram flex justify-center overflow-x-auto";
     container.dataset.mermaidSource = code.textContent ?? "";
-    pre.replaceWith(container);
+    const viewer = createZoomViewer(container);
+    viewer.classList.add("mermaid-diagram");
+    pre.replaceWith(viewer);
   }
 }
 
 async function renderAll(dark: boolean) {
   const containers = Array.from(
-    document.querySelectorAll<HTMLElement>(
-      "article .mermaid-diagram[data-mermaid-source]",
-    ),
+    document.querySelectorAll<HTMLElement>("article [data-mermaid-source]"),
   );
   if (containers.length === 0) return;
 
@@ -43,8 +43,10 @@ async function renderAll(dark: boolean) {
       const { svg } = await mermaid.render(`mermaid-${idCounter++}`, source);
       container.innerHTML = svg;
     } catch (err) {
-      container.textContent = `Mermaid の描画に失敗しました: ${(err as Error).message}`;
-      container.className = "my-4 text-sm text-red-600 dark:text-red-400";
+      const message = document.createElement("div");
+      message.textContent = `Mermaid の描画に失敗しました: ${(err as Error).message}`;
+      message.className = "my-4 text-sm text-red-600 dark:text-red-400";
+      (container.closest(".zoom-viewer") ?? container).replaceWith(message);
     }
   }
 }

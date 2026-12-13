@@ -1,5 +1,6 @@
 import { ARTICLE_CLASS } from "./articleStyles";
 import CodeBlockEnhancer from "./enhancers/CodeBlockEnhancer";
+import ImageViewers from "./enhancers/ImageViewers";
 import MermaidDiagrams from "./enhancers/MermaidDiagrams";
 import SortableTables from "./enhancers/SortableTables";
 import TaskCheckboxes from "./enhancers/TaskCheckboxes";
@@ -16,6 +17,7 @@ export default function MarkdownArticle({ html }: { html: string }) {
       <SortableTables />
       <TaskCheckboxes />
       <MermaidDiagrams />
+      <ImageViewers />
       <CodeBlockEnhancer />
     </>
   );

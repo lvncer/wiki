@@ -7,7 +7,7 @@ import MarkdownArticle from "@/components/article/MarkdownArticle";
 import DirectoryListing from "@/components/browse/DirectoryListing";
 import ViewHistoryRecorder from "@/components/browse/ViewHistoryRecorder";
 import ArticleMeta from "@/components/panels/ArticleMeta";
-import { getAllNotes, getNoteBySlug } from "@/lib/content/note";
+import { getAllNotes, getNoteByParams } from "@/lib/content/note";
 
 export function generateStaticParams() {
   return getAllNotes()
@@ -21,7 +21,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string[] }>;
 }): Promise<Metadata> {
   const { slug: segments } = await params;
-  const note = getNoteBySlug(segments.join("/"));
+  const note = getNoteByParams(segments);
   if (!note) return {};
 
   const description = note.description ?? `${note.title} についてのノート`;
@@ -38,8 +38,7 @@ export default async function WikiPage({
   params: Promise<{ slug: string[] }>;
 }) {
   const { slug: segments } = await params;
-  const slug = segments.join("/");
-  const note = getNoteBySlug(slug);
+  const note = getNoteByParams(segments);
   if (!note) notFound();
 
   return (
@@ -51,7 +50,7 @@ export default async function WikiPage({
         headings={note.headings}
       />
       <ArticleLayout>
-        <Breadcrumbs slug={slug} />
+        <Breadcrumbs slug={note.slug} />
         <DirectoryListing entries={note.children} />
         <MarkdownArticle html={note.html} />
         <Backlinks backlinks={note.backlinks} />

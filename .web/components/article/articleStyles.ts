@@ -112,12 +112,16 @@ const details = [
   "[&_details[open]>summary]:before:content-['▾']",
 ];
 
+/** 数式(KaTeX)。横に長いものは枠内でスクロールする */
+const math = [
+  "[&_.katex-display]:overflow-x-auto [&_.katex-display]:overflow-y-hidden",
+  "[&_.katex-display]:py-1",
+];
+
 /** 独自タグ(.documents/custom-markdown-tags.md)とリンク切れ */
 const decorations = [
   "[&_underline]:underline",
   "[&_red]:text-[#dc2626] dark:[&_red]:text-[#f87171]",
-  "[&_marker]:bg-[#fef08a] [&_marker]:px-[0.15em] [&_marker]:rounded-[0.15em]",
-  "dark:[&_marker]:bg-[#854d0e] dark:[&_marker]:text-[#fef9c3]",
   "[&_.broken-link]:text-[#989898] [&_.broken-link]:line-through",
   "[&_.broken-link]:cursor-default",
 ];
@@ -133,6 +137,7 @@ export const ARTICLE_CLASS = [
   inlineCode,
   taskList,
   details,
+  math,
   decorations,
 ]
   .flat()

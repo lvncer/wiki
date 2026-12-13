@@ -1,18 +1,12 @@
 import fs from "node:fs";
 import path from "node:path";
-import { buildContentData, type NoteRecord, type TreeNode } from "./build";
+import { buildContentData, type NoteRecord } from "./build";
 
 export type { NoteRecord };
 
 const CACHE_FILE = path.resolve(process.cwd(), ".content-cache", "notes.json");
-const TREE_CACHE_FILE = path.resolve(
-  process.cwd(),
-  ".content-cache",
-  "tree.json",
-);
 
 let cache: Map<string, NoteRecord> | null = null;
-let treeCache: TreeNode[] | null = null;
 
 function load(): Map<string, NoteRecord> {
   if (cache) return cache;
@@ -23,23 +17,21 @@ function load(): Map<string, NoteRecord> {
   return cache;
 }
 
-/** サイドバーのファイルツリー全体。レイアウト(サーバーコンポーネント)がビルド時に一度読み、
- *  クライアントには props で渡す(ブラウザ側での fetch は行わない)。 */
-export function getTree(): TreeNode[] {
-  if (treeCache) return treeCache;
-  const tree: TreeNode[] = fs.existsSync(TREE_CACHE_FILE)
-    ? JSON.parse(fs.readFileSync(TREE_CACHE_FILE, "utf-8"))
-    : buildContentData().tree;
-  treeCache = tree;
-  return treeCache;
-}
-
 export function getAllNotes(): NoteRecord[] {
   return [...load().values()];
 }
 
 export function getNoteBySlug(slug: string): NoteRecord | undefined {
   return load().get(slug);
+}
+
+/** ルートの params から記事を引く。Next.js は `;` などを含むセグメントを
+ *  エンコードしたまま(steins%3Bgate)渡すので、見つからなければデコードして引き直す。 */
+export function getNoteByParams(segments: string[]): NoteRecord | undefined {
+  return (
+    getNoteBySlug(segments.join("/")) ??
+    getNoteBySlug(segments.map(decodeURIComponent).join("/"))
+  );
 }
 
 /** トップレベルカテゴリ(9〜10個)の README 一覧。サイドバー表示用。 */

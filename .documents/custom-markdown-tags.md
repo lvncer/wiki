@@ -10,17 +10,18 @@ Wiki本文の Markdown 内で使える、独自の装飾用インラインタグ
 |---|---|---|
 | `<underline>テキスト</underline>` | 下線を引く | `underline` |
 | `<red>テキスト</red>` | 文字色を赤にする | `text-[#dc2626]` |
-| `<marker>テキスト</marker>` | 背景にマーカー(ハイライト)を引く | `bg-[#fef08a]` |
+
+背景のハイライトは独自タグを使わず、HTML 標準の `<mark>テキスト</mark>` を使う(スタイル指定なし)。
 
 ## 組み合わせ(入れ子)
 
 タグは HTML として入れ子にできるため、そのまま組み合わせ可能。
 
 ```markdown
-<red><marker>重要</marker></red>
+<red><mark>重要</mark></red>
 <underline><red>警告</red></underline>
 ```
 
 ## 実装ステータス
 
-実装済み。スタイルは `.web/components/articleStyles.ts` に定義。
+実装済み。スタイルは `.web/components/article/articleStyles.ts` に定義。

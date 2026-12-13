@@ -9,10 +9,12 @@ import { toString as mdastToString } from "mdast-util-to-string";
 import rehypeHighlight, {
   type Options as HighlightOptions,
 } from "rehype-highlight";
+import rehypeKatex from "rehype-katex";
 import rehypeRaw from "rehype-raw";
 import rehypeSlug from "rehype-slug";
 import rehypeStringify from "rehype-stringify";
 import remarkGfm from "remark-gfm";
+import remarkMath from "remark-math";
 import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
@@ -167,6 +169,42 @@ function remarkFailedTaskList() {
   };
 }
 
+type PhrasingNode = {
+  type: string;
+  value?: string;
+  data?: { hProperties?: Record<string, unknown> };
+  position?: { start: { offset?: number } };
+};
+
+/** 1行に書いた `$$…$$` は remark-math では行内の数式になるので、その行に単独で
+ *  書かれている場合は GitHub と同じく独立した数式(ディスプレイ表示)にする。 */
+function remarkDisplayMath(source: string) {
+  return (tree: MdastLike) => {
+    visit(tree, "paragraph", (node) => {
+      const { children } = node as unknown as { children: PhrasingNode[] };
+      children.forEach((child, i) => {
+        if (child.type !== "inlineMath") return;
+        const offset = child.position?.start.offset;
+        if (offset === undefined || !source.startsWith("$$", offset)) return;
+        const prev = children[i - 1];
+        const next = children[i + 1];
+        const startsLine =
+          !prev || prev.type === "break" || /\n[ \t]*$/.test(prev.value ?? "");
+        const endsLine =
+          !next || next.type === "break" || /^[ \t]*\n/.test(next.value ?? "");
+        if (!startsLine || !endsLine) return;
+        child.data = {
+          ...child.data,
+          hProperties: {
+            ...child.data?.hProperties,
+            className: ["language-math", "math-display"],
+          },
+        };
+      });
+    });
+  };
+}
+
 function hastPlainText(node: unknown): string {
   const n = node as { type?: string; value?: string; children?: unknown[] };
   if (n.type === "text") return n.value ?? "";
@@ -244,6 +282,8 @@ export function processMarkdown(
   const processor = unified()
     .use(remarkParse)
     .use(remarkGfm)
+    .use(remarkMath)
+    .use(() => remarkDisplayMath(content))
     .use(remarkFailedTaskList)
     .use(() => remarkRewriteLinks(absFile, linkedNotes))
     .use(remarkRehype, { allowDangerousHtml: true })
@@ -251,6 +291,9 @@ export function processMarkdown(
     .use(rehypeSlug)
     .use(() => rehypeCollectHeadings(headings))
     .use(() => rehypeRewriteRawHtml(absFile, linkedNotes))
+    // 目次に数式の描画結果が混ざらないよう、見出しを集めた後で描画する。
+    // strict: false は、数式内の日本語で警告が出ないようにするため
+    .use(rehypeKatex, { strict: false })
     .use(rehypeHighlight, HIGHLIGHT_OPTIONS)
     .use(rehypeStringify);
 

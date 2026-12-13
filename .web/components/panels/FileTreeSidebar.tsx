@@ -33,7 +33,10 @@ function ancestorSlugsOf(slug: string): string[] {
   return chain;
 }
 
-export default function FileTreeSidebar({ tree }: { tree: TreeNode[] }) {
+export default function FileTreeSidebar() {
+  // layout に置かれるので、ページ遷移では再マウントされず、読み込みは初回の1回だけ。
+  const [tree, setTree] = useState<TreeNode[] | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
   const pathname = usePathname();
   const [open, setOpen] = useState(true);
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
@@ -48,7 +51,17 @@ export default function FileTreeSidebar({ tree }: { tree: TreeNode[] }) {
     setOpen(getSidebarOpenPreference(true));
   }, []);
 
-  // tree はビルド時に確定した静的データ(props)なので、slug → ノードの索引も一度だけ作れば十分。
+  useEffect(() => {
+    fetch("/generated/tree.json")
+      .then((r) => {
+        if (!r.ok) throw new Error(`tree.json: ${r.status}`);
+        return r.json() as Promise<TreeNode[]>;
+      })
+      .then(setTree)
+      .catch(() => setLoadFailed(true));
+  }, []);
+
+  // tree はビルド時に確定した静的データなので、slug → ノードの索引も一度だけ作れば十分。
   const nodeBySlug = useMemo(() => {
     const map = new Map<string, TreeNode>();
     const visit = (nodes: TreeNode[]) => {
@@ -57,7 +70,7 @@ export default function FileTreeSidebar({ tree }: { tree: TreeNode[] }) {
         if (n.children) visit(n.children);
       }
     };
-    visit(tree);
+    visit(tree ?? []);
     return map;
   }, [tree]);
 
@@ -143,7 +156,12 @@ export default function FileTreeSidebar({ tree }: { tree: TreeNode[] }) {
       </div>
       <div className="flex-1 overflow-y-auto">
         <nav aria-label="ファイルツリー" className="py-1">
-          {tree.map((node) => (
+          {tree === null && (
+            <p className="px-3 py-1 text-sm text-ink-500 dark:text-ink-400">
+              {loadFailed ? "読み込めませんでした" : "読み込み中…"}
+            </p>
+          )}
+          {tree?.map((node) => (
             <FileTreeNode
               key={node.slug}
               node={node}
