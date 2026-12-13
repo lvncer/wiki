@@ -54,8 +54,8 @@
 
 ## .web/ 生成物(すべて git 管理外)
 
-- `.content-cache/` — 内部キャッシュ。notes.json / tree.json
-- `public/generated/` — ブラウザが読む graph.json / search-docs.json
+- `.content-cache/` — 内部キャッシュ。notes.json
+- `public/generated/` — ブラウザが読む graph.json / search-docs.json / tree.json
 - `public/wiki-assets/` — wiki/ からコピーした画像など
 - `out/` — 静的書き出しの出力先(`output: "export"`)
 
