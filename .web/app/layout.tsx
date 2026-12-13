@@ -5,6 +5,7 @@ import BackToTop from "@/components/layout/BackToTop";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import FileTreeSidebar from "@/components/panels/FileTreeSidebar";
+import "katex/dist/katex.min.css";
 import "./globals.css";
 
 export const metadata: Metadata = {

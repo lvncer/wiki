@@ -112,6 +112,12 @@ const details = [
   "[&_details[open]>summary]:before:content-['▾']",
 ];
 
+/** 数式(KaTeX)。横に長いものは枠内でスクロールする */
+const math = [
+  "[&_.katex-display]:overflow-x-auto [&_.katex-display]:overflow-y-hidden",
+  "[&_.katex-display]:py-1",
+];
+
 /** 独自タグ(.documents/custom-markdown-tags.md)とリンク切れ */
 const decorations = [
   "[&_underline]:underline",
@@ -131,6 +137,7 @@ export const ARTICLE_CLASS = [
   inlineCode,
   taskList,
   details,
+  math,
   decorations,
 ]
   .flat()
