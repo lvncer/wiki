@@ -25,6 +25,15 @@ export function getNoteBySlug(slug: string): NoteRecord | undefined {
   return load().get(slug);
 }
 
+/** ルートの params から記事を引く。Next.js は `;` などを含むセグメントを
+ *  エンコードしたまま(steins%3Bgate)渡すので、見つからなければデコードして引き直す。 */
+export function getNoteByParams(segments: string[]): NoteRecord | undefined {
+  return (
+    getNoteBySlug(segments.join("/")) ??
+    getNoteBySlug(segments.map(decodeURIComponent).join("/"))
+  );
+}
+
 /** トップレベルカテゴリ(9〜10個)の README 一覧。サイドバー表示用。 */
 export function getTopCategories(): { slug: string; title: string }[] {
   return getAllNotes()
