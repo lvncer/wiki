@@ -8,6 +8,7 @@ import DirectoryListing from "@/components/browse/DirectoryListing";
 import ViewHistoryRecorder from "@/components/browse/ViewHistoryRecorder";
 import ArticleMeta from "@/components/panels/ArticleMeta";
 import { getAllNotes, getNoteByParams } from "@/lib/content/note";
+import { notePath } from "@/lib/site";
 
 export function generateStaticParams() {
   return getAllNotes()
@@ -28,6 +29,7 @@ export async function generateMetadata({
   return {
     title: note.title,
     description,
+    alternates: { canonical: notePath(note.slug) },
     openGraph: { title: note.title, description, type: "article" },
   };
 }

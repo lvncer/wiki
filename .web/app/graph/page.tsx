@@ -1,4 +1,9 @@
+import type { Metadata } from "next";
 import GraphView from "@/components/browse/GraphView";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/graph" },
+};
 
 export default function GraphPage() {
   return (
