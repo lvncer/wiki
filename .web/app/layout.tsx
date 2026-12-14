@@ -5,10 +5,12 @@ import BackToTop from "@/components/layout/BackToTop";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import FileTreeSidebar from "@/components/panels/FileTreeSidebar";
+import { SITE_URL } from "@/lib/site";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "lvncerpedia",
     template: "%s | lvncerpedia",
