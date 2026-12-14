@@ -11,6 +11,7 @@
 - `.scripts/` — Python 補助。索引生成とトピック同期
 - `.github/workflows/` — CI 2 本
 - `.documents/` — 運用メモ・手順書・カテゴリ定義
+- `README.md` — 公開サイト(pedia.lvncer.dev)への案内
 
 ## wiki/ カテゴリ
 
@@ -31,6 +32,9 @@
 - `app/wiki/[...slug]/page.tsx` — 記事ページ
 - `app/graph/page.tsx` — グラフページ
 - `app/layout.tsx` / `not-found.tsx` — 共通の枠と 404
+- `app/sitemap.ts` / `robots.ts` — sitemap.xml と robots.txt を生成
+- `lib/site.ts` — 公開 URL と記事パス。canonical と sitemap の基準
+- `vercel.json` — vercel.app から pedia.lvncer.dev へ恒久リダイレクト
 
 ## .web/ 変換処理 (lib/content/)
 
@@ -83,13 +87,9 @@
 
 ## .documents/
 
-- `CATEGORY.md` — カテゴリ索引(手動編集)
 - `how-category.md` — カテゴリの考え方
-- `repos.yaml` — カテゴリ定義。トピック別リポジトリ時代の名残
-- `portal-readme.md` — 旧 portal リポジトリの README
 - `custom-markdown-tags.md` — 本文で使える独自の装飾タグ
 - `DEPLOYMENT.md` — Vercel 公開手順。Root Directory は `.web`
-- `memo.md` — 人間のメモと過去の会話履歴
 - `obsidian-restore.md` — Obsidian 対応を元に戻す手順
 
 ## 作業ルール(.claude/CLAUDE.md)
