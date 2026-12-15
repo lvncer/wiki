@@ -6,7 +6,7 @@
 
 ## ルート
 
-- `wiki/` — 記事本体。9 カテゴリ・426 ファイル
+- `wiki/` — 記事本体。9 カテゴリ
 - `.web/` — 公開サイト。Next.js 16 / bun / Tailwind / biome
 - `.scripts/` — Python 補助。索引生成とトピック同期
 - `.github/workflows/` — CI 2 本

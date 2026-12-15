@@ -68,6 +68,11 @@
 
 ## ゲーム
 
+- [Game*Spark](https://www.gamespark.jp/)
+- [AUTOMATON](https://automaton-media.com/)
+- [GameWith](https://gamewith.jp/)
+- [Game8](https://game8.jp/)
+- [GAME Watch](https://game.watch.impress.co.jp/)
 - [4Gamer](https://www.4gamer.net/)
 - [Famitsu.com](https://www.famitsu.com/)
 
