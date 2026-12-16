@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { REPO_ROOT } from "./fs";
+import { REPO_ROOT } from "../source/fs";
 
 const PUBLIC_DIR = path.resolve(process.cwd(), "public");
 const ASSET_SUBDIR = "wiki-assets";

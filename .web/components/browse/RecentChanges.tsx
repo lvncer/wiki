@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { RecentChange } from "@/lib/content/note";
+import type { RecentChange } from "@/lib/content/notes/note";
 
 function formatDate(iso: string): string {
   return new Intl.DateTimeFormat("ja-JP", {

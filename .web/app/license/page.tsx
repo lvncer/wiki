@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import ArticleLayout from "@/components/article/ArticleLayout";
 import MarkdownArticle from "@/components/article/MarkdownArticle";
-import { getStaticPage } from "@/lib/content/static-page";
+import { getStaticPage } from "@/lib/content/notes/static-page";
 
 export const metadata: Metadata = {
   title: "License",

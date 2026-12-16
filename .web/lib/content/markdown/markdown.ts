@@ -19,9 +19,9 @@ import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 import { visit } from "unist-util-visit";
+import { fileToSlug } from "../source/slug";
 import { copyAssetToPublic } from "./assets";
 import { resolveLink } from "./links";
-import { fileToSlug } from "./slug";
 
 /** コードブロックの色分け設定。言語指定が無いブロックは色分けしない。 */
 const HIGHLIGHT_OPTIONS: HighlightOptions = {

@@ -7,7 +7,7 @@ import MarkdownArticle from "@/components/article/MarkdownArticle";
 import DirectoryListing from "@/components/browse/DirectoryListing";
 import ViewHistoryRecorder from "@/components/browse/ViewHistoryRecorder";
 import ArticleMeta from "@/components/panels/ArticleMeta";
-import { getAllNotes, getNoteByParams } from "@/lib/content/note";
+import { getAllNotes, getNoteByParams } from "@/lib/content/notes/note";
 import { notePath } from "@/lib/site";
 
 export function generateStaticParams() {

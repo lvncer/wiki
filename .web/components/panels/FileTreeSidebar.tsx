@@ -2,14 +2,14 @@
 
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import type { TreeNode } from "@/lib/content/build";
 import {
   getSidebarOpenPreference,
   getSidebarWidthPreference,
   setSidebarOpenPreference,
   setSidebarWidthPreference,
-} from "@/lib/sidebar";
-import { useResizableWidth } from "@/lib/useResizableWidth";
+} from "@/lib/client/sidebar";
+import { useResizableWidth } from "@/lib/client/useResizableWidth";
+import type { TreeNode } from "@/lib/content/notes/build";
 import { ChevronRightIcon, CloseIcon } from "../icons";
 import FileTreeNode from "./FileTreeNode";
 

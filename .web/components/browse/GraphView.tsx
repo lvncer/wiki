@@ -16,7 +16,11 @@ import type {
   ForceGraphProps,
   NodeObject,
 } from "react-force-graph-2d";
-import type { GraphData, GraphLink, GraphNode } from "@/lib/content/graph";
+import type {
+  GraphData,
+  GraphLink,
+  GraphNode,
+} from "@/lib/content/notes/graph";
 
 type GraphMethods = ForceGraphMethods<GraphNode, GraphLink>;
 type GraphProps = ForceGraphProps<GraphNode, GraphLink> & {

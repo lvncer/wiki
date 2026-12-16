@@ -1,11 +1,15 @@
 import fs from "node:fs";
 import path from "node:path";
-import { colorForCategory } from "./categories";
 import {
   splitFrontmatter,
   stripGeneratedIndexBlock,
   titleOf,
-} from "./frontmatter";
+} from "../markdown/frontmatter";
+import {
+  type Heading,
+  type LinkedNote,
+  processMarkdown,
+} from "../markdown/markdown";
 import {
   CONTENT_ROOT,
   listImmediateChildren,
@@ -13,10 +17,10 @@ import {
   topCategoryOf,
   walkDirectories,
   walkMarkdownFiles,
-} from "./fs";
-import { type GitFileInfo, gitInfoFor } from "./git";
-import { type Heading, type LinkedNote, processMarkdown } from "./markdown";
-import { fileToSlug, parentSlugOf } from "./slug";
+} from "../source/fs";
+import { type GitFileInfo, gitInfoFor } from "../source/git";
+import { fileToSlug, parentSlugOf } from "../source/slug";
+import { colorForCategory } from "./categories";
 
 const CACHE_DIR = path.resolve(process.cwd(), ".content-cache");
 const PUBLIC_GENERATED_DIR = path.resolve(process.cwd(), "public", "generated");
@@ -225,8 +229,11 @@ export function buildContentData(): { notes: NoteRecord[] } {
   // フォルダ構造のエッジ(親フォルダ → 直下のフォルダ/ノート)。グラフ専用で、被リンクには含めない。
   // かつては .scripts/gen_index.py が各 README に埋め込む索引リンクがこの役を担っていた。
   // 本文リンクと同じ組(向きは問わない)がすでにあれば足さない。
-  const pairKey = (a: string, b: string) => (a < b ? `${a}\t${b}` : `${b}\t${a}`);
-  const linkedPairs = new Set(graphLinks.map((l) => pairKey(l.source, l.target)));
+  const pairKey = (a: string, b: string) =>
+    a < b ? `${a}\t${b}` : `${b}\t${a}`;
+  const linkedPairs = new Set(
+    graphLinks.map((l) => pairKey(l.source, l.target)),
+  );
   for (const slug of [...allSlugs].sort()) {
     const parent = parentSlugOf(slug);
     if (parent === undefined || !allSlugs.has(parent)) continue;

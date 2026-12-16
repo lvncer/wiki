@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
-import { splitFrontmatter } from "./frontmatter";
-import { processMarkdown } from "./markdown";
+import { splitFrontmatter } from "../markdown/frontmatter";
+import { processMarkdown } from "../markdown/markdown";
 
 // ルートの README.md(Obsidian / .scripts/gen_index.py 用)とは別の、
 // サイト専用の固定ページ(.web/content/*.md)。.web/ 内なので gen_index.py / sync_wiki_topics.py には影響しない。

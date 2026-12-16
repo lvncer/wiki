@@ -1,7 +1,7 @@
 # カスタム装飾タグ
 
 Wiki本文の Markdown 内で使える、独自の装飾用インラインタグの対応表。
-`lib/content/markdown.ts` の変換パイプラインは `rehype-raw` + `remark-rehype({ allowDangerousHtml: true })` により
+`lib/content/markdown/markdown.ts` の変換パイプラインは `rehype-raw` + `remark-rehype({ allowDangerousHtml: true })` により
 生 HTML タグをそのまま通すため、下記タグは **スタイルを追加するだけ** で有効化できる(パイプライン改造は不要)。
 
 ## 対応表
