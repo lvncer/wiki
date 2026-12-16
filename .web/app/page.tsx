@@ -4,15 +4,15 @@ import MarkdownArticle from "@/components/article/MarkdownArticle";
 import DirectoryListing from "@/components/browse/DirectoryListing";
 import RecentChanges from "@/components/browse/RecentChanges";
 import ViewHistory from "@/components/browse/ViewHistory";
-import { getHomeContent } from "@/lib/content/home";
 import { getRecentChanges, getTopCategories } from "@/lib/content/note";
+import { getStaticPage } from "@/lib/content/static-page";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
 export default function HomePage() {
-  const { html } = getHomeContent();
+  const { html } = getStaticPage("home");
 
   const categories = getTopCategories().map((c) => ({
     kind: "folder" as const,
