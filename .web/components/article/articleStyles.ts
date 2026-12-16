@@ -18,6 +18,8 @@ const base = [
 const headings = [
   "prose-h1:text-[2.25em] prose-h1:mt-0 prose-h1:mb-[0.8888889em]",
   "prose-h2:text-[1.5em] prose-h2:mt-[2em] prose-h2:mb-[1em]",
+  // GitHub 風の、本文の幅いっぱいに引くグレーの下線
+  "prose-h2:pb-[0.3em] prose-h2:border-b prose-h2:border-ink-200 dark:prose-h2:border-ink-700",
   "prose-h3:text-[1.25em] prose-h3:mt-[1.6em] prose-h3:mb-[0.6em]",
   "prose-h4:text-[1em] prose-h4:mt-[1.5em] prose-h4:mb-[0.5em]",
   // 目次から飛んだ時に、固定ヘッダーの下に隠れないようにする
