@@ -40,7 +40,12 @@ const textAndLists = [
 const tables = [
   "prose-table:my-[2em]", // 表の上下
   "prose-table:text-[0.875em] prose-table:leading-[1.7142857]",
-  "prose-th:pb-[0.5714286em] prose-td:py-[0.5714286em]", // セルの上下(行の高さ)
+  "prose-th:py-[0.5714286em] prose-td:py-[0.5714286em]", // セルの上下(行の高さ)
+  "prose-th:px-[0.75em] prose-td:px-[0.75em]", // セルの左右(端の列にも罫線との余白を取る)
+  // 外枠と内枠
+  "prose-th:border prose-th:border-ink-200 dark:prose-th:border-ink-700",
+  "prose-td:border prose-td:border-ink-200 dark:prose-td:border-ink-700",
+  "prose-th:bg-ink-50 dark:prose-th:bg-ink-800", // 見出し行の背景
   "table-toolbar:mb-1", // ボタン行と表の間
 ];
 
