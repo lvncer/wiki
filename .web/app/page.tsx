@@ -4,8 +4,8 @@ import MarkdownArticle from "@/components/article/MarkdownArticle";
 import DirectoryListing from "@/components/browse/DirectoryListing";
 import RecentChanges from "@/components/browse/RecentChanges";
 import ViewHistory from "@/components/browse/ViewHistory";
+import { getStaticPage } from "@/lib/content/markdown/static-page";
 import { getRecentChanges, getTopCategories } from "@/lib/content/notes/note";
-import { getStaticPage } from "@/lib/content/notes/static-page";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
