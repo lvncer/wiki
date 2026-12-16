@@ -4,18 +4,17 @@ import { splitFrontmatter } from "./frontmatter";
 import { processMarkdown } from "./markdown";
 
 // ルートの README.md(Obsidian / .scripts/gen_index.py 用)とは別の、
-// サイトのトップページ専用コンテンツ。.web/ 内なので gen_index.py / sync_wiki_topics.py には影響しない。
-const HOME_CONTENT_PATH = path.resolve(process.cwd(), "content", "home.md");
-
-export interface HomeContent {
+// サイト専用の固定ページ(.web/content/*.md)。.web/ 内なので gen_index.py / sync_wiki_topics.py には影響しない。
+export interface StaticPage {
   title: string;
   html: string;
 }
 
-export function getHomeContent(): HomeContent {
-  const raw = fs.readFileSync(HOME_CONTENT_PATH, "utf-8");
+export function getStaticPage(name: "home" | "license"): StaticPage {
+  const file = path.resolve(process.cwd(), "content", `${name}.md`);
+  const raw = fs.readFileSync(file, "utf-8");
   const { data, content } = splitFrontmatter(raw);
-  const { html } = processMarkdown(HOME_CONTENT_PATH, content);
+  const { html } = processMarkdown(file, content);
   const title = typeof data.title === "string" ? data.title : "lvncerpedia";
   return { title, html };
 }

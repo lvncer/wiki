@@ -13,5 +13,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: n.updatedAt,
     }));
 
-  return [{ url: SITE_URL }, { url: `${SITE_URL}/graph` }, ...notes];
+  return [
+    { url: SITE_URL },
+    { url: `${SITE_URL}/graph` },
+    { url: `${SITE_URL}/license` },
+    ...notes,
+  ];
 }

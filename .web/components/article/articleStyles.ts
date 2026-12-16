@@ -18,6 +18,8 @@ const base = [
 const headings = [
   "prose-h1:text-[2.25em] prose-h1:mt-0 prose-h1:mb-[0.8888889em]",
   "prose-h2:text-[1.5em] prose-h2:mt-[2em] prose-h2:mb-[1em]",
+  // GitHub 風の、本文の幅いっぱいに引くグレーの下線
+  "prose-h2:pb-[0.3em] prose-h2:border-b prose-h2:border-ink-200 dark:prose-h2:border-ink-700",
   "prose-h3:text-[1.25em] prose-h3:mt-[1.6em] prose-h3:mb-[0.6em]",
   "prose-h4:text-[1em] prose-h4:mt-[1.5em] prose-h4:mb-[0.5em]",
   // 目次から飛んだ時に、固定ヘッダーの下に隠れないようにする
@@ -38,7 +40,12 @@ const textAndLists = [
 const tables = [
   "prose-table:my-[2em]", // 表の上下
   "prose-table:text-[0.875em] prose-table:leading-[1.7142857]",
-  "prose-th:pb-[0.5714286em] prose-td:py-[0.5714286em]", // セルの上下(行の高さ)
+  "prose-th:py-[0.5714286em] prose-td:py-[0.5714286em]", // セルの上下(行の高さ)
+  "prose-th:px-[0.75em] prose-td:px-[0.75em]", // セルの左右(端の列にも罫線との余白を取る)
+  // 外枠と内枠
+  "prose-th:border prose-th:border-ink-200 dark:prose-th:border-ink-700",
+  "prose-td:border prose-td:border-ink-200 dark:prose-td:border-ink-700",
+  "prose-th:bg-ink-50 dark:prose-th:bg-ink-800", // 見出し行の背景
   "table-toolbar:mb-1", // ボタン行と表の間
 ];
 

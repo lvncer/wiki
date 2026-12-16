@@ -7,14 +7,6 @@ title: "lvncerpedia"
 <marker>知性とは、生涯をかけて紡ぐ魂の軌跡</marker>。
 <red>記録なき知は、降りしきる雪に埋もれる足跡のように、やがて無へと還る。</red>
 
-## License
-
-このリポジトリは、特に明記されていない限り [Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/) のもとで公開されています。
-
-- 個人利用・学習目的での使用・改変・再配布は自由です
-- 商用利用は禁止です
-- 利用の際はこのリポジトリへのクレジット表記をお願いします
-
 ## Main Categories
 
 lvncerpedia の大項目は、大学の学部を手本に「分野」で切る。
