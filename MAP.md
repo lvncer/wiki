@@ -29,6 +29,7 @@
 ## .web/ ページ
 
 - `app/page.tsx` — トップ。本文は `content/home.md`
+- `app/license/page.tsx` — 本文は `content/license.md`
 - `app/wiki/[...slug]/page.tsx` — 記事ページ
 - `app/graph/page.tsx` — グラフページ
 - `app/layout.tsx` / `not-found.tsx` — 共通の枠と 404
@@ -45,6 +46,7 @@
 - `git.ts` — git 履歴から作成者・最終更新日を取る
 - `slug.ts` — ファイルパスと URL スラッグの相互変換
 - `fs.ts` — wiki/ の走査とカテゴリ判定
+- `static-page.ts` - 専用の固定ページを HTML に変換し返す
 - `frontmatter.ts` — frontmatter 分離・H1 取得・index ブロック除去
 - `categories.ts` — カテゴリ別の色(Obsidian の設定を移植)
 - `next.config.ts`(.web 直下)— dev/build 時に build.ts を実行
@@ -53,7 +55,7 @@
 
 - `article/` — 本文・パンくず・被リンク・コード/表/図の拡張
 - `browse/` — グラフ・フォルダ一覧・最近の更新・閲覧履歴
-- `panels/` — 左のファイルツリー・右の記事情報(fixed 配置)
+- `panels/` — 左のファイルツリー・右の記事情報(fixed 配置)`
 - `layout/` — ヘッダー・検索・テーマ切替・フッター・先頭へ戻る
 
 ## .web/ 生成物(すべて git 管理外)
