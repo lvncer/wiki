@@ -38,7 +38,7 @@ export default function HomePage() {
       <section aria-labelledby="categories-heading" className="mt-10">
         <h2
           id="categories-heading"
-          className="mb-4 text-md font-semibold uppercase tracking-wide text-ink-500 dark:text-ink-400"
+          className="mb-4 text-base font-semibold uppercase tracking-wide text-ink-500 dark:text-ink-400"
         >
           Main Categories
         </h2>
