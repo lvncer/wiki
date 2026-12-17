@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { RecentChange } from "@/lib/content/notes/note";
+import { notePath } from "@/lib/site";
 
 function formatDate(iso: string): string {
   return new Intl.DateTimeFormat("ja-JP", {
@@ -25,22 +26,25 @@ export default function RecentChanges({
       >
         直近の変更履歴(最大5件)
       </h2>
-      <ul className="divide-y divide-ink-100 dark:divide-ink-800">
+      <ul className="grid gap-3 sm:grid-cols-2">
         {changes.map((c) => (
-          <li
-            key={c.slug}
-            className="flex items-center justify-between gap-4 py-2 text-xs"
-          >
+          <li key={c.slug} className="min-w-0">
             <Link
-              href={`/wiki/${c.slug.split("/").map(encodeURIComponent).join("/")}`}
-              className="truncate hover:underline"
+              href={notePath(c.slug)}
+              className="block h-full rounded-md border border-ink-200 p-3 text-xs hover:bg-ink-50 dark:border-ink-700 dark:hover:bg-ink-800"
             >
-              {c.title}
+              {/* 「Keys」のようにタイトルだけでは分からない記事があるので、カテゴリも出す */}
+              <span className="block text-ink-500 dark:text-ink-400">
+                {c.slug.split("/")[0]}
+              </span>
+              <span className="mt-1 block truncate text-sm font-semibold text-ink-900 dark:text-ink-50">
+                {c.title}
+              </span>
+              <span className="mt-1 block text-ink-500 dark:text-ink-400">
+                {formatDate(c.updatedAt)}
+                {c.author ? ` · ${c.author}` : ""}
+              </span>
             </Link>
-            <span className="shrink-0 text-xs text-ink-500 dark:text-ink-400">
-              {formatDate(c.updatedAt)}
-              {c.author ? ` · ${c.author}` : ""}
-            </span>
           </li>
         ))}
       </ul>
