@@ -7,7 +7,8 @@ export const metadata: Metadata = {
 
 export default function GraphPage() {
   return (
-    <div>
+    // data-wide: グラフは本文より横に広いので、色付きテーマの白い帯も広げる(app/layout.tsx)
+    <div data-wide>
       <h1 className="mb-2 font-serif text-2xl font-bold text-ink-900 dark:text-ink-50">
         全体グラフ
       </h1>

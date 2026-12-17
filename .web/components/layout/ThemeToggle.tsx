@@ -3,11 +3,13 @@
 import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
 
-type ThemePreference = "light" | "dark" | "system";
+type ThemePreference = "light" | "dark" | "beige" | "blue" | "system";
 
 const OPTIONS: { value: ThemePreference; label: string }[] = [
   { value: "light", label: "ライト" },
   { value: "dark", label: "ダーク" },
+  { value: "beige", label: "ベージュ" },
+  { value: "blue", label: "水色" },
   { value: "system", label: "システム" },
 ];
 
@@ -59,8 +61,20 @@ function SystemIcon() {
   );
 }
 
+/** 色付きテーマのアイコン。そのテーマの色の丸。 */
+function SwatchIcon({ colorClass }: { colorClass: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`block h-[18px] w-[18px] rounded-full border border-ink-500 ${colorClass}`}
+    />
+  );
+}
+
 function iconFor(pref: ThemePreference) {
   if (pref === "system") return <SystemIcon />;
+  if (pref === "beige") return <SwatchIcon colorClass="bg-(--tint-beige)" />;
+  if (pref === "blue") return <SwatchIcon colorClass="bg-(--tint-blue)" />;
   return pref === "dark" ? <MoonIcon /> : <SunIcon />;
 }
 
