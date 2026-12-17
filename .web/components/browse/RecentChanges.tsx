@@ -22,7 +22,7 @@ export default function RecentChanges({
     <section aria-labelledby="recent-changes-heading" className="mt-8">
       <h2
         id="recent-changes-heading"
-        className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-500 dark:text-ink-400"
+        className="mb-4 text-xs font-semibold uppercase tracking-wide text-ink-500 dark:text-ink-400"
       >
         直近の変更履歴(最大5件)
       </h2>

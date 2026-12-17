@@ -28,7 +28,7 @@ export default function HomePage() {
       <h1 className="font-serif text-4xl font-bold text-ink-900 dark:text-ink-50">
         lvncerpedia
       </h1>
-      <p className="mt-4 text-sm leading-relaxed">
+      <p className="mt-6 text-sm leading-relaxed">
         {HOME_MOTTO}
         <span className="text-[#dc2626] dark:text-[#f87171]">
           {HOME_WARNING}
@@ -38,7 +38,7 @@ export default function HomePage() {
       <section aria-labelledby="categories-heading" className="mt-10">
         <h2
           id="categories-heading"
-          className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-500 dark:text-ink-400"
+          className="mb-4 text-md font-semibold uppercase tracking-wide text-ink-500 dark:text-ink-400"
         >
           Main Categories
         </h2>
