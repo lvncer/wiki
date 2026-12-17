@@ -28,7 +28,7 @@
 
 ## .web/ ページ
 
-- `app/page.tsx` — トップ。本文は `content/home.md`
+- `app/page.tsx` — トップ。文言は `content/home.ts`
 - `app/license/page.tsx` — 本文は `content/license.md`
 - `app/wiki/[...slug]/page.tsx` — 記事ページ
 - `app/graph/page.tsx` — グラフページ
@@ -39,6 +39,7 @@
 ## .web/ lib/
 
 - `next.config.ts`(.web 直下)— dev/build 時に notes/build.ts を実行
+- `lib/site.ts` — 公開 URL と記事パス。canonical と sitemap の基準
 - `lib/content/source/` — 本文の外の情報: 場所・URL・カテゴリ・作成者・日付
 - `lib/content/markdown/` — 本文の中の情報: HTML・タイトル・目次・リンク・抜粋
 - `lib/content/notes/` — 全記事をまとめ、記事データ・検索・グラフ・ツリーを作る
