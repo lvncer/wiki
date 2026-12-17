@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { DirectoryEntry } from "@/lib/content/build";
+import type { DirectoryEntry } from "@/lib/content/notes/build";
 import { FileIcon, FolderIcon } from "../icons";
 
 function hrefFor(slug: string): string {

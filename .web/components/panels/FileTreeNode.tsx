@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { memo } from "react";
-import type { TreeNode } from "@/lib/content/build";
+import type { TreeNode } from "@/lib/content/notes/build";
 import { ChevronRightIcon, FileIcon, FolderIcon } from "../icons";
 
 function hrefFor(slug: string): string {

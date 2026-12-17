@@ -31,7 +31,7 @@ jobs:
       - name: Generate index
         run: python3 .scripts/gen_index.py --titles --containers --write
 
-      # [auto-index] は .web/lib/content/git.ts が変更履歴から除外するための目印
+      # [auto-index] は .web/lib/content/source/git.ts が変更履歴から除外するための目印
       - name: Commit and push if changed
         run: |
           git add wiki

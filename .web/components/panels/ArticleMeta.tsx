@@ -2,14 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import type { Heading } from "@/lib/content/markdown";
 import {
   getArticleMetaOpenPreference,
   getArticleMetaWidthPreference,
   setArticleMetaOpenPreference,
   setArticleMetaWidthPreference,
-} from "@/lib/sidebar";
-import { useResizableWidth } from "@/lib/useResizableWidth";
+} from "@/lib/client/sidebar";
+import { useResizableWidth } from "@/lib/client/useResizableWidth";
+import type { Heading } from "@/lib/content/markdown/markdown";
 import { ChevronLeftIcon, CloseIcon, InfoIcon } from "../icons";
 
 function scrollToHeading(id: string) {

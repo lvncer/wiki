@@ -6,7 +6,7 @@ import {
   getTaskCheckOverrides,
   hashTaskText,
   setTaskCheckOverrides,
-} from "@/lib/taskChecks";
+} from "@/lib/client/taskChecks";
 
 /** 項目自身の文面(ネストした子リストの文面は含めない)。 */
 function ownText(li: HTMLLIElement): string {

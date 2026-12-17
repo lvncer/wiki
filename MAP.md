@@ -34,28 +34,21 @@
 - `app/graph/page.tsx` — グラフページ
 - `app/layout.tsx` / `not-found.tsx` — 共通の枠と 404
 - `app/sitemap.ts` / `robots.ts` — sitemap.xml と robots.txt を生成
-- `lib/site.ts` — 公開 URL と記事パス。canonical と sitemap の基準
 - `vercel.json` — vercel.app から pedia.lvncer.dev へ恒久リダイレクト
 
-## .web/ 変換処理 (lib/content/)
+## .web/ lib/
 
-- `build.ts` — 全記事を読み、HTML・グラフ・検索データを生成
-- `markdown.ts` — Markdown → HTML(remark / rehype)
-- `links.ts` — 記事内の相対リンクを URL に解決
-- `assets.ts` — 記事内の画像等を public/wiki-assets へコピー
-- `git.ts` — git 履歴から作成者・最終更新日を取る
-- `slug.ts` — ファイルパスと URL スラッグの相互変換
-- `fs.ts` — wiki/ の走査とカテゴリ判定
-- `static-page.ts` - 専用の固定ページを HTML に変換し返す
-- `frontmatter.ts` — frontmatter 分離・H1 取得・index ブロック除去
-- `categories.ts` — カテゴリ別の色(Obsidian の設定を移植)
-- `next.config.ts`(.web 直下)— dev/build 時に build.ts を実行
+- `next.config.ts`(.web 直下)— dev/build 時に notes/build.ts を実行
+- `lib/content/source/` — 本文の外の情報: 場所・URL・カテゴリ・作成者・日付
+- `lib/content/markdown/` — 本文の中の情報: HTML・タイトル・目次・リンク・抜粋
+- `lib/content/notes/` — 全記事をまとめ、記事データ・検索・グラフ・ツリーを作る
+- `lib/client/` — 閲覧履歴・パネルの状態・チェックをブラウザに保存する
 
 ## .web/ 画面部品 (components/)
 
 - `article/` — 本文・パンくず・被リンク・コード/表/図の拡張
 - `browse/` — グラフ・フォルダ一覧・最近の更新・閲覧履歴
-- `panels/` — 左のファイルツリー・右の記事情報(fixed 配置)`
+- `panels/` — 左のファイルツリー・右の記事情報(fixed 配置)
 - `layout/` — ヘッダー・検索・テーマ切替・フッター・先頭へ戻る
 
 ## .web/ 生成物(すべて git 管理外)

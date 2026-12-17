@@ -6,7 +6,7 @@ import {
   isExcludedName,
   listImmediateChildren,
   REPO_ROOT,
-} from "./fs";
+} from "../source/fs";
 
 const SCHEME_RE = /^[a-zA-Z][a-zA-Z0-9+.-]*:/;
 

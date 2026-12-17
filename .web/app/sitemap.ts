@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getAllNotes } from "@/lib/content/note";
+import { getAllNotes } from "@/lib/content/notes/note";
 import { notePath, SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-static";

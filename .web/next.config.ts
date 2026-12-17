@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 import { PHASE_DEVELOPMENT_SERVER } from "next/constants";
-import { buildContentData } from "./lib/content/build";
+import { buildContentData } from "./lib/content/notes/build";
 
 buildContentData();
 

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { getViewHistory, type ViewHistoryEntry } from "@/lib/history";
+import { getViewHistory, type ViewHistoryEntry } from "@/lib/client/history";
 
 export default function ViewHistory() {
   const [mounted, setMounted] = useState(false);

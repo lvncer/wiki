@@ -32,6 +32,6 @@ python3 .scripts/gen_index.py --titles --containers --write
 
 ## Web への影響
 
-Web のグラフは、フォルダ構造(`.web/lib/content/build.ts`)から親子の線を作るので、md の索引ブロックが無くても動く。
+Web のグラフは、フォルダ構造(`.web/lib/content/notes/build.ts`)から親子の線を作るので、md の索引ブロックが無くても動く。
 索引ブロックを戻しても、Web 側で線が二重に増えることはない(本文リンクと同じ組は足さない)。
 被リンク(「このページにリンクしているページ」)には、索引ブロックのリンクも含まれるようになる。
