@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import ArticleLayout from "@/components/article/ArticleLayout";
-import MarkdownArticle from "@/components/article/MarkdownArticle";
-import DirectoryListing from "@/components/browse/DirectoryListing";
+import CategoryCards from "@/components/browse/CategoryCards";
 import RecentChanges from "@/components/browse/RecentChanges";
 import ViewHistory from "@/components/browse/ViewHistory";
-import { getStaticPage } from "@/lib/content/markdown/static-page";
+import {
+  HOME_CATEGORIES,
+  HOME_CATEGORY_INTRO,
+  HOME_MOTTO,
+  HOME_WARNING,
+} from "@/content/home";
 import { getRecentChanges, getTopCategories } from "@/lib/content/notes/note";
 
 export const metadata: Metadata = {
@@ -12,19 +16,36 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-  const { html } = getStaticPage("home");
-
-  const categories = getTopCategories().map((c) => ({
-    kind: "folder" as const,
+  // カードは実在するフォルダから作り、説明だけを content/home.ts から足す。
+  const cards = getTopCategories().map((c) => ({
     slug: c.slug,
-    title: c.title,
+    ...HOME_CATEGORIES[c.slug],
   }));
   const recentChanges = getRecentChanges(5);
 
   return (
     <ArticleLayout>
-      <MarkdownArticle html={html} />
-      <DirectoryListing entries={categories} />
+      <h1 className="font-serif text-4xl font-bold text-ink-900 dark:text-ink-50">
+        lvncerpedia
+      </h1>
+      <p className="mt-6 text-sm leading-relaxed">
+        {HOME_MOTTO}
+        <span className="text-[#dc2626] dark:text-[#f87171]">
+          {HOME_WARNING}
+        </span>
+      </p>
+
+      <section aria-labelledby="categories-heading" className="mt-10">
+        <h2
+          id="categories-heading"
+          className="mb-4 text-base font-semibold uppercase tracking-wide text-ink-500 dark:text-ink-400"
+        >
+          Main Categories
+        </h2>
+        <p className="mb-4 text-sm leading-relaxed">{HOME_CATEGORY_INTRO}</p>
+        <CategoryCards cards={cards} />
+      </section>
+
       <RecentChanges changes={recentChanges} />
       <ViewHistory />
     </ArticleLayout>

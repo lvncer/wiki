@@ -31,6 +31,25 @@
 }
 
 /*
+  ベージュ・水色テーマ。土台はライトのままで、本文の左右の余白だけに色を付ける。
+  色を変える時は --tint-* を直す。塗る場所は app/layout.tsx の tinted:。
+*/
+:root {
+  --tint-beige: #f4ecdb;
+  --tint-blue: #e1f0fa;
+}
+
+:root.beige {
+  --side-color: var(--tint-beige);
+}
+
+:root.blue {
+  --side-color: var(--tint-blue);
+}
+
+@custom-variant tinted (&:where(.beige *, .blue *));
+
+/*
   記事本文の見た目は components/article/articleStyles.ts に Tailwind で書く。
   ここは、そこで使う別名(長いセレクタに名前を付けたもの)の定義だけ。
 */

@@ -10,7 +10,7 @@ export interface StaticPage {
   html: string;
 }
 
-export function getStaticPage(name: "home" | "license"): StaticPage {
+export function getStaticPage(name: "license"): StaticPage {
   const file = path.resolve(process.cwd(), "content", `${name}.md`);
   const raw = fs.readFileSync(file, "utf-8");
   const { data, content } = splitFrontmatter(raw);
