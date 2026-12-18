@@ -38,6 +38,8 @@ export interface NoteRecord {
   /** SEO 用の説明(140字程度)。frontmatter の description、本文冒頭の段落、フォルダの子の一覧、
    *  見出し一覧の順に採る。どれも作れなければ undefined(app 側が定型文にする)。 */
   description?: string;
+  /** frontmatter が `noindex: true` の記事。検索エンジンに載せず、sitemap からも外す。 */
+  noindex?: boolean;
   /** git コミット履歴から取得した作成者・作成日・最終更新日。shallow clone 等では undefined。 */
   author?: string;
   createdAt?: string;
@@ -57,6 +59,7 @@ interface InternalRecord {
   html: string;
   headings: Heading[];
   description?: string;
+  noindex: boolean;
   plainText: string;
   linkedNotes: LinkedNote[];
   gitInfo?: GitFileInfo;
@@ -214,6 +217,7 @@ export function buildContentData(): { notes: NoteRecord[] } {
       html: displayHtml,
       headings,
       description: frontmatterDescription(data) ?? clipDescription(excerpt),
+      noindex: data.noindex === true,
       plainText: plainText.slice(0, 20000),
       linkedNotes,
       gitInfo: gitInfoFor(absPath),
@@ -286,6 +290,7 @@ export function buildContentData(): { notes: NoteRecord[] } {
         rec.description ??
         childrenDescription(rec.title, children) ??
         headingsDescription(rec.title, rec.headings),
+      noindex: rec.noindex || undefined,
       author: rec.gitInfo?.createdAuthor,
       createdAt: rec.gitInfo?.createdAt,
       updatedAt: rec.gitInfo?.lastUpdatedAt,

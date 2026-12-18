@@ -15,6 +15,8 @@ interface PageMetadataInput {
   type?: "website" | "article";
   /** true なら app/layout.tsx の title.template(`| lvncerpedia`)を付けない。 */
   absoluteTitle?: boolean;
+  /** true なら検索結果に載せない。リンクはたどらせる(子のページを見つけてもらうため)。 */
+  noindex?: boolean;
 }
 
 /** 全ページ共通のメタデータ。ページ側で `openGraph` を書くと app/layout.tsx の `openGraph` は
@@ -25,11 +27,13 @@ export function pageMetadata({
   path,
   type = "website",
   absoluteTitle = false,
+  noindex = false,
 }: PageMetadataInput): Metadata {
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: { canonical: path },
+    robots: noindex ? { index: false, follow: true } : undefined,
     openGraph: {
       title,
       description,
@@ -93,5 +97,6 @@ export function noteMetadata(note: NoteRecord): Metadata {
     description: noteDescriptionOf(note),
     path: notePath(note.slug),
     type: "article",
+    noindex: note.noindex,
   });
 }
