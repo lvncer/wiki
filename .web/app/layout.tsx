@@ -5,17 +5,27 @@ import BackToTop from "@/components/layout/BackToTop";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import FileTreeSidebar from "@/components/panels/FileTreeSidebar";
-import { SITE_URL } from "@/lib/site";
+import { HOME_DESCRIPTION } from "@/content/home";
+import { OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 
+// 各ページは lib/seo/metadata.ts の pageMetadata で openGraph ごと上書きする。
+// ここの値は、それを使わないページ(404 など)の既定。
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "lvncerpedia",
-    template: "%s | lvncerpedia",
+    default: SITE_NAME,
+    template: `%s | ${SITE_NAME}`,
   },
-  description: "lvncer's personal knowledge base",
+  description: HOME_DESCRIPTION,
+  openGraph: {
+    siteName: SITE_NAME,
+    locale: "ja_JP",
+    type: "website",
+    images: [OG_IMAGE],
+  },
+  twitter: { card: "summary_large_image", images: [OG_IMAGE.url] },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

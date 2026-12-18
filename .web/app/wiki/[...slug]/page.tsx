@@ -7,8 +7,10 @@ import MarkdownArticle from "@/components/article/MarkdownArticle";
 import DirectoryListing from "@/components/browse/DirectoryListing";
 import ViewHistoryRecorder from "@/components/browse/ViewHistoryRecorder";
 import ArticleMeta from "@/components/panels/ArticleMeta";
+import JsonLd from "@/components/seo/JsonLd";
 import { getAllNotes, getNoteByParams } from "@/lib/content/notes/note";
-import { notePath } from "@/lib/site";
+import { articleJsonLd, breadcrumbJsonLd } from "@/lib/seo/jsonld";
+import { noteDescriptionOf, noteMetadata } from "@/lib/seo/metadata";
 
 export function generateStaticParams() {
   return getAllNotes()
@@ -24,14 +26,7 @@ export async function generateMetadata({
   const { slug: segments } = await params;
   const note = getNoteByParams(segments);
   if (!note) return {};
-
-  const description = note.description ?? `${note.title} についてのノート`;
-  return {
-    title: note.title,
-    description,
-    alternates: { canonical: notePath(note.slug) },
-    openGraph: { title: note.title, description, type: "article" },
-  };
+  return noteMetadata(note);
 }
 
 export default async function WikiPage({
@@ -43,6 +38,15 @@ export default async function WikiPage({
   const note = getNoteByParams(segments);
   if (!note) notFound();
 
+  // 本文に H1 が無い記事(タイトルがファイル名になるもの)にも、ページに1つだけ H1 を持たせる。
+  // 見た目は変えない(スクリーンリーダー・検索エンジン向け)。
+  const hasH1 = /<h1[\s>]/.test(note.html);
+  // 更新日があるのは実ファイルの記事だけ。自動生成のフォルダページには Article を付けない。
+  const structuredData = [
+    breadcrumbJsonLd(note.slug),
+    ...(note.updatedAt ? [articleJsonLd(note, noteDescriptionOf(note))] : []),
+  ];
+
   return (
     <>
       <ArticleMeta
@@ -52,7 +56,9 @@ export default async function WikiPage({
         headings={note.headings}
       />
       <ArticleLayout>
+        <JsonLd data={structuredData} />
         <Breadcrumbs slug={note.slug} />
+        {!hasH1 && <h1 className="sr-only">{note.title}</h1>}
         <DirectoryListing entries={note.children} />
         <MarkdownArticle html={note.html} />
         <Backlinks backlinks={note.backlinks} />

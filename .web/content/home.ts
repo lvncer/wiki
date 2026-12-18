@@ -1,5 +1,11 @@
 // トップページの文言。並べ方は app/page.tsx。
 
+/** 検索結果に出るタイトルと説明。「lvncer wiki」でも見つかるよう別名を入れている。 */
+export const HOME_TITLE = "lvncerpedia - lvncer の個人 Wiki";
+
+export const HOME_DESCRIPTION =
+  "lvncer の個人 Wiki(lvncer wiki)。経営・計算機・デザイン・人文・情報・教養・理学・開発・ツールの分野ごとに、調べたことや学んだことを記録しています。";
+
 export const HOME_MOTTO = "知性とは、生涯をかけて紡ぐ魂の軌跡。";
 
 export const HOME_WARNING =

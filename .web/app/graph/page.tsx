@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import GraphView from "@/components/browse/GraphView";
+import { pageMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/graph" },
-};
+export const metadata: Metadata = pageMetadata({
+  title: "全体グラフ",
+  description:
+    "lvncerpedia の記事どうしのつながりを、カテゴリごとの色で描いたグラフ。",
+  path: "/graph",
+});
 
 export default function GraphPage() {
   return (

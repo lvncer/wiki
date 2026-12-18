@@ -35,10 +35,12 @@ export interface NoteRecord {
   slug: string;
   title: string;
   category?: string;
-  /** SEO用の抜粋(本文冒頭、140字程度)。README を持たない合成ページでは undefined。 */
+  /** SEO 用の説明(140字程度)。frontmatter の description、本文冒頭の段落、フォルダの子の一覧、
+   *  見出し一覧の順に採る。どれも作れなければ undefined(app 側が定型文にする)。 */
   description?: string;
-  /** git コミット履歴から取得した作成者・最終更新日。shallow clone 等では undefined。 */
+  /** git コミット履歴から取得した作成者・作成日・最終更新日。shallow clone 等では undefined。 */
   author?: string;
+  createdAt?: string;
   updatedAt?: string;
   html: string;
   /** 右パネルの目次用。本文中の h2/h3 一覧(出現順)。 */
@@ -60,13 +62,44 @@ interface InternalRecord {
   gitInfo?: GitFileInfo;
 }
 
-/** processMarkdown が返す「最初の段落」テキストを、SEO description用に140字程度へトリムする。 */
-function excerptOf(excerpt: string | undefined): string | undefined {
-  if (!excerpt) return undefined;
-  const text = excerpt.replace(/\s+/g, " ").trim();
+/** SEO description 用に、空白をつめて140字程度へトリムする。空なら undefined。 */
+function clipDescription(text: string | undefined): string | undefined {
   if (!text) return undefined;
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (!clean) return undefined;
   const MAX = 140;
-  return text.length > MAX ? `${text.slice(0, MAX)}…` : text;
+  return clean.length > MAX ? `${clean.slice(0, MAX)}…` : clean;
+}
+
+/** frontmatter の `description`(文字列のときだけ)。 */
+function frontmatterDescription(
+  data: Record<string, unknown>,
+): string | undefined {
+  return typeof data.description === "string"
+    ? clipDescription(data.description)
+    : undefined;
+}
+
+/** 本文に使える段落が無いフォルダページ用: 直下の子の名前を並べる。 */
+function childrenDescription(
+  title: string,
+  children: DirectoryEntry[] | undefined,
+): string | undefined {
+  if (!children?.length) return undefined;
+  return clipDescription(
+    `${title}の記事一覧: ${children.map((c) => c.title).join("、")}`,
+  );
+}
+
+/** 本文に使える段落が無い記事用: h2/h3 の見出しを並べる。 */
+function headingsDescription(
+  title: string,
+  headings: Heading[],
+): string | undefined {
+  if (headings.length === 0) return undefined;
+  return clipDescription(
+    `${title}の内容: ${headings.map((h) => h.text).join("、")}`,
+  );
 }
 
 /** 指定フォルダ直下の子(サブフォルダ→ファイルの順)を一覧化する。
@@ -161,7 +194,7 @@ export function buildContentData(): { notes: NoteRecord[] } {
 
   for (const absPath of files) {
     const raw = readFileUtf8(absPath);
-    const { content } = splitFrontmatter(raw);
+    const { data, content } = splitFrontmatter(raw);
     const slug = fileToSlug(absPath);
     const title = titleOf(content, fallbackTitleFor(absPath, slug));
     // linkedNotes(グラフ・バックリンク用)は元の本文から抽出する。
@@ -180,7 +213,7 @@ export function buildContentData(): { notes: NoteRecord[] } {
       category: topCategoryOf(absPath),
       html: displayHtml,
       headings,
-      description: excerptOf(excerpt),
+      description: frontmatterDescription(data) ?? clipDescription(excerpt),
       plainText: plainText.slice(0, 20000),
       linkedNotes,
       gitInfo: gitInfoFor(absPath),
@@ -243,36 +276,45 @@ export function buildContentData(): { notes: NoteRecord[] } {
     graphLinks.push({ source: parent, target: slug });
   }
 
-  const realNotes: NoteRecord[] = [...bySlug.entries()].map(([slug, rec]) => ({
-    slug,
-    title: rec.title,
-    category: rec.category,
-    description: rec.description,
-    author: rec.gitInfo?.createdAuthor,
-    updatedAt: rec.gitInfo?.lastUpdatedAt,
-    html: rec.html,
-    headings: rec.headings,
-    backlinks: [...(backlinkMap.get(slug) ?? [])]
-      .map((s) => ({ slug: s, title: titleBySlug.get(s) ?? s }))
-      .sort((a, b) => a.title.localeCompare(b.title, "ja")),
-    children: directoryChildrenFor(rec.absPath, allSlugs),
-  }));
+  const realNotes: NoteRecord[] = [...bySlug.entries()].map(([slug, rec]) => {
+    const children = directoryChildrenFor(rec.absPath, allSlugs);
+    return {
+      slug,
+      title: rec.title,
+      category: rec.category,
+      description:
+        rec.description ??
+        childrenDescription(rec.title, children) ??
+        headingsDescription(rec.title, rec.headings),
+      author: rec.gitInfo?.createdAuthor,
+      createdAt: rec.gitInfo?.createdAt,
+      updatedAt: rec.gitInfo?.lastUpdatedAt,
+      html: rec.html,
+      headings: rec.headings,
+      backlinks: [...(backlinkMap.get(slug) ?? [])]
+        .map((s) => ({ slug: s, title: titleBySlug.get(s) ?? s }))
+        .sort((a, b) => a.title.localeCompare(b.title, "ja")),
+      children,
+    };
+  });
 
   const syntheticNotes: NoteRecord[] = syntheticDirs.map(
     ({ slug, absPath }) => {
       const title = path.basename(absPath);
       const virtualReadme = path.join(absPath, "README.md");
       const { html, headings } = processMarkdown(virtualReadme, `# ${title}\n`);
+      const children = directoryChildrenForDir(absPath, allSlugs);
       return {
         slug,
         title,
         category: topCategoryOf(virtualReadme),
+        description: childrenDescription(title, children),
         html,
         headings,
         backlinks: [...(backlinkMap.get(slug) ?? [])]
           .map((s) => ({ slug: s, title: titleBySlug.get(s) ?? s }))
           .sort((a, b) => a.title.localeCompare(b.title, "ja")),
-        children: directoryChildrenForDir(absPath, allSlugs),
+        children,
       };
     },
   );
