@@ -6,7 +6,8 @@ export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const notes = getAllNotes()
-    .filter((n) => n.slug !== "")
+    // noindex の記事は sitemap に載せない(載せると「sitemap にあるのに noindex」と警告される)。
+    .filter((n) => n.slug !== "" && !n.noindex)
     .map((n) => ({
       url: `${SITE_URL}${notePath(n.slug)}`,
       // 自動生成のフォルダページは git の更新日が無いので lastmod も出ない。
