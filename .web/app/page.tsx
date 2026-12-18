@@ -3,17 +3,25 @@ import ArticleLayout from "@/components/article/ArticleLayout";
 import CategoryCards from "@/components/browse/CategoryCards";
 import RecentChanges from "@/components/browse/RecentChanges";
 import ViewHistory from "@/components/browse/ViewHistory";
+import JsonLd from "@/components/seo/JsonLd";
 import {
   HOME_CATEGORIES,
   HOME_CATEGORY_INTRO,
+  HOME_DESCRIPTION,
   HOME_MOTTO,
+  HOME_TITLE,
   HOME_WARNING,
 } from "@/content/home";
 import { getRecentChanges, getTopCategories } from "@/lib/content/notes/note";
+import { websiteJsonLd } from "@/lib/seo/jsonld";
+import { pageMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/" },
-};
+export const metadata: Metadata = pageMetadata({
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
+  path: "/",
+  absoluteTitle: true,
+});
 
 export default function HomePage() {
   // カードは実在するフォルダから作り、説明だけを content/home.ts から足す。
@@ -25,6 +33,7 @@ export default function HomePage() {
 
   return (
     <ArticleLayout>
+      <JsonLd data={websiteJsonLd()} />
       <h1 className="font-serif text-4xl font-bold text-ink-900 dark:text-ink-50">
         lvncerpedia
       </h1>

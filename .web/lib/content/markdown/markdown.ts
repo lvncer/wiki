@@ -212,6 +212,24 @@ function hastPlainText(node: unknown): string {
   return "";
 }
 
+/** 本文に H1 が複数あるとき、最初の1つだけ残して2つ目以降を h2 に下げる。
+ *  `#` を節の見出しに使った記事でも、ページ内の H1 を1つにそろえるため。
+ *  目次(下の rehypeCollectHeadings)より前に走らせるので、下げた見出しは目次に載る。 */
+function rehypeDemoteExtraH1() {
+  return (tree: MdastLike) => {
+    let seenFirst = false;
+    visit(tree, "element", (node) => {
+      const el = node as unknown as HastElement;
+      if (el.tagName !== "h1") return;
+      if (!seenFirst) {
+        seenFirst = true;
+        return;
+      }
+      el.tagName = "h2";
+    });
+  };
+}
+
 /** rehype-slug が id を振った後の h2/h3 を出現順に集めて、右パネルの目次用データにする。 */
 function rehypeCollectHeadings(headings: Heading[]) {
   return (tree: MdastLike) => {
@@ -289,6 +307,7 @@ export function processMarkdown(
     .use(remarkRehype, { allowDangerousHtml: true })
     .use(rehypeRaw)
     .use(rehypeSlug)
+    .use(rehypeDemoteExtraH1)
     .use(() => rehypeCollectHeadings(headings))
     .use(() => rehypeRewriteRawHtml(absFile, linkedNotes))
     // 目次に数式の描画結果が混ざらないよう、見出しを集めた後で描画する。

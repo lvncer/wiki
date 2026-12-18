@@ -1,19 +1,9 @@
 import Link from "next/link";
+import { breadcrumbsOf } from "@/lib/site";
 
 export default function Breadcrumbs({ slug }: { slug: string }) {
   if (slug === "") return null;
-  const segments = slug.split("/");
-  const crumbs: { href: string; label: string }[] = [
-    { href: "/", label: "lvncerpedia" },
-  ];
-  let acc = "";
-  for (const seg of segments) {
-    acc = acc ? `${acc}/${seg}` : seg;
-    crumbs.push({
-      href: `/wiki/${acc.split("/").map(encodeURIComponent).join("/")}`,
-      label: seg,
-    });
-  }
+  const crumbs = breadcrumbsOf(slug);
   return (
     <nav
       aria-label="breadcrumb"

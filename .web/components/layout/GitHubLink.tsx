@@ -15,7 +15,7 @@ function GitHubIcon() {
 export default function GitHubLink() {
   return (
     <a
-      href="https://github.com/lvncerpedia/wiki"
+      href="https://github.com/lvncer/wiki"
       target="_blank"
       rel="noopener noreferrer"
       aria-label="GitHub リポジトリ"
