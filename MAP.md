@@ -12,6 +12,7 @@
 - `.github/workflows/` — CI 2 本
 - `.documents/` — 運用メモ・手順書・カテゴリ定義
 - `README.md` — 公開サイト(pedia.lvncer.dev)への案内
+- `public/og.png` — 全ページ共通の OG 画像。git 管理する
 
 ## wiki/ カテゴリ
 
@@ -44,6 +45,7 @@
 - `lib/content/markdown/` — 本文の中の情報: HTML・タイトル・目次・リンク・抜粋
 - `lib/content/notes/` — 全記事をまとめ、記事データ・検索・グラフ・ツリーを作る
 - `lib/client/` — 閲覧履歴・パネルの状態・チェックをブラウザに保存する
+- `lib/seo/` — title・OG・JSON-LD を作る。components/seo/ が出力する
 
 ## .web/ 画面部品 (components/)
 
