@@ -22,6 +22,7 @@ import { visit } from "unist-util-visit";
 import { fileToSlug } from "../source/slug";
 import { copyAssetToPublic } from "./assets";
 import { resolveLink } from "./links";
+import { parseYoutubeUrl, youtubeEmbedHtml } from "./youtube";
 
 /** コードブロックの色分け設定。言語指定が無いブロックは色分けしない。 */
 const HIGHLIGHT_OPTIONS: HighlightOptions = {
@@ -138,6 +139,50 @@ function remarkRewriteLinks(fromAbsFile: string, collected: LinkedNote[]) {
       const res = resolveLink(fromAbsFile, n.url);
       if (res.type === "asset") n.url = copyAssetToPublic(res.absPath);
     });
+  };
+}
+
+type YoutubeParagraph = {
+  type: string;
+  children?: Array<{
+    type: string;
+    url?: string;
+    children?: Array<{ type: string; value?: string }>;
+  }>;
+};
+
+/** スキームと先頭の www. と末尾の / を除いて、URL の見た目の違いをならす。 */
+function bareUrl(s: string): string {
+  return s
+    .trim()
+    .replace(/^https?:\/\//, "")
+    .replace(/^www\./, "")
+    .replace(/\/$/, "");
+}
+
+/** 段落が「YouTube の URL だけ」なら、その動画を返す。
+ *  `[タイトル](URL)` のようにラベルを付けたリンクは、普通のリンクのままにする。 */
+function videoOfUrlOnlyParagraph(node: YoutubeParagraph) {
+  if (node.type !== "paragraph" || node.children?.length !== 1) return null;
+  const link = node.children[0];
+  if (link.type !== "link" || !link.url) return null;
+  const label = link.children ?? [];
+  if (!label.every((c) => c.type === "text")) return null;
+  const text = label.map((c) => c.value ?? "").join("");
+  if (bareUrl(text) !== bareUrl(link.url)) return null;
+  return parseYoutubeUrl(link.url);
+}
+
+/** 本文トップレベルで、行に YouTube の URL だけを書いた段落を、サムネ付きの埋め込み枠にする。
+ *  リスト・表・引用の中や、文中のリンクは対象外(普通のリンクのまま)。
+ *  ルールは .documents/custom-markdown-tags.md、クリックで再生する処理は YoutubeEmbeds.tsx。 */
+function remarkYoutubeEmbeds() {
+  return (tree: MdastLike) => {
+    const root = tree as unknown as { children: YoutubeParagraph[] };
+    root.children = root.children.map((node) => {
+      const video = videoOfUrlOnlyParagraph(node);
+      return video ? { type: "html", value: youtubeEmbedHtml(video) } : node;
+    }) as YoutubeParagraph[];
   };
 }
 
@@ -303,6 +348,7 @@ export function processMarkdown(
     .use(remarkMath)
     .use(() => remarkDisplayMath(content))
     .use(remarkFailedTaskList)
+    .use(remarkYoutubeEmbeds)
     .use(() => remarkRewriteLinks(absFile, linkedNotes))
     .use(remarkRehype, { allowDangerousHtml: true })
     .use(rehypeRaw)
