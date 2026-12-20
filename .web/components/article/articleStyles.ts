@@ -119,6 +119,21 @@ const details = [
   "[&_details[open]>summary]:before:content-['▾']",
 ];
 
+/** YouTube の埋め込み(行に URL だけ書いた段落)。16:9 の枠にサムネを敷き、クリックで iframe に差し替わる */
+const youtube = [
+  "youtube:relative youtube:my-[1.5em] youtube:max-w-2xl",
+  "youtube:aspect-video youtube:overflow-hidden youtube:rounded-md youtube:bg-black",
+  "youtube-link:block youtube-link:size-full",
+  // サムネは 4:3 で上下に黒帯があるので、枠いっぱいに敷いて黒帯を切る
+  "youtube-thumb:m-0 youtube-thumb:size-full youtube-thumb:object-cover",
+  "[&_.youtube-embed_a:hover_img]:brightness-90",
+  // 再生ボタンは枠の中央
+  "youtube-play:absolute youtube-play:top-1/2 youtube-play:left-1/2",
+  "youtube-play:h-12 youtube-play:w-[68px] youtube-play:-translate-x-1/2 youtube-play:-translate-y-1/2",
+  "youtube-play:pointer-events-none",
+  "youtube-frame:size-full youtube-frame:border-0",
+];
+
 /** 数式(KaTeX)。横に長いものは枠内でスクロールする */
 const math = [
   "[&_.katex-display]:overflow-x-auto [&_.katex-display]:overflow-y-hidden",
@@ -144,6 +159,7 @@ export const ARTICLE_CLASS = [
   inlineCode,
   taskList,
   details,
+  youtube,
   math,
   decorations,
 ]

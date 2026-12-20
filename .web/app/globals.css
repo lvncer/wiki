@@ -67,6 +67,12 @@
 @custom-variant code-block (& :where(.code-block));
 @custom-variant diagram (& :where(.mermaid-diagram));
 @custom-variant table-toolbar (& :where(.table-toolbar));
+/* YouTube の埋め込み枠。prose の画像・リンクの指定に勝つよう、:where は付けない */
+@custom-variant youtube (& .youtube-embed);
+@custom-variant youtube-link (& .youtube-embed a);
+@custom-variant youtube-thumb (& .youtube-embed img);
+@custom-variant youtube-play (& .youtube-embed svg);
+@custom-variant youtube-frame (& .youtube-embed iframe);
 
 /* 背景と余白は prose の pre に任せ、配色テーマ側の指定は打ち消す(文字色の種類だけ使う) */
 .prose pre code.hljs {

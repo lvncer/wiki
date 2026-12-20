@@ -22,6 +22,28 @@ Wiki本文の Markdown 内で使える、独自の装飾用インラインタグ
 <underline><red>警告</red></underline>
 ```
 
+## YouTube の埋め込み(タグではない独自ルール)
+
+Markdown の標準にはない書き方。**本文トップレベルの段落に YouTube の URL だけ**を書くと、サムネ画像付きの枠になり、クリックするとその場で再生できる。
+
+```markdown
+https://www.youtube.com/watch?v=dQw4w9WgXcQ
+```
+
+| 書き方 | 結果 |
+|---|---|
+| 段落に URL だけ(`https://…`、`<https://…>`、ラベルが URL そのものの `[youtube.com/watch?v=…](https://…)`) | 埋め込み |
+| `[タイトル](URL)` のようにラベルを付けたリンク | 普通のリンク |
+| リスト・表・引用の中、文中のリンク | 普通のリンク |
+| チャンネル(`/@…`)・再生リストだけの URL | 普通のリンク(動画を指していないため) |
+
+- 対応する URL: `youtube.com/watch?v=` / `youtu.be/` / `/shorts/` / `/embed/` / `/live/`。
+- 開始位置: URL の `t=`(`1217` / `20m17s` / `1h2m3s`)と `start=` を引き継ぐ。
+- `list=` が付いていても、動画 1 本だけを埋め込む。
+- 動画の一覧や補足つきで貼りたい時は、リストか `[タイトル](URL)` で書く(埋め込みにならない)。
+- JS が動かない時や、Cmd/Ctrl/Shift/中クリックの時は、YouTube へのふつうのリンクとして動く。
+
 ## 実装ステータス
 
 実装済み。スタイルは `.web/components/article/articleStyles.ts` に定義。
+YouTube の埋め込みは、検出が `.web/lib/content/markdown/markdown.ts` の `remarkYoutubeEmbeds`、クリックで再生する処理が `.web/components/article/enhancers/YoutubeEmbeds.tsx`。
