@@ -9,14 +9,15 @@ export interface CategoryCard {
 
 export default function CategoryCards({ cards }: { cards: CategoryCard[] }) {
   return (
-    <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    // 枠で囲むと文章量の差が「箱の大きさの差」に見えるので、上罫線だけで区切る。
+    <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
       {cards.map((card) => (
         <li key={card.slug}>
           <Link
             href={notePath(card.slug)}
-            className="block h-full rounded-md border border-ink-200 p-4 hover:bg-ink-50 dark:border-ink-700 dark:hover:bg-ink-800"
+            className="group block border-t border-ink-200 pt-3 dark:border-ink-700"
           >
-            <span className="block text-sm font-semibold break-words text-ink-900 dark:text-ink-50">
+            <span className="block text-sm font-semibold break-words text-ink-900 group-hover:underline dark:text-ink-50">
               {card.slug}
             </span>
             {card.school && (
