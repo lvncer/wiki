@@ -14,6 +14,7 @@ flowchart LR
 | --- | --- |
 | 検索結果の説明文を変える・検索に載せない | [frontmatter.md](.documents/frontmatter.md) |
 | 文字の色・下線・YouTube を本文に入れる | [custom-markdown-tags.md](.documents/custom-markdown-tags.md) |
+| トップに出す毎日のニュースを書く | [news.md](.documents/news.md) |
 | 記事の見た目(余白・見出しなど)を変える | [articleStyles.ts](.web/components/article/articleStyles.ts) |
 | トップの文言・カテゴリの説明を変える | [home.ts](.web/content/home.ts) |
 | Vercel の設定を確認する | [DEPLOYMENT.md](.documents/DEPLOYMENT.md) |

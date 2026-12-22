@@ -23,12 +23,16 @@ function ownText(li: HTMLLIElement): string {
  *  - デフォルトに戻したら保存から消す(後から Markdown 側を直したときに追従できるように)。
  *  - `- [xx]`(FAILED)は input を持たないので対象外で、書いた状態のまま固定表示される。
  *  Markdown の生成ロジックには触れず、レンダリング後の DOM を後付けで強化するだけ。 */
-export default function TaskCheckboxes() {
+export default function TaskCheckboxes({
+  storageKey,
+}: {
+  storageKey?: string;
+}) {
   const pathname = usePathname();
 
   useEffect(() => {
     // 末尾スラッシュの有無で別記事扱いにならないよう正規化する。
-    const articlePath = pathname.replace(/\/+$/, "") || "/";
+    const articlePath = storageKey ?? (pathname.replace(/\/+$/, "") || "/");
     const overrides = getTaskCheckOverrides(articlePath);
     const boxes = Array.from(
       document.querySelectorAll<HTMLInputElement>(
@@ -65,7 +69,7 @@ export default function TaskCheckboxes() {
     return () => {
       for (const fn of cleanups) fn();
     };
-  }, [pathname]);
+  }, [pathname, storageKey]);
 
   return null;
 }

@@ -6,7 +6,14 @@ import SortableTables from "./enhancers/SortableTables";
 import TaskCheckboxes from "./enhancers/TaskCheckboxes";
 import YoutubeEmbeds from "./enhancers/YoutubeEmbeds";
 
-export default function MarkdownArticle({ html }: { html: string }) {
+export default function MarkdownArticle({
+  html,
+  taskCheckKey,
+}: {
+  html: string;
+  /** チェックの状態を保存するキー。省略するとページのパスになる。 */
+  taskCheckKey?: string;
+}) {
   // コンテンツはリポジトリ所有者自身が書いた信頼済みの Markdown のみ(外部入力なし)。
   return (
     <>
@@ -16,7 +23,7 @@ export default function MarkdownArticle({ html }: { html: string }) {
         dangerouslySetInnerHTML={{ __html: html }}
       />
       <SortableTables />
-      <TaskCheckboxes />
+      <TaskCheckboxes storageKey={taskCheckKey} />
       <MermaidDiagrams />
       <ImageViewers />
       <CodeBlockEnhancer />
