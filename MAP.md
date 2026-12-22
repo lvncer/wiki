@@ -1,97 +1,59 @@
 # MAP — lvncerpedia
 
-個人 Wiki。wiki/ の Markdown を .web/ が静的サイトにして公開する。
-流れ: wiki/*.md → .web が build → out/ → Vercel で公開
-リポジトリ: GitHub の `lvncer/wiki`
+調べたこと・学んだことを記録する個人 Wiki。公開先は <https://pedia.lvncer.dev>。
+ここに書くのは、人間が知っておくべき仕様と理由だけ。ファイルの説明は書かない。
 
-## ルート
+```mermaid
+flowchart LR
+  A["wiki/ に記事を書く"] --> B["push"] --> C["Vercel が .web/ をビルド"] --> D["静的サイトとして公開"]
+```
 
-- `wiki/` — 記事本体。9 カテゴリ
-- `.web/` — 公開サイト。Next.js 16 / bun / Tailwind / biome
-- `.scripts/` — Python 補助。索引生成とトピック同期
-- `.github/workflows/` — CI 2 本
-- `.documents/` — 運用メモ・手順書・カテゴリ定義
-- `README.md` — 公開サイト(pedia.lvncer.dev)への案内
-- `public/og.png` — 全ページ共通の OG 画像。git 管理する
+## やり方を見る
 
-## wiki/ カテゴリ
+| やりたいこと | 見る場所 |
+| --- | --- |
+| 検索結果の説明文を変える・検索に載せない | [frontmatter.md](.documents/frontmatter.md) |
+| 文字の色・下線・YouTube を本文に入れる | [custom-markdown-tags.md](.documents/custom-markdown-tags.md) |
+| 記事の見た目(余白・見出しなど)を変える | [articleStyles.ts](.web/components/article/articleStyles.ts) |
+| トップの文言・カテゴリの説明を変える | [home.ts](.web/content/home.ts) |
+| Vercel の設定を確認する | [DEPLOYMENT.md](.documents/DEPLOYMENT.md) |
 
-- `business-administration` — 経営: 戦略・思考法・組織・PM
-- `computer-science` — 計算機: CG・OS
-- `design` — デザイン: 音・Figma・フォント・ドット絵・発表
-- `humanities` — 人文: 英語
-- `information` — 情報: AI/LLM・データ
-- `liberal-arts` — 教養: 金融・ゲーム・趣味・試験など。最大
-- `science` — 理学: 数学・宇宙
-- `software-engineering` — 開発: 設計・言語・インフラ・品質など
-- `tools` — ツール: 開発環境・ハード・運用
-- フォルダのページは README.md。無ければ Web が自動で作る
+## 守る前提
 
-## .web/ ページ
+- サーバーは無い。全ページをビルド時に作り、置いておくだけ
+- だからアクセス制限や最新情報の表示には、別の仕組みが要る
+- `wiki/` の `.md` は全部公開される。下書き用の非公開機能は無い
+- 例外は `.` で始まる名前と、`images` `templates` フォルダ
+- 記事の本文は常に画面中央。左右のパネルで幅や位置を変えない
 
-- `app/page.tsx` — トップ。文言は `content/home.ts`
-- `app/license/page.tsx` — 本文は `content/license.md`
-- `app/wiki/[...slug]/page.tsx` — 記事ページ
-- `app/graph/page.tsx` — グラフページ
-- `app/layout.tsx` / `not-found.tsx` — 共通の枠と 404
-- `app/sitemap.ts` / `robots.ts` — sitemap.xml と robots.txt を生成
-- `vercel.json` — vercel.app から pedia.lvncer.dev へ恒久リダイレクト
+## 記事のルール
 
-## .web/ lib/
+- URL はファイルの場所で決まる。移動・改名すると古い URL は 404 になる
+- ページ名は最初の `#` 見出し。無ければファイル名
+- `#` 見出しは 1 記事に 1 つ。2 つ目からは `##` として扱う
+- フォルダのページは `README.md`。無ければ中身の一覧を自動で出す
+- 記事どうしは相対パスでリンクする。リンク切れでもビルドは通る
+- `- [xx]` は「失敗」のチェック項目になる。画面では操作できない
+- カテゴリは `wiki/` 直下のフォルダ。「分野」だけで分ける
+- ツール名や用途など、分野をまたぐ関係はフォルダではなくリンクで表す
 
-- `next.config.ts`(.web 直下)— dev/build 時に notes/build.ts を実行
-- `lib/site.ts` — 公開 URL と記事パス。canonical と sitemap の基準
-- `lib/content/source/` — 本文の外の情報: 場所・URL・カテゴリ・作成者・日付
-- `lib/content/markdown/` — 本文の中の情報: HTML・タイトル・目次・リンク・抜粋
-- `lib/content/notes/` — 全記事をまとめ、記事データ・検索・グラフ・ツリーを作る
-- `lib/client/` — 閲覧履歴・パネルの状態・チェックをブラウザに保存する
-- `lib/seo/` — title・OG・JSON-LD を作る。components/seo/ が出力する
+## 自動で決まること
 
-## .web/ 画面部品 (components/)
+- 作成者・作成日・更新日は git の履歴から取る。手では書かない
+- 移動・改名すると、作成者と作成日はその時点のものに変わる
+- 被リンクは、本文に書いたリンクだけから作る
+- グラフの線は、本文のリンクとフォルダの親子関係から作る
+- `noindex` が効くのは外の検索だけ。サイト内の検索やグラフには出る
 
-- `article/` — 本文・パンくず・被リンク・コード/表/図の拡張
-- `browse/` — グラフ・フォルダ一覧・最近の更新・閲覧履歴
-- `panels/` — 左のファイルツリー・右の記事情報(fixed 配置)
-- `layout/` — ヘッダー・検索・テーマ切替・フッター・先頭へ戻る
+## 見た人のブラウザにだけ残るもの
 
-## .web/ 生成物(すべて git 管理外)
+- 閲覧履歴・チェックの状態・パネルの開閉と幅・テーマ
+- 別の端末には引き継がれない。元の `.md` も変わらない
+- チェックは項目の文面で覚える。文面を直すと元の状態に戻る
 
-- `.content-cache/` — 内部キャッシュ。notes.json
-- `public/generated/` — ブラウザが読む graph.json / search-docs.json / tree.json
-- `public/wiki-assets/` — wiki/ からコピーした画像など
-- `out/` — 静的書き出しの出力先(`output: "export"`)
+## 決めた理由
 
-## コマンド(.web/ で実行)
-
-- `bun run dev` — 開発サーバー
-- `bun run lint` — biome で静的解析
-- `bun run format` — biome で整形
-- `bun run build` — 静的書き出し。最終確認に使う
-
-## .scripts/ と CI
-
-- `gen_index.py` — フォルダ構造を相対リンクの索引にして README へ書く
-- `sync_wiki_topics.py` — 新トピックを repos.yaml の未分類へ追加
-- `gen-index.yml` — gen_index.py の手動実行用。push 実行は停止中
-- `sync-wiki-topics.yml` — トピック同期 PR を作る。GitHub UI で停止中
-
-## Obsidian 対応(削除済み・Issue #37)
-
-- 削除: index ブロック・親フォルダ README・自動 title・`.obsidian/`
-- グラフの線は build.ts がフォルダ構造から作る
-- 被リンクは、本文に書かれたリンクだけから作る
-- 削除前の状態は git tag `obsidian-snapshot`
-- 戻す手順は `.documents/obsidian-restore.md`
-
-## .documents/
-
-- `how-category.md` — カテゴリの考え方
-- `custom-markdown-tags.md` — 本文で使える独自の装飾タグ
-- `DEPLOYMENT.md` — Vercel 公開手順。Root Directory は `.web`
-- `obsidian-restore.md` — Obsidian 対応を元に戻す手順
-
-## 作業ルール(.claude/CLAUDE.md)
-
-- npm は使わず bun を使う
-- ブラウザ確認は .web のアプリコードを変えた時だけ
-- 記事本文は中央に max-w-4xl 固定。補助パネルは fixed で別置き
+- 生成物を増やさない: Vercel の保存容量を大量に使ったため(#43)
+- OG 画像は全ページ共通: 上と同じ理由
+- 公開 URL は 1 つに絞る: 同じサイトが 2 つの URL で出ていたため(#44)
+- Obsidian 対応は削除: 使っていないため(#37)。[戻す手順](.documents/obsidian-restore.md)
