@@ -22,6 +22,23 @@ Wiki本文の Markdown 内で使える、独自の装飾用インラインタグ
 <underline><red>警告</red></underline>
 ```
 
+## 失敗のチェック項目(タグではない独自ルール)
+
+Markdown の標準にはない書き方。リストの項目を `[xx]` で始めると、赤い箱に ✕ が付いた「失敗」の項目になる。
+
+```markdown
+- [ ] まだ
+- [x] 完了
+- [xx] 失敗
+```
+
+| 書き方 | 画面での操作 |
+|---|---|
+| `- [ ]` / `- [x]` | クリックで切り替えられる(見た人のブラウザにだけ残る) |
+| `- [xx]` | 操作できない。変えるには `.md` を直す |
+
+- GitHub など他の場所では、`[xx]` という文字のまま表示される。
+
 ## YouTube の埋め込み(タグではない独自ルール)
 
 Markdown の標準にはない書き方。**本文トップレベルの段落に YouTube の URL だけ**を書くと、サムネ画像付きの枠になり、クリックするとその場で再生できる。
@@ -46,4 +63,5 @@ https://www.youtube.com/watch?v=dQw4w9WgXcQ
 ## 実装ステータス
 
 実装済み。スタイルは `.web/components/article/articleStyles.ts` に定義。
+失敗のチェック項目は、検出が `.web/lib/content/markdown/markdown.ts` の `remarkFailedTaskList`、見た目が `articleStyles.ts` の `taskList`。
 YouTube の埋め込みは、検出が `.web/lib/content/markdown/markdown.ts` の `remarkYoutubeEmbeds`、クリックで再生する処理が `.web/components/article/enhancers/YoutubeEmbeds.tsx`。
