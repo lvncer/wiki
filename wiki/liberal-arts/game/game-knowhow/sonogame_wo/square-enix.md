@@ -1,6 +1,6 @@
 # 【完全解説】よくわかる『スクウェア・エニックス』栄光と低迷の40年史 1982～2026【保存版】 - YouTube
 
-[youtube.com/watch?v=kSdY-lq0oRM](https://www.youtube.com/watch?v=kSdY-lq0oRM)
+https://www.youtube.com/watch?v=kSdY-lq0oRM
 
 ## オープニング
 

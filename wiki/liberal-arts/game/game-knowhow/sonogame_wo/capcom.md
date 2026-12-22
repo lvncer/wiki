@@ -1,8 +1,6 @@
-## 【完全解説】よくわかる”カプコン”創業の歴史　1969～2024 - YouTube
+# 【完全解説】よくわかる”カプコン”創業の歴史　1969～2024 - YouTube
 
 https://www.youtube.com/watch?v=kHgj9bMe08c
-
-Transcript:
 
 (00:00)
 

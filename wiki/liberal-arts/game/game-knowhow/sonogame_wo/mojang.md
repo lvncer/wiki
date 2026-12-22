@@ -1,4 +1,5 @@
 # 【完全解説】よくわかる”Mojang”創業の歴史 1979~2024 - YouTube
+
 https://www.youtube.com/watch?v=o7ns9XvZ64Y
 
 (00:00) 
