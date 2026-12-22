@@ -54,13 +54,13 @@ export default function CurrentDateTime() {
   return (
     // min-h: 時刻が入る前から行の高さを取り、下の内容が動かないようにする(スマホ幅では2行になる)。
     // tabular-nums: 数字の幅をそろえ、秒が進んでも全体の幅が変わらないようにする。
-    <p className="mt-4 min-h-[2lh] text-sm leading-relaxed tabular-nums sm:min-h-[1lh]">
+    <p className="pt-8 min-h-[2lh] text-lg leading-relaxed tabular-nums sm:min-h-[1lh]">
       {parts && (
         <time dateTime={now.toISOString()}>
           <span className="inline-block">
-            {parts.greeting}本日は{parts.date}
+            {parts.greeting}本日は {parts.date}
           </span>{" "}
-          <span className="inline-block">{parts.time} (JST)です。</span>
+          <span className="inline-block">{parts.time} (JST) です。</span>
         </time>
       )}
     </p>
