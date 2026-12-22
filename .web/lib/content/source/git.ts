@@ -15,8 +15,9 @@ const COMMIT_PREFIX = "\x02";
 const FIELD_SEP = "\x01";
 
 /** リポジトリ全履歴を1回の `git log` でまとめて読み、ファイルパス(リポジトリルート相対、
- *  例 "wiki/software-engineering/README.md")ごとに最初の出現(=最新コミット)と
- *  最後の出現(=最古コミット)を畳み込む。476ファイル分を個別に `git log` するより大幅に速い。
+ *  例 "wiki/software-engineering/README.md")ごとに、作成と最終更新のコミットを求める。
+ *  ファイルごとに `git log` するより大幅に速い。
+ *  移動・改名は同じ記事として扱う。古いパスの履歴も引き継ぎ、中身が変わらない移動は更新に数えない。
  *  shallow clone・git 不在・リポジトリ外では空の Map を返す(ビルドを落とさない)。 */
 function loadGitHistory(): Map<string, GitFileInfo> {
   const result = new Map<string, GitFileInfo>();
@@ -34,15 +35,24 @@ function loadGitHistory(): Map<string, GitFileInfo> {
         "--invert-grep",
         "--grep=[auto-index]",
         `--format=${COMMIT_PREFIX}%H${FIELD_SEP}%an${FIELD_SEP}%aI`,
-        "--name-only",
-        "--",
-        "wiki",
+        "--name-status",
+        // 移動・改名を検出する。-l0 は、一度に大量のファイルを動かしたコミットでも検出を省かないため。
+        "-M",
+        "-l0",
+        "--no-rename-empty", // 空ファイルどうしは中身が必ず一致するので、別の記事と取り違えないようにする
+        // `-- wiki` で絞らない。絞ると、wiki/ の外から移した記事の、移動前の履歴が見えなくなる。
       ],
       { cwd: REPO_ROOT, encoding: "utf-8", maxBuffer: 1024 * 1024 * 16 },
     );
   } catch {
     return result;
   }
+
+  // git log は新しい順に出るので、過去へさかのぼりながら読む。
+  // pathOwner は「その時点でそのパスにあった記事」。null は、記事がそこへ移ってくる前なので数えない。
+  const pathOwner = new Map<string, GitFileInfo | null>();
+  // 今のところ、中身が変わらない移動しか見つかっていない記事。
+  const onlyMoved = new Set<GitFileInfo>();
 
   let currentAuthor = "";
   let currentDate = "";
@@ -53,22 +63,38 @@ function loadGitHistory(): Map<string, GitFileInfo> {
       currentDate = date ?? "";
       continue;
     }
-    const file = line.trim();
-    if (!file) continue;
+    // "M\tパス" / "R100\t古いパス\t新しいパス"(R の後ろの数字は中身の一致率)
+    const [status, firstPath, newPath] = line.split("\t");
+    if (!firstPath) continue;
+    const file = newPath ?? firstPath;
 
-    const existing = result.get(file);
-    if (!existing) {
-      result.set(file, {
+    let info = pathOwner.get(file);
+    if (info === null) continue;
+    if (!info) {
+      info = {
         createdAuthor: currentAuthor,
         createdAt: currentDate,
         lastUpdatedAuthor: currentAuthor,
         lastUpdatedAt: currentDate,
-      });
-    } else {
-      // git log はコミットを新しい順に出すので、同じパスを再度見た時点のコミットの方が古い
-      // = 作成者・作成日時として上書きする(ループの最後に残った値が最古になる)。
-      existing.createdAuthor = currentAuthor;
-      existing.createdAt = currentDate;
+      };
+      result.set(file, info);
+      pathOwner.set(file, info);
+      onlyMoved.add(info);
+    }
+
+    // さかのぼるたびに上書きするので、最後に残った値が最古(= 作成)になる。
+    info.createdAuthor = currentAuthor;
+    info.createdAt = currentDate;
+    if (onlyMoved.has(info)) {
+      info.lastUpdatedAuthor = currentAuthor;
+      info.lastUpdatedAt = currentDate;
+      if (status !== "R100") onlyMoved.delete(info);
+    }
+
+    // これより過去では、この記事は古いパスにある。
+    if (newPath) {
+      pathOwner.set(newPath, null);
+      pathOwner.set(firstPath, info);
     }
   }
 
