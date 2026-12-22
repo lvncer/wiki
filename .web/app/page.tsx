@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import ArticleLayout from "@/components/article/ArticleLayout";
 import CategoryCards from "@/components/browse/CategoryCards";
+import CurrentDateTime from "@/components/browse/CurrentDateTime";
+import LatestNews from "@/components/browse/LatestNews";
 import RecentChanges from "@/components/browse/RecentChanges";
 import ViewHistory from "@/components/browse/ViewHistory";
 import JsonLd from "@/components/seo/JsonLd";
@@ -12,6 +14,7 @@ import {
   HOME_TITLE,
   HOME_WARNING,
 } from "@/content/home";
+import { getLatestNews } from "@/lib/content/markdown/news";
 import { getRecentChanges, getTopCategories } from "@/lib/content/notes/note";
 import { websiteJsonLd } from "@/lib/seo/jsonld";
 import { pageMetadata } from "@/lib/seo/metadata";
@@ -37,6 +40,7 @@ export default function HomePage() {
       <h1 className="font-serif text-4xl font-bold text-ink-900 dark:text-ink-50">
         lvncerpedia
       </h1>
+      <CurrentDateTime />
       <p className="mt-6 text-sm leading-relaxed">
         {HOME_MOTTO}
         <span className="text-[#dc2626] dark:text-[#f87171]">
@@ -55,6 +59,7 @@ export default function HomePage() {
         <CategoryCards cards={cards} />
       </section>
 
+      <LatestNews news={getLatestNews()} />
       <RecentChanges changes={recentChanges} />
       <ViewHistory />
     </ArticleLayout>
