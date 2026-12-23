@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import ArticleLayout from "@/components/article/ArticleLayout";
+import MarkdownArticle from "@/components/article/MarkdownArticle";
 import CategoryCards from "@/components/browse/CategoryCards";
 import CurrentDateTime from "@/components/browse/CurrentDateTime";
-import LatestNews from "@/components/browse/LatestNews";
 import RecentChanges from "@/components/browse/RecentChanges";
+import TodayNews from "@/components/browse/TodayNews";
 import ViewHistory from "@/components/browse/ViewHistory";
 import JsonLd from "@/components/seo/JsonLd";
 import {
@@ -14,10 +15,11 @@ import {
   HOME_TITLE,
   HOME_WARNING,
 } from "@/content/home";
-import { getLatestNews } from "@/lib/content/markdown/news";
+import { getNewsSince } from "@/lib/content/markdown/news";
 import { getRecentChanges, getTopCategories } from "@/lib/content/notes/note";
 import { websiteJsonLd } from "@/lib/seo/jsonld";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { todayInJst } from "@/lib/today";
 
 export const metadata: Metadata = pageMetadata({
   title: HOME_TITLE,
@@ -33,6 +35,13 @@ export default function HomePage() {
     ...HOME_CATEGORIES[c.slug],
   }));
   const recentChanges = getRecentChanges(5);
+  const newsArticles = Object.fromEntries(
+    getNewsSince(todayInJst()).map(({ date, html }) => [
+      date,
+      // チェックの状態を日付ごとに分ける。毎日同じ文面の項目を書いても、前の日のチェックを引き継がない
+      <MarkdownArticle key={date} html={html} taskCheckKey={`/news/${date}`} />,
+    ]),
+  );
 
   return (
     <ArticleLayout>
@@ -59,7 +68,7 @@ export default function HomePage() {
         <CategoryCards cards={cards} />
       </section>
 
-      <LatestNews news={getLatestNews()} />
+      <TodayNews articles={newsArticles} />
       <RecentChanges changes={recentChanges} />
       <ViewHistory />
     </ArticleLayout>

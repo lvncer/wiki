@@ -26,23 +26,22 @@ function nestHeadings(html: string): string {
   );
 }
 
-/** 一番新しい日付のニュース。1つも無ければ undefined。
- *  中身がまだ空のファイルは飛ばす(先にファイルだけ作っても、トップが空にならないように)。 */
-export function getLatestNews(): News | undefined {
-  if (!fs.existsSync(NEWS_DIR)) return undefined;
+/** `from`(YYYY-MM-DD)以降の日付のニュース。
+ *  先の日付のものも含めて渡し、どれを出すかはブラウザ側(TodayNews.tsx)が今日の日付で選ぶ。
+ *  中身がまだ空のファイルは、無いものとして扱う。 */
+export function getNewsSince(from: string): News[] {
+  if (!fs.existsSync(NEWS_DIR)) return [];
 
-  const files = fs
+  return fs
     .readdirSync(NEWS_DIR, { recursive: true, encoding: "utf-8" })
     .flatMap((rel) => {
       const date = NEWS_FILE_RE.exec(path.basename(rel))?.[1];
-      return date ? [{ date, file: path.join(NEWS_DIR, rel) }] : [];
-    })
-    .sort((a, b) => b.date.localeCompare(a.date));
-
-  for (const { date, file } of files) {
-    const { content } = splitFrontmatter(fs.readFileSync(file, "utf-8"));
-    if (!content.trim()) continue;
-    return { date, html: nestHeadings(processMarkdown(file, content).html) };
-  }
-  return undefined;
+      if (!date || date < from) return [];
+      const file = path.join(NEWS_DIR, rel);
+      const { content } = splitFrontmatter(fs.readFileSync(file, "utf-8"));
+      if (!content.trim()) return [];
+      return [
+        { date, html: nestHeadings(processMarkdown(file, content).html) },
+      ];
+    });
 }
