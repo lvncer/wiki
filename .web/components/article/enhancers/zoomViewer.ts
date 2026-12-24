@@ -17,7 +17,7 @@ const EXIT_FULLSCREEN_ICON = svg("M6 2v4H2M14 6h-4V2M10 14v-4h4M2 10h4v4");
 const VIEWPORT_CLASS = [
   "zoom-viewer relative w-full cursor-grab select-none overflow-hidden",
   "rounded-md border border-ink-200 active:cursor-grabbing dark:border-ink-700",
-  "[&_img]:!my-0 [&_img]:max-h-[70vh] [&_img]:object-contain",
+  "[&_img]:!my-0 [&_img]:object-contain",
   "[&_.zoom-stage_svg]:max-h-[70vh]",
   // 全画面: 枠いっぱいに広げる
   "[&:fullscreen]:bg-white dark:[&:fullscreen]:bg-ink-900",
@@ -29,6 +29,15 @@ const VIEWPORT_CLASS = [
 
 const BUTTON_CLASS =
   "flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-ink-300 bg-white/90 text-ink-600 shadow-sm hover:bg-ink-50 dark:border-ink-700 dark:bg-ink-900/90 dark:text-ink-300 dark:hover:bg-ink-800";
+
+// 画像は余白なしで枠の横幅いっぱいに出す。ボタンは画像に重なるので、ホバー中だけ見せる。
+// Tailwind の `hover:` はタッチ端末で効かないため、`:hover` を直接書く(タップで出る)
+const IMAGE_STAGE_CLASS = "[&_img]:!w-full";
+const IMAGE_TOOLBAR_CLASS = [
+  "pointer-events-none opacity-0",
+  "[.zoom-viewer:hover>&]:pointer-events-auto [.zoom-viewer:hover>&]:opacity-100",
+  "focus-within:pointer-events-auto focus-within:opacity-100",
+].join(" ");
 
 function createButton(
   label: string,
@@ -46,12 +55,15 @@ function createButton(
 }
 
 /** `content` を入れる枠を作って返す。呼び出し側が DOM の好きな位置に差し込む。 */
-export function createZoomViewer(content: HTMLElement): HTMLElement {
+export function createZoomViewer(
+  content: HTMLElement,
+  { image = false } = {},
+): HTMLElement {
   const viewport = document.createElement("div");
   viewport.className = VIEWPORT_CLASS;
 
   const stage = document.createElement("div");
-  stage.className = "zoom-stage w-full origin-top-left p-3 pb-12";
+  stage.className = `zoom-stage w-full origin-top-left ${image ? IMAGE_STAGE_CLASS : "p-3 pb-12"}`;
   content.classList.add(
     "zoom-content",
     "flex",
@@ -172,7 +184,7 @@ export function createZoomViewer(content: HTMLElement): HTMLElement {
   });
 
   const toolbar = document.createElement("div");
-  toolbar.className = "absolute right-2 bottom-2 flex gap-1";
+  toolbar.className = `absolute right-2 bottom-2 flex gap-1 ${image ? IMAGE_TOOLBAR_CLASS : ""}`;
   toolbar.append(
     createButton("拡大", ZOOM_IN_ICON, () => zoomAtCenter(BUTTON_STEP)),
     createButton("縮小", ZOOM_OUT_ICON, () => zoomAtCenter(1 / BUTTON_STEP)),

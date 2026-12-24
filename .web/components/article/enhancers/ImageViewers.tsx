@@ -9,11 +9,15 @@ const MIN_IMAGE_WIDTH = 160;
 function wrap(img: HTMLImageElement) {
   // 二重実行と、ページ遷移で外れた要素をスキップ
   if (!img.isConnected || img.closest(".zoom-viewer")) return;
-  if (img.naturalWidth < MIN_IMAGE_WIDTH) return;
+  if (img.naturalWidth < MIN_IMAGE_WIDTH) {
+    // 表の中では、小さい画像も枠なしでセルの横幅いっぱいにする
+    if (img.closest("td")) img.classList.add("!my-0", "w-full");
+    return;
+  }
 
   const content = document.createElement("div");
-  const viewer = createZoomViewer(content);
-  viewer.classList.add("my-[2em]");
+  const viewer = createZoomViewer(content, { image: true });
+  viewer.classList.add("my-[2em]", "[td_&]:my-0");
   img.replaceWith(viewer);
   img.draggable = false;
   content.appendChild(img);
