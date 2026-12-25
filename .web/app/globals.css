@@ -67,6 +67,7 @@
 @custom-variant code-block (& :where(.code-block));
 @custom-variant diagram (& :where(.mermaid-diagram));
 @custom-variant table-toolbar (& :where(.table-toolbar));
+@custom-variant task-counter (& :where(.task-counter));
 /* YouTube の埋め込み枠。prose の画像・リンクの指定に勝つよう、:where は付けない */
 @custom-variant youtube (& .youtube-embed);
 @custom-variant youtube-link (& .youtube-embed a);

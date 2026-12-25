@@ -108,6 +108,10 @@ const taskList = [
   "task-failed:before:leading-none",
   "task-failed:before:border-[#dc2626] task-failed:before:bg-[#dc2626]",
   "dark:task-failed:before:border-[#f87171] dark:task-failed:before:bg-[#f87171]",
+  // リストの上の「3 / 19」。直後のリストは上の余白を消して、数字とリストを近づける
+  "task-counter:mt-[1.25em] task-counter:mb-1 task-counter:tabular-nums",
+  "task-counter:text-ink-500 dark:task-counter:text-ink-400",
+  "[&_.task-counter+*]:mt-0",
 ];
 
 /** 折りたたみ(<details>) */
