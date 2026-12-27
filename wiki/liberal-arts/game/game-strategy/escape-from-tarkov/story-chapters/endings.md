@@ -1,8 +1,8 @@
-# Story Endings
+# 【Escape from Tarkov】ストーリーエンディング分岐
 
 - [https://escapefromtarkov.fandom.com/wiki/Endings](https://escapefromtarkov.fandom.com/wiki/Endings)
 
-| ending   | desc                                 |
+| Ending   | Description                          |
 | -------- | ------------------------------------ |
 | Fallen   | The darkest outcome - fail to escape |
 | Debtor   | Escape with debt to pay              |

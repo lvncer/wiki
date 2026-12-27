@@ -26,7 +26,7 @@
 - Health
 - Hideout
 - Looting
-- Prestige
+- [Prestige](https://escapefromtarkov.fandom.com/wiki/Prestige)
 - Quests
 - Story
 - Trading
