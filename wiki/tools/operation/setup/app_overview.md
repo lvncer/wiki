@@ -1,11 +1,11 @@
 # Application Overview
 
-## 🧰 パッケージ管理・基本ツール
+## パッケージ管理・基本ツール
 
 * Homebrew
 * Volta (npm)
 
-## 💻 プログラミング言語・ランタイム
+## プログラミング言語・ランタイム
 
 * Git
 * node
@@ -16,90 +16,98 @@
 * Go Compiler
 * php
 
-## 🌐 ブラウザ
+## ブラウザ
 
 * Chrome
 
-## 🖥️ OS拡張・ユーティリティ
-
-* Powertoys
-* Scroll Reverser
-
-## 🌍 Webサーバー
+## Webサーバー
 
 * Apache
 
-## 📊 監視・モニタリング
+## 監視・モニタリング
 
 * Prometheus
 * Grafana
 
-## 🔌 API・開発支援
+## API・開発支援
 
 * Postman
 
-## 🌐 ネットワーク・通信
+## ネットワーク・通信
 
 * Cisco Packet Tracer
 * Tailscale
 
-## 🧑‍💼 オフィス・業務
+## オフィス・業務
 
 * Microsoft Office
 * Kindle
 
-## 💬 コミュニケーション
+## コミュニケーション
 
 * Slack
 * Zoom
 * Google Meet
 * Discord
 
-## 📝 ナレッジ・ドキュメント
+## ナレッジ・ドキュメント
 
 * Notion
 * Obsidian
 * Google Drive
 
-## 🐳 仮想化・コンテナ
+## 仮想化・コンテナ
 
 * VirtualBox
 * Docker Desktop
 
-## 🎨 デザイン・画像編集
+## デザイン・画像編集
 
-* GIMP
-* Figma
+- GIMP
+- Figma
+- [Pixelorama](https://pixelorama.org/)
 
-## 🎥 配信・音声関連
+## ゲーム開発
+
+- Epic Games Launcher
+- Unreal Engine
+- [Godot](https://godotengine.org/)
+
+## 配信
 
 * OBS Studio
-* FineTune
 
-## 🤖 AI・開発ツール
+## AI・開発ツール
 
-* Cursor
-* Cursor CLI
-* Windsurf
-* Claude Desktop
-* Claude Code
+- Cursor
+- Cursor CLI
+- Windsurf
+- [Zed](https://zed.dev/)
+- Claude Desktop
+- Claude Code
 
-## 🗄️ データベース
+## データベース
 
 * MySQL
 
-## 🖥️ ターミナル・リモート接続
+## ターミナル・リモート接続
 
-* Warp
-* WinSCP
-* Tera Term
-* Termius
-* AWS CLI
+- [Warp](https://www.warp.dev/download)
+- WinSCP
+- Tera Term
+- Termius
+- AWS CLI
 
-## 🛠️ CAD・設計
+## CAD・設計
 
 * Fusion 360
 
-## 🎮 エンタメ
+## エンタメ
 
 * Steam
+
+## Macユーティリティ
+
+- Powertoys
+- [Scroll Reverser](https://pilotmoon.com/scrollreverser/)
+- [FineTune](https://github.com/ronitsingh10/FineTune)
