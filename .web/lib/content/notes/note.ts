@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { walkMarkdownFiles } from "../source/fs";
 import { buildContentData, type NoteRecord } from "./build";
 
 export type { NoteRecord };
@@ -32,6 +33,11 @@ export function getNoteByParams(segments: string[]): NoteRecord | undefined {
     getNoteBySlug(segments.join("/")) ??
     getNoteBySlug(segments.map(decodeURIComponent).join("/"))
   );
+}
+
+/** 記事の総数。wiki/ の .md の数で、README.md も数える。自動生成のフォルダページは含めない。 */
+export function getArticleCount(): number {
+  return walkMarkdownFiles().length;
 }
 
 /** トップレベルカテゴリ(9〜10個)の README 一覧。サイドバー表示用。 */
