@@ -1,5 +1,7 @@
 # Application Overview
 
+環境構築用のアプリなどをまとめたもの。
+
 ## パッケージ管理・基本ツール
 
 * Homebrew
@@ -109,5 +111,6 @@
 ## Macユーティリティ
 
 - Powertoys
-- [Scroll Reverser](https://pilotmoon.com/scrollreverser/)
+- [linearmouse](https://linearmouse.app/en/)
+- ~~[Scroll Reverser](https://pilotmoon.com/scrollreverser/)~~
 - [FineTune](https://github.com/ronitsingh10/FineTune)
