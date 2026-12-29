@@ -6,6 +6,16 @@
       "has": [{ "type": "host", "value": "wiki-fawn-mu\\.vercel\\.app" }],
       "destination": "https://pedia.lvncer.dev/:path*",
       "permanent": true
+    },
+    {
+      "source": "/wiki/liberal-arts/game/game-making/:path*",
+      "destination": "/wiki/design/game/game-making/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/wiki/liberal-arts/game/game-knowhow/:path*",
+      "destination": "/wiki/design/game/game-knowhow/:path*",
+      "permanent": true
     }
   ]
 }

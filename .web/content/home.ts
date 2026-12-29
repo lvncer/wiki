@@ -32,7 +32,7 @@ export const HOME_CATEGORIES: Record<
   design: {
     school: "デザイン学部",
     scope:
-      "デザインの考え方、制作ツール（Figma、ドット絵）、フォント、プレゼン",
+      "デザインの考え方、制作ツール（Figma、ドット絵）、フォント、プレゼン、ゲーム制作",
   },
   humanities: {
     school: "文学部",
