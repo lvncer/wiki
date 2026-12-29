@@ -21,6 +21,7 @@ import {
 import { type GitFileInfo, gitInfoFor } from "../source/git";
 import { fileToSlug, parentSlugOf } from "../source/slug";
 import { colorForCategory } from "./categories";
+import { collectFeatured } from "./featured";
 
 const CACHE_DIR = path.resolve(process.cwd(), ".content-cache");
 const PUBLIC_GENERATED_DIR = path.resolve(process.cwd(), "public", "generated");
@@ -344,6 +345,12 @@ export function buildContentData(): { notes: NoteRecord[] } {
   fs.writeFileSync(
     path.join(PUBLIC_GENERATED_DIR, "tree.json"),
     JSON.stringify(buildTree(CONTENT_ROOT, allSlugs)),
+    "utf-8",
+  );
+
+  fs.writeFileSync(
+    path.join(PUBLIC_GENERATED_DIR, "featured.json"),
+    JSON.stringify(collectFeatured(realNotes)),
     "utf-8",
   );
 

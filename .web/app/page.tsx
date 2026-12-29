@@ -3,6 +3,7 @@ import ArticleLayout from "@/components/article/ArticleLayout";
 import MarkdownArticle from "@/components/article/MarkdownArticle";
 import CategoryCards from "@/components/browse/CategoryCards";
 import CurrentDateTime from "@/components/browse/CurrentDateTime";
+import Featured from "@/components/browse/Featured";
 import RecentChanges from "@/components/browse/RecentChanges";
 import TodayNews from "@/components/browse/TodayNews";
 import ViewHistory from "@/components/browse/ViewHistory";
@@ -78,6 +79,7 @@ export default function HomePage() {
       </section>
 
       <TodayNews articles={newsArticles} />
+      <Featured />
       <RecentChanges changes={recentChanges} />
       <ViewHistory />
     </ArticleLayout>
