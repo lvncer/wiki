@@ -1,7 +1,7 @@
 "use client";
 
-import { Fragment, type ReactNode, useEffect, useState } from "react";
-import { todayInJst } from "@/lib/today";
+import { Fragment, type ReactNode } from "react";
+import { useTodayInJst } from "@/lib/client/useTodayInJst";
 
 /** "2026-12-23" を「12月23日(水)」にする。 */
 function formatNewsDate(date: string): string {
@@ -22,15 +22,7 @@ export default function TodayNews({
   articles: Record<string, ReactNode>;
 }) {
   // 日付が分かるまでは本文を出さない(前の日のニュースが一瞬見えるのを防ぐ)。
-  const [today, setToday] = useState<string>();
-
-  useEffect(() => {
-    const check = () => setToday(todayInJst());
-    check();
-    // 開いたまま日付が変わった時のために、1分ごとに見直す。
-    const timer = setInterval(check, 60_000);
-    return () => clearInterval(timer);
-  }, []);
+  const today = useTodayInJst();
 
   const article = today && articles[today];
 
