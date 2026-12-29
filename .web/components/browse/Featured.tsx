@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { wrapImage } from "@/components/article/enhancers/ImageViewers";
 import { useTodayInJst } from "@/lib/client/useTodayInJst";
 import type { FeaturedCandidates } from "@/lib/content/notes/featured";
 import { pickForDate } from "@/lib/daily";
@@ -9,6 +10,23 @@ import { notePath } from "@/lib/site";
 
 const HEADING_CLASS =
   "mb-4 text-lg font-semibold uppercase tracking-wide text-ink-500 dark:text-ink-400";
+
+/** 記事の画像と同じ操作ができる写真。
+ *  枠に入れる時に img を移すので、React には空の div だけを持たせ、中身は DOM で組み立てる。 */
+function ZoomablePhoto({ src, alt }: { src: string; alt: string }) {
+  const host = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const img = document.createElement("img");
+    img.alt = alt;
+    img.className = "max-w-full";
+    img.addEventListener("load", () => wrapImage(img), { once: true });
+    img.src = src;
+    host.current?.replaceChildren(img);
+  }, [src, alt]);
+
+  return <div ref={host} className="[&_.zoom-viewer]:my-0" />;
+}
 
 /** 今日の記事と今日の写真。候補は全記事分あるので、HTML に埋め込まず後から読む。 */
 export default function Featured() {
@@ -66,13 +84,7 @@ export default function Featured() {
             今日の写真
           </h2>
           <figure>
-            {/* biome-ignore lint/performance/noImgElement: 静的出力では next/image の最適化が使えない */}
-            <img
-              src={photo.src}
-              alt={photo.title}
-              loading="lazy"
-              className="h-auto max-h-[32rem] w-auto max-w-full rounded-md border border-ink-200 dark:border-ink-700"
-            />
+            <ZoomablePhoto src={photo.src} alt={photo.title} />
             <figcaption className="mt-2 text-xs text-ink-500 dark:text-ink-400">
               <Link href={notePath(photo.slug)} className="hover:underline">
                 {photo.title}
