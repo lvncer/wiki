@@ -1,6 +1,7 @@
-# 傀異コンテンツ
+# 【モンハンサンブレイク】傀異コンテンツ
 
 - [【MHR:SB】傀異研究レベルの仕様とカンストに必要な傀異調査ポイント【サンブレイク】](https://macarongamemo.com/entry/mhrsb-anomaly_research)
+- [Ver15で傀異討究レベルのポイントが変更に！仕組み解説　受注するクエストに注意　モンハンライズサンブレイクMHRise](https://www.youtube.com/watch?v=mXhY2ZQYQVQ)
 
 ## 傀異研究レベル
 
@@ -35,7 +36,10 @@
 
 ## 補正値計算
 
-![kaii-point](https://a-to-monhan.com/wp-content/uploads/2022/08/MHRiseSunbreak-14-kaiitoukyuupoint.jpg)
+![kaii-point](./images/kaii-ver15.png)
+
+ver.15 からレベル 220 以下の場合、400% の補正がかかるようになった。
+レベル 221 以上では、レベル 300 までの全てのクエストを受注できるため、レベル差 11 以上が最も効率が良い。
 
 ## レベルごとの必要調査ポイント
 
