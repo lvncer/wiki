@@ -1,4 +1,4 @@
-# Collector
+# 【Escape from Tarkov】Collector
 
 [https://escapefromtarkov.fandom.com/wiki/Collector](https://escapefromtarkov.fandom.com/wiki/Collector)
 
